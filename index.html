@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#aa2833">
+  <meta name="q11-build" content="6.3.14-20261211">
+  <meta name="description" content="报三组数字起卦，查阅《周易》卦辞与动爻，回看卦历。">
+  <script>
+    if (location.hash.startsWith('#share/')) {
+      document.documentElement.classList.add('opening-share')
+      document.querySelector('meta[name="theme-color"]').content = '#a92832'
+    }
+  </script>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="./assets/v6/cast-board.webp" as="image">
+  <link rel="preload" href="./assets/v6/history-board.webp" as="image">
+  <link rel="preload" href="./assets/v6/share-board-white.webp" as="image">
+  <link rel="preload" href="./assets/zhimangxing.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css?v=6.3.14">
+  <title>算卦</title>
+</head>
+<body>
+  <main id="deck" aria-label="算卦牌阵">
+    <div id="stage" class="stage">
+      <div class="card-slot">
+        <section class="card guide" aria-label="问卦须知" data-card="0">
+          <div class="atmosphere" aria-hidden="true"></div>
+          <div class="plate-motion">
+            <article class="guide-disc" aria-labelledby="guide-title">
+              <h1 id="guide-title" aria-label="问卦须知"><span aria-hidden="true">问卦</span><span aria-hidden="true">须知</span></h1>
+              <section class="guide-question">
+                <h2>先想好问题</h2>
+                <p>在心里把要问的那一件事想清楚<br>说具体，填在下面的问题框里（不填也能算，但填了更好对上号）。同一件事三个月只算一次。</p>
+              </section>
+              <div class="guide-laojun" aria-hidden="true">
+                <picture>
+                  <source media="(prefers-reduced-motion: no-preference)" srcset="./assets/v6/laojun-v4-animated.webp">
+                  <img src="./assets/v6/laojun-v4-still.webp" alt="">
+                </picture>
+                <video id="guide-video" data-src="./assets/v6/laojun-loop-v4-pingpong-alpha.webm"
+                  preload="none" muted loop playsinline disablepictureinpicture></video>
+              </div>
+              <section class="guide-numbers">
+                <h2>报三组数字<br>想着你的问题</h2>
+                <p>随心报三组三位数，一组填一个框（带 0 开头也行）；<br>实在想不出，点「随机一组」也算数。<br>填好点「开始起卦」。</p>
+              </section>
+              <button id="guide-cover-action" type="button" aria-label="进入起卦"></button>
+            </article>
+          </div>
+        </section>
+      </div>
+      <div class="card-slot">
+        <section class="card caster" aria-label="起卦" data-card="1" data-face="front" hidden>
+          <div class="atmosphere" aria-hidden="true"></div>
+          <div class="plate-motion">
+            <div class="plate-lift">
+              <div class="plate-flip">
+                <div class="plate-visual" aria-hidden="true"></div>
+                <form id="cast-form" class="cast-form" aria-label="起卦" novalidate>
+                  <div class="categories" role="group" aria-label="问题分类">
+                    <button type="button" class="category arc" data-cat="事业" aria-label="事业" aria-pressed="false"></button>
+                    <button type="button" class="category arc" data-cat="感情" aria-label="感情" aria-pressed="false"></button>
+                    <button type="button" class="category arc" data-cat="求财" aria-label="求财" aria-pressed="false"></button>
+                  </div>
+                  <input class="inline-question" id="question" name="question" value="我的事业发展如何" placeholder="我的事业发展如何" aria-label="你问的问题" maxlength="80" autocomplete="off" enterkeyhint="done">
+                  <div id="question-arc" class="arc question-arc" aria-hidden="true"></div>
+                  <label class="number-slot slot-upper" for="number-upper">
+                    <span>上数 定上卦</span>
+                    <input id="number-upper" class="number" name="upper" inputmode="numeric" maxlength="12" placeholder="七八九" autocomplete="off" enterkeyhint="done">
+                  </label>
+                  <label class="number-slot slot-middle" for="number-lower">
+                    <span>中数 定下卦</span>
+                    <input id="number-lower" class="number" name="lower" inputmode="numeric" maxlength="12" placeholder="七八九" autocomplete="off" enterkeyhint="done">
+                  </label>
+                  <label class="number-slot slot-lower" for="number-moving">
+                    <span>下数 定动爻</span>
+                    <input id="number-moving" class="number" name="moving" inputmode="numeric" maxlength="12" placeholder="七八九" autocomplete="off" enterkeyhint="done">
+                  </label>
+                  <div id="cast-instruction" class="arc arc-instruction" aria-hidden="true"></div>
+                  <button id="cast-submit" class="round-action" type="submit" aria-label="开始起卦"><span>开始<br>起卦</span></button>
+                  <button id="clear" class="arc arc-action arc-left" type="reset" aria-label="清空重来"></button>
+                  <button id="random" class="arc arc-action arc-right" type="button" aria-label="随机一组"></button>
+                </form>
+                <div id="omen" class="omen" aria-label="起卦结果" tabindex="-1" hidden>
+                  <p id="omen-category" aria-hidden="true" hidden></p>
+                  <div id="omen-question" class="arc" aria-hidden="true"></div>
+                  <div class="number-slot slot-upper"><span id="initial-order"></span><strong id="initial-name"></strong></div>
+                  <div class="number-slot slot-middle"><span>动爻</span><strong id="moving-name"></strong></div>
+                  <div class="number-slot slot-lower"><span id="changed-order"></span><strong id="changed-name"></strong></div>
+                  <div id="omen-upper" class="arc" aria-hidden="true"></div>
+                  <div id="omen-lower" class="arc" aria-hidden="true"></div>
+                  <div id="omen-moving" class="arc" aria-hidden="true"></div>
+                  <button id="review-input" class="round-action omen-round" type="button" aria-label="翻回起卦牌面"><span>吉凶总断</span><strong id="verdict"></strong></button>
+                  <button id="recast" class="arc arc-action arc-left" type="button" aria-label="再算一卦"></button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card-art" aria-hidden="true"></div>
+          <a id="test-quick-link" href="?test=1#yellow"><span>测试模式</span></a>
+          <button id="share-entry" type="button" class="share-control side-pill" hidden><span class="share-skin">查看详解</span></button>
+        </section>
+      </div>
+      <div class="card-slot">
+        <section class="card history" aria-label="历史记录" data-card="2" hidden>
+          <div class="atmosphere" aria-hidden="true"></div>
+          <div class="plate-motion">
+            <div class="plate-visual" aria-hidden="true"></div>
+            <div class="history-intro">
+              <h1 class="sr-only">历史记录</h1>
+              <p>保存在这台设备上，关掉页面不会清</p>
+              <p>同一件事三个月内只能算一次。下面每条都标了还剩几天可以重算；点一条可以回看上次的结果（回看不算重算）。</p>
+            </div>
+            <ol id="card-history" class="history-list" aria-label="本机卦历"></ol>
+          </div>
+          <div class="card-art" aria-hidden="true"></div>
+        </section>
+      </div>
+      <div class="card-slot">
+        <section class="card sharing" aria-label="卦辞详解" data-card="3" hidden>
+          <div class="atmosphere" aria-hidden="true"></div>
+          <div class="plate-motion">
+            <div class="plate-visual" aria-hidden="true"></div>
+            <article id="reading-scroll" class="reading-scroll" tabindex="0" aria-label="卦辞详解"></article>
+            <div class="share-actions">
+              <a id="share" class="share-page-action" download aria-disabled="true" hidden>
+                <span class="share-icon" aria-hidden="true">↓</span><span>下载图片</span><span class="share-limit" hidden>第 2 次</span>
+              </a>
+              <button id="share-home" type="button" class="share-page-action"><span class="share-icon" aria-hidden="true">‹</span>回第一页</button>
+            </div>
+          </div>
+          <div class="card-art" aria-hidden="true"></div>
+        </section>
+      </div>
+      <div id="dust" class="dust" aria-hidden="true"></div>
+    </div>
+    <nav class="deck-navigation" aria-label="切换牌面">
+      <button class="deck-arrow" data-shift="-1" type="button" aria-label="上一页">‹</button>
+      <div class="deck-position">
+        <div id="dots" class="dots">
+          <button data-slide="0" type="button" aria-label="问卦须知" aria-current="true"></button>
+          <button data-slide="1" type="button" aria-label="起卦"></button>
+          <button data-slide="2" type="button" aria-label="历史记录"></button>
+        </div>
+        <output id="deck-position" aria-live="polite">第 1 页，共 3 页</output>
+        <output id="deck-face" aria-live="polite">问卦须知</output>
+      </div>
+      <button class="deck-arrow" data-shift="1" type="button" aria-label="下一页">›</button>
+    </nav>
+    <button id="coach-toggle" class="coach-toggle" type="button" aria-controls="coach" aria-expanded="false" aria-label="查看手势说明">?</button>
+    <aside id="coach" class="coach" aria-label="手势说明" hidden>
+      <p>上下滑动换页</p>
+      <div><span>↑ 下一页 · <b data-coach-next>起卦</b></span><span>↓ 上一页 · <b data-coach-previous>历史记录</b></span></div>
+      <p data-coach-tap>点圆盘进入起卦</p>
+      <p>结果页下滑去分享页</p>
+      <p id="test-label" hidden>测试中 · 不限次数</p>
+      <a id="test-mode-link" href="?test=1#yellow">测试模式</a>
+      <button id="replay-cast-tour" type="button">重看引导</button>
+      <button id="coach-done" type="button">我知道了</button>
+      <small id="build-label"></small>
+    </aside>
+    <button id="guide-tab" type="button" hidden>问卦须知</button>
+    <button id="cast-tour-next" type="button" hidden>下一步</button>
+  </main>
+  <dialog id="cast-tour" class="cast-tour" aria-labelledby="cast-tour-text">
+    <button id="cast-tour-spotlight" type="button"></button>
+    <button id="cast-tour-arrow" type="button" autofocus><span id="cast-tour-text"></span></button>
+    <button id="cast-tour-skip" type="button">跳过引导</button>
+  </dialog>
+  <dialog id="restriction-dialog" class="restriction-dialog" aria-labelledby="restriction-title" aria-describedby="restriction-message">
+    <h2 id="restriction-title"></h2>
+    <p id="restriction-message"></p>
+    <form method="dialog">
+      <button class="restriction-dismiss" type="submit">关闭</button>
+      <button id="restriction-history" class="action-pill" type="button">去看历史</button>
+    </form>
+  </dialog>
+  <div id="notice" class="notice" hidden>
+    <span id="notice-message" role="status" aria-live="polite"></span>
+  </div>
+  <script type="module" src="./app.js?v=6.3.14"></script>
+</body>
+</html>
