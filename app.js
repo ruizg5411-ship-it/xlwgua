@@ -1,5 +1,5 @@
-import { cast, interpretation, localDay, daysLeft, normalizeQuestion } from './reading.js'
-import { createShareImage, loadArtwork } from './share-image.js'
+import { cast, interpretation, localDay, daysLeft, normalizeQuestion } from './reading.js?v=6.3.14-reading'
+import { createShareImage, loadArtwork } from './share-image.js?v=6.3.14-reading'
 
 // 开启后，正式模式恢复每日一卦免费、分享解锁第二卦。
 const DAILY_LIMIT_ENABLED = false
@@ -181,7 +181,11 @@ function mountScene(card, index) {
     return { ...track, fish, turn, steering: Math.sin(2 * Math.PI * .6 / track.period) }
   })
   const artwork = card.querySelector('.card-art')
-  for (const [name, ...box] of sceneArt[index] ?? []) artwork.append(decoration(name, box))
+  for (const [name, ...box] of sceneArt[index] ?? []) {
+    const art = decoration(name, box)
+    if (name === 'crane') art.classList.add('character-entrance')
+    artwork.append(art)
+  }
   return swimmers
 }
 
@@ -676,7 +680,9 @@ function fillOmen(record) {
   categoryLabel.hidden = !categoryLabel.textContent
   omenArt.querySelectorAll('.omen-character').forEach(node => node.remove())
   const { emblem, person } = shareScenes[record.category] ?? shareScenes.不分类
-  const artworks = [decoration(person[0], [13, 515, 46, 64])]
+  const personArt = decoration(person[0], [13, 515, 46, 64])
+  personArt.classList.add('character-entrance')
+  const artworks = [personArt]
   if (emblem?.[0] && emblem[0] !== 'mountain') artworks.unshift(decoration(emblem[0], [332, 210, 42, 42]))
   for (const artwork of artworks) {
     artwork.classList.add('omen-character')
@@ -713,7 +719,7 @@ function hexagramColumn(label, hexagram, lines) {
 function renderShare(record) {
   sharingRecord = record
   const reading = cast(record.numbers)
-  const { line, verdict, advice } = interpretation(reading, record.category)
+  const { line, verdict, sections } = interpretation(reading, record.category)
   const diagrams = makeElement('div', '', 'gua-diagrams')
   diagrams.append(
     hexagramColumn('本卦', reading.initial, reading.lines),
@@ -736,17 +742,21 @@ function renderShare(record) {
     makeElement('p', movingName(reading) + '：' + line.replace(/^[^：:]+[：:]/u, ''), 'reading-paragraph'),
     makeElement('p', reading.changed.name + '卦辞：' + reading.changed.judgment, 'reading-paragraph'),
     makeElement('h2', '白话解读'),
-    makeElement('p', reading.initial.plain, 'reading-paragraph'),
-    makeElement('p', advice, 'reading-paragraph'),
+    ...sections.flatMap(([title, text]) => [
+      makeElement('h3', title),
+      makeElement('p', text, 'reading-paragraph reading-interpretation')
+    ]),
     makeElement('h2', '吉凶总断'),
     makeElement('p', shortVerdict(verdict) + '。' + verdict, 'reading-paragraph'),
     credit
   )
+  shareBody.scrollTop = 0
   cards[3].classList.toggle('share-with-reference', record.category !== '不分类')
   const { emblem, person: [name, y, width, height] } = shareScenes[record.category] ?? shareScenes.不分类
   cards[3].style.setProperty('--reading-start', showQuestion && emblem ? emblem[2] + emblem[4] + 4 : 131)
   const emblemArt = emblem ? decoration(emblem[0], emblem.slice(1)) : null
   const personArt = decoration(name, [(390 - width) / 2, y, width, height])
+  personArt.classList.add('character-entrance')
   shareArt.replaceChildren(...(emblemArt ? [emblemArt, personArt] : [personArt]))
   updateShare()
   prepareShareDownload(reading.initial.name, emblemArt, personArt, record.category)
@@ -983,6 +993,7 @@ function switchCard(index, direction = 0) {
   syncCastTour()
   refreshCoach()
   if (index === 2) renderHistory()
+  if (index === 3 && last !== index) shareBody.scrollTop = 0
   if (index === 1 || index === 3) updateShare()
 }
 stage.addEventListener('animationend', event => {
@@ -1107,7 +1118,7 @@ window.addEventListener('pageshow', refreshToday)
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshToday() })
 setInterval(refreshToday, 60_000)
 
-const scrollAreas = '#card-history'
+const scrollAreas = '#card-history, #reading-scroll'
 const gestureThreshold = 8
 const cardThreshold = 33
 const flickThreshold = 18
@@ -1143,7 +1154,7 @@ function moveDrag(point, time) {
     window.getSelection()?.removeAllRanges()
     if (point.type === 'pointermove') deck.setPointerCapture(drag.id)
   }
-  if (current === 3 || drag.axis !== 'vertical') return
+  if (drag.axis !== 'vertical') return
   drag.offset = dy
   if (drag.scrollBox) {
     const desired = drag.scrollTop - dy
@@ -1152,6 +1163,7 @@ function moveDrag(point, time) {
     drag.scrollBox.scrollTop = clamped
     drag.offset = clamped - desired
   }
+  if (current === 3) return
   if (drag.offset !== drag.lastOffset) {
     drag.speed = (drag.offset - drag.lastOffset) / Math.max(time - drag.lastMove, 1)
     drag.lastMove = time
@@ -1247,7 +1259,7 @@ function canScroll(area, direction) {
 }
 deck.addEventListener('wheel', event => {
   if (current === 3) {
-    event.preventDefault()
+    if (!event.target.closest('#reading-scroll')) event.preventDefault()
     return
   }
   if (Math.abs(event.deltaY) < Math.max(9, Math.abs(event.deltaX))) return

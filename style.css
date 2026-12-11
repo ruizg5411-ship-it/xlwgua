@@ -240,6 +240,12 @@ button:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 1
 .fish { z-index: 2; }
 .fish-turn, .fish-body, .fish-tail { position: absolute; inset: 0; }
 .caster:not([data-face="result"]) .omen-character { visibility: hidden; }
+.caster.turning .character-entrance { visibility: hidden; }
+.card:not([hidden], .turning) .character-entrance { animation: character-entrance 600ms ease-out both; }
+@keyframes character-entrance {
+  from { opacity: 0; filter: blur(8px); }
+  to { opacity: 1; filter: blur(0); }
+}
 .fish-body, .fish-tail { background: var(--sprite) center / 100% 100% no-repeat; }
 .fish-body { --sprite: url('./assets/motion/blue-fish-body.webp'); }
 .fish-tail {
@@ -542,7 +548,11 @@ button:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 1
   font: clamp(10px, calc(12 * var(--u)), 13px) / 1.1 var(--display);
   text-align: center;
   overflow-wrap: anywhere;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
 }
+.reading-scroll::-webkit-scrollbar { display: none; }
 .share-with-reference .reading-scroll { bottom: calc(255 * var(--u)); }
 .reading-scroll h2 {
   margin: calc(4 * var(--u)) 0 calc(1 * var(--u));
@@ -562,6 +572,13 @@ button:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 1
   line-height: 1.1;
   margin: calc(6 * var(--u)) 0 0;
 }
+.reading-scroll h3 {
+  margin: calc(8 * var(--u)) 0 0;
+  font: inherit;
+  font-size: clamp(12px, calc(15 * var(--u)), 16px);
+  color: #321707;
+}
+.reading-interpretation { margin-top: calc(3 * var(--u)); }
 .sharing:not(.share-with-reference) .reading-scroll h2 { margin-block-start: calc(5 * var(--u)); }
 .gua-diagrams {
   display: flex;
@@ -603,7 +620,6 @@ button:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 1
     right: 12.5%;
     font-size: 10px;
   }
-  .sharing:not(.share-with-reference) .reading-scroll { bottom: calc(251 * var(--u)); }
 }
 .dust { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
 .dust i { position: absolute; left: var(--x); bottom: var(--rise); width: var(--size); aspect-ratio: 1; border-radius: 44%; background: #ffdf86; animation: dust-rise var(--time) var(--delay) linear infinite; }

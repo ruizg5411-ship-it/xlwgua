@@ -84,13 +84,14 @@ function layOutReading(context, blocks) {
       continue
     }
     const heading = block.tag === 'H2'
-    const fontSize = heading ? 53 : 36
+    const subheading = block.tag === 'H3'
+    const fontSize = heading ? 53 : subheading ? 42 : 36
     const font = fontSize + 'px ' + (block.question ? questionFont : displayFont)
     context.font = font
-    if (heading) y += 29
-    if (block.paragraph) y += 18
+    if (heading || subheading) y += heading ? 29 : 21
+    if (block.paragraph) y += block.interpretation ? 10 : 18
     for (const text of wrapText(context, block.text)) {
-      layout.push({ y, font, text, color: heading ? '#321707' : ink })
+      layout.push({ y, font, text, color: heading || subheading ? '#321707' : ink })
       y += fontSize * (block.paragraph ? 1.1 : 1.42)
     }
     if (block.question) y += 9
@@ -115,6 +116,7 @@ function drawBoard(context, board, extraHeight) {
     const rest = board.height - stretchAt
     layer.drawImage(board, 0, stretchAt, boardWidth, rest, 0, stretchAt + extraHeight, boardWidth, rest)
     context.drawImage(extended, 0, 0)
+    extended.width = extended.height = 0
   } else {
     context.drawImage(board, 0, 0)
   }
@@ -164,9 +166,9 @@ function drawDiagrams(context, { y, diagrams }) {
   }
 }
 
-export async function createShareImage(article, emblem, person, category) {
+function readingBlocks(article) {
   // Use the displayed reading as the source so the downloaded text matches the page.
-  const blocks = [...article.children].map(node => {
+  return [...article.children].map(node => {
     if (node.classList.contains('gua-diagrams')) {
       return { diagrams: [...node.children].map(column => ({
         title: column.querySelector('.gua-title').textContent,
@@ -178,9 +180,14 @@ export async function createShareImage(article, emblem, person, category) {
       tag: node.tagName,
       text: node.textContent,
       question: node.classList.contains('reading-question'),
-      paragraph: node.classList.contains('reading-paragraph')
+      paragraph: node.classList.contains('reading-paragraph'),
+      interpretation: node.classList.contains('reading-interpretation')
     }
   })
+}
+
+export async function createShareImage(article, emblem, person, category) {
+  const blocks = readingBlocks(article)
   const text = article.textContent
   const [board, artwork, character, cloud, fish] = await Promise.all([
     loadImage('./assets/v6/share-board.webp'),
@@ -228,6 +235,7 @@ export async function createShareImage(article, emblem, person, category) {
   drawPerson(context, character, scene.person, scene.crop, extraHeight)
   return new Promise((resolve, reject) => {
     canvas.toBlob(blob => {
+      canvas.width = canvas.height = 0
       if (blob) resolve(blob)
       else reject(new Error('Share image could not be generated'))
     }, 'image/png')
