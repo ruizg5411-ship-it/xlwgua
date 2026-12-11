@@ -13,11 +13,9 @@
     }
   </script>
   <link rel="icon" href="data:,">
-  <link rel="preload" href="./assets/v6/cast-board.webp" as="image">
-  <link rel="preload" href="./assets/v6/history-board.webp" as="image">
-  <link rel="preload" href="./assets/v6/share-board-white.webp" as="image">
-  <link rel="preload" href="./assets/zhimangxing.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=6.3.14-reading">
+  <link rel="preload" href="./assets/v6/signboard.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/v6/cloud.webp" as="image">
+  <link rel="stylesheet" href="./style.css?v=6.3.14-stories">
   <title>算卦</title>
 <script>
 var _hmt = _hmt || [];
@@ -43,10 +41,8 @@ var _hmt = _hmt || [];
                 <p>在心里把要问的那一件事想清楚<br>说具体，填在下面的问题框里（不填也能算，但填了更好对上号）。同一件事三个月只算一次。</p>
               </section>
               <div class="guide-laojun" aria-hidden="true">
-                <picture>
-                  <source media="(prefers-reduced-motion: no-preference)" srcset="./assets/v6/laojun-v4-animated.webp">
-                  <img src="./assets/v6/laojun-v4-still.webp" alt="">
-                </picture>
+                <img id="guide-portrait" src="./assets/v6/laojun-v4-still.webp?v=6.3.14-stories" alt="" fetchpriority="high"
+                  data-motion="./assets/v6/laojun-v4-animated.webp">
                 <video id="guide-video" data-src="./assets/v6/laojun-loop-v4-pingpong-alpha.webm"
                   preload="none" muted loop playsinline disablepictureinpicture></video>
               </div>
@@ -112,17 +108,19 @@ var _hmt = _hmt || [];
         </section>
       </div>
       <div class="card-slot">
-        <section class="card history" aria-label="历史记录" data-card="2" hidden>
+        <section class="card story" aria-labelledby="story-title" data-card="2" hidden>
           <div class="atmosphere" aria-hidden="true"></div>
           <div class="plate-motion">
             <div class="plate-visual" aria-hidden="true"></div>
-            <div class="history-intro">
-              <h1 class="sr-only">历史记录</h1>
-              <p>保存在这台设备上，关掉页面不会清</p>
-              <p>同一件事三个月内只能算一次。下面每条都标了还剩几天可以重算；点一条可以回看上次的结果（回看不算重算）。</p>
-            </div>
-            <ol id="card-history" class="history-list" aria-label="本机卦历"></ol>
           </div>
+          <article class="story-article">
+            <h1 id="story-title">周易小典故</h1>
+            <div id="story-content" aria-live="polite">
+              <h2 id="story-name"></h2>
+              <blockquote id="story-quote"></blockquote>
+              <p id="story-text"></p>
+            </div>
+          </article>
           <div class="card-art" aria-hidden="true"></div>
         </section>
       </div>
@@ -150,7 +148,7 @@ var _hmt = _hmt || [];
         <div id="dots" class="dots">
           <button data-slide="0" type="button" aria-label="问卦须知" aria-current="true"></button>
           <button data-slide="1" type="button" aria-label="起卦"></button>
-          <button data-slide="2" type="button" aria-label="历史记录"></button>
+          <button data-slide="2" type="button" aria-label="周易小典故"></button>
         </div>
         <output id="deck-position" aria-live="polite">第 1 页，共 3 页</output>
         <output id="deck-face" aria-live="polite">问卦须知</output>
@@ -160,7 +158,7 @@ var _hmt = _hmt || [];
     <button id="coach-toggle" class="coach-toggle" type="button" aria-controls="coach" aria-expanded="false" aria-label="查看手势说明">?</button>
     <aside id="coach" class="coach" aria-label="手势说明" hidden>
       <p>上下滑动换页</p>
-      <div><span>↑ 下一页 · <b data-coach-next>起卦</b></span><span>↓ 上一页 · <b data-coach-previous>历史记录</b></span></div>
+      <div><span>↑ 下一页 · <b data-coach-next>起卦</b></span><span>↓ 上一页 · <b data-coach-previous>周易小典故</b></span></div>
       <p data-coach-tap>点圆盘进入起卦</p>
       <p>结果页下滑去分享页</p>
       <p id="test-label" hidden>测试中 · 不限次数</p>
@@ -182,12 +180,12 @@ var _hmt = _hmt || [];
     <p id="restriction-message"></p>
     <form method="dialog">
       <button class="restriction-dismiss" type="submit">关闭</button>
-      <button id="restriction-history" class="action-pill" type="button">去看历史</button>
+      <button id="restriction-result" class="action-pill" type="button" hidden>查看上次结果</button>
     </form>
   </dialog>
   <div id="notice" class="notice" hidden>
     <span id="notice-message" role="status" aria-live="polite"></span>
   </div>
-  <script type="module" src="./app.js?v=6.3.14-reading"></script>
+  <script type="module" src="./app.js?v=6.3.14-stories"></script>
 </body>
 </html>

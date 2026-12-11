@@ -1,5 +1,4 @@
 import { cast, interpretation, localDay, daysLeft, normalizeQuestion } from './reading.js?v=6.3.14-reading'
-import { createShareImage, loadArtwork } from './share-image.js?v=6.3.14-reading'
 
 // 开启后，正式模式恢复每日一卦免费、分享解锁第二卦。
 const DAILY_LIMIT_ENABLED = false
@@ -11,7 +10,9 @@ const build = document.querySelector('meta[name="q11-build"]').content
 document.querySelector('#build-label').textContent = '版本 ' + build
 const cards = [...stage.querySelectorAll('.card')]
 const caster = cards[1]
-const archives = document.querySelector('#card-history')
+const storyName = document.querySelector('#story-name')
+const storyQuote = document.querySelector('#story-quote')
+const storyText = document.querySelector('#story-text')
 const shareBody = document.querySelector('#reading-scroll')
 const shareArt = cards[3].querySelector('.card-art')
 const omenArt = caster.querySelector('.card-art')
@@ -20,6 +21,8 @@ const coach = document.querySelector('#coach')
 const coachToggle = document.querySelector('#coach-toggle')
 const guideTab = document.querySelector('#guide-tab')
 const guideVideo = document.querySelector('#guide-video')
+const guidePortrait = document.querySelector('#guide-portrait')
+const stillPortrait = guidePortrait.getAttribute('src')
 const deckNavigation = document.querySelector('.deck-navigation')
 const dots = [...document.querySelectorAll('#dots button')]
 const deckPosition = document.querySelector('#deck-position')
@@ -54,7 +57,8 @@ const shareEntry = document.querySelector('#share-entry')
 const notice = document.querySelector('#notice')
 const noticeMessage = document.querySelector('#notice-message')
 const restriction = document.querySelector('#restriction-dialog')
-const names = ['问卦须知', '起卦', '历史记录', '卦辞详解']
+const restrictionResult = document.querySelector('#restriction-result')
+const names = ['问卦须知', '起卦', '周易小典故', '卦辞详解']
 const paths = ['guide', 'yellow', 'green']
 const shareCategories = new Map([['work', '事业'], ['love', '感情'], ['wealth', '求财'], ['general', '不分类']])
 const categoryKeywords = {
@@ -67,6 +71,7 @@ const testing = new URLSearchParams(location.search).get('test') === '1'
 const enforceDailyLimit = DAILY_LIMIT_ENABLED && !testing
 const storageKey = testing ? 'suan-gua.h5.test.v1' : 'suan-gua.h5.v1'
 const guidanceKey = 'suan-gua.h5.guidance.v6'
+const storyKey = 'suan-gua.h5.last-story'
 const castTourKey = 'suan-gua.h5.cast-tour.' + build
 const appStorage = () => testing ? sessionStorage : localStorage
 const samples = [
@@ -82,7 +87,12 @@ let current = 0
 let categoryOverride = null
 let currentReading = null
 let sharingRecord = null
+let guideMotion
+let storyVisit = 0
+let lastStory = -1
+let previousResult
 let sharePlateMask
+let sharePlateMaskLoading = false
 let castTimer
 let pageTimer
 let toastTimer
@@ -222,39 +232,68 @@ function refreshCoach() {
   coachToggle.setAttribute('aria-expanded', String(!coach.hidden))
   coach.querySelector('[data-coach-next]').textContent = names[(current + 1) % 3]
   coach.querySelector('[data-coach-previous]').textContent = names[(current + 2) % 3]
-  const prompts = ['点圆盘进入起卦', '点数字或问题原位填写', '点一条可回看上次的结果', '点牌匾两侧返回起卦结果']
+  const prompts = ['点圆盘进入起卦', '点数字或问题原位填写', '每次翻来会看到一则新典故', '点牌匾两侧返回起卦结果']
   coach.querySelector('[data-coach-tap]').textContent = prompts[current]
 }
 
 guideTab.addEventListener('click', () => go(0, -1))
 document.querySelector('#guide-cover-action').addEventListener('click', () => go(1, 1))
 
-function updateGuideVideo() {
+function supportsGuideVideoAlpha() {
+  const probe = document.createElement('video')
+  if (!probe.canPlayType('video/webm; codecs="vp9"')) return Promise.resolve(false)
+  probe.preload = 'auto'
+  probe.muted = true
+  probe.playsInline = true
+
+  // The encoded 16px frame is transparent on the left and opaque on the right.
+  return new Promise(resolve => {
+    const timer = setTimeout(() => finish(false), 1500)
+    function finish(supported) {
+      clearTimeout(timer)
+      probe.onloadeddata = probe.onerror = null
+      probe.removeAttribute('src')
+      probe.load()
+      resolve(supported)
+    }
+    probe.onloadeddata = () => {
+      let supported = false
+      try {
+        const canvas = document.createElement('canvas')
+        canvas.width = canvas.height = 16
+        const context = canvas.getContext('2d', { willReadFrequently: true })
+        context.drawImage(probe, 0, 0)
+        const rgba = context.getImageData(0, 8, 16, 1).data
+        supported = rgba[4 * 3 + 3] === 0 && rgba[4 * 12 + 3] === 255
+      } catch {}
+      finish(supported)
+    }
+    probe.onerror = () => finish(false)
+    probe.src = 'data:video/webm;base64,GkXfo59ChoEBQveBAULygQRC84EIQoKEd2VibUKHgQJChYECGFOAZwEAAAAAAAIhEU2bdLpNu4tTq4QVSalmU6yBoU27i1OrhBZUrmtTrIHWTbuMU6uEElTDZ1OsggEnTbuMU6uEHFO7a1OsggIL7AEAAAAAAABZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVSalmsCrXsYMPQkBNgIxMYXZmNjEuNy4xMDBXQYxMYXZmNjEuNy4xMDBEiYhAX0AAAAAAABZUrmvMrgEAAAAAAABD14EBc8WI5kRaBnYRMeacgQAitZyDdW5kiIEAhoVWX1ZQOYOBASPjg4QHc1lA4JSwgRC6gRCagQJTwIEBVbCEVbmBARJUw2dAf3Nzn2PAgGfImUWjh0VOQ09ERVJEh4xMYXZmNjEuNy4xMDBzc9pjwItjxYjmRFoGdhEx5mfIpUWjh0VOQ09ERVJEh5hMYXZjNjEuMTkuMTAwIGxpYnZweC12cDlnyKFFo4hEVVJBVElPTkSHkzAwOjAwOjAwLjEyNTAwMDAwMAAfQ7Z12ueBAKDVoaaBAAAAgkmDQgAA8AD2ADgkHBg+AAAgIABMh///9RvP///7PsDeoHWhqqao7oEBpaOCSYNCAADwAPYAOCQcGD4AACAgAFFgf///a9l///+2YRrYABxTu2uRu4+zgQC3iveBAfGCAazwgQM='
+  })
+}
+
+async function updateGuideVideo() {
+  if (reducedMotion.matches && guidePortrait.getAttribute('src') !== stillPortrait) guidePortrait.src = stillPortrait
   if (current !== 0 || reducedMotion.matches) {
     guideVideo.pause()
     delete guideVideo.dataset.playing
     return
   }
-  if (!guideVideo.src) guideVideo.src = guideVideo.dataset.src
-  if (guideVideo.dataset.alpha !== 'unsupported') guideVideo.play().catch(() => {})
+
+  guideMotion ??= supportsGuideVideoAlpha()
+  const videoSupported = await guideMotion
+  if (current !== 0 || reducedMotion.matches) return
+  if (videoSupported) {
+    if (!guideVideo.getAttribute('src')) guideVideo.src = guideVideo.dataset.src
+    guideVideo.play().catch(() => {})
+  } else if (guidePortrait.getAttribute('src') !== guidePortrait.dataset.motion) {
+    guidePortrait.src = guidePortrait.dataset.motion
+  }
 }
 
-guideVideo.addEventListener('loadeddata', () => {
-  // Some browsers decode VP9 but discard its alpha channel. The picture uses the same frames.
-  const pixel = document.createElement('canvas')
-  pixel.width = pixel.height = 1
-  const ctx = pixel.getContext('2d', { willReadFrequently: true })
-  ctx.drawImage(guideVideo, 0, 0, 1, 1, 0, 0, 1, 1)
-  if (ctx.getImageData(0, 0, 1, 1).data[3] === 0) {
-    guideVideo.dataset.alpha = 'supported'
-    if (!guideVideo.paused && current === 0 && !reducedMotion.matches) guideVideo.dataset.playing = ''
-  } else {
-    guideVideo.dataset.alpha = 'unsupported'
-    guideVideo.pause()
-  }
-})
 guideVideo.addEventListener('playing', () => {
-  if (guideVideo.dataset.alpha === 'supported' && current === 0 && !reducedMotion.matches) guideVideo.dataset.playing = ''
+  if (current === 0 && !reducedMotion.matches) guideVideo.dataset.playing = ''
 })
 guideVideo.addEventListener('error', () => { delete guideVideo.dataset.playing })
 
@@ -557,16 +596,21 @@ function hideNotice() {
   notice.hidden = true
 }
 
-function showRestriction(title, message) {
+function showRestriction(title, message, record) {
+  previousResult = record
+  restrictionResult.hidden = !record
   hideNotice()
   document.querySelector('#restriction-title').textContent = title
   document.querySelector('#restriction-message').textContent = message
   if (!restriction.open) restriction.showModal()
 }
 
-document.querySelector('#restriction-history').addEventListener('click', () => {
+restrictionResult.addEventListener('click', () => {
+  if (!previousResult) return
   restriction.close()
-  go(2, 1)
+  setOmen(previousResult, false)
+  history.replaceState(null, '', hashFor(1))
+  omen.focus({ preventScroll: true })
 })
 
 function readState() {
@@ -619,37 +663,32 @@ function recordQuestion(record) {
   return typeof record.question === 'string' ? record.question.trim() : ''
 }
 
-function matchingQuestion(key, today, cooldowns) {
-  const entries = [...samples.map(sample => [normalizeQuestion(sample.q), sample.date]), ...Object.entries(cooldowns)]
-  return entries.reduce((left, [previous, date]) => {
-    const partial = Math.min(key.length, previous.length) >= 5 && (key.includes(previous) || previous.includes(key))
-    return key === previous || partial ? Math.max(left, daysLeft(date, today)) : left
-  }, 0)
+function sameQuestion(key, previous) {
+  const partial = Math.min(key.length, previous.length) >= 5 && (key.includes(previous) || previous.includes(key))
+  return key === previous || partial
 }
 
-function renderHistory() {
-  const oldScroll = archives.scrollTop
-  archives.replaceChildren(...records().map(record => {
-    const reading = cast(record.numbers)
-    const item = makeElement('li')
-    const button = makeElement('button')
-    const asked = recordQuestion(record)
-    const [year, month, day] = record.date.split('-')
-    const left = daysLeft(record.date)
-    button.type = 'button'
-    button.dataset.record = record.id
-    button.append(
-      makeElement('strong', reading.initial.name + '—' + reading.changed.name, 'history-title'),
-      makeElement('span', '第 ' + reading.moving + ' 爻动'),
-      makeElement('span', asked ? '问：「' + asked + '」' : '未填写问题', 'history-question'),
-      makeElement('span', '数字 ' + record.numbers.join('·') + (record.reconstructed ? '（复原）' : '')),
-      makeElement('span', year + ' 年 ' + Number(month) + ' 月 ' + Number(day) + ' 日算过'),
-      makeElement('span', left ? '三个月内，还剩 ' + left + ' 天可重算' : '可以重算')
-    )
-    item.append(button)
-    return item
-  }))
-  archives.scrollTop = oldScroll
+function matchingQuestion(key, today, cooldowns) {
+  const entries = [...samples.map(sample => [normalizeQuestion(sample.q), sample.date]), ...Object.entries(cooldowns)]
+  return entries.reduce((left, [previous, date]) =>
+    sameQuestion(key, previous) ? Math.max(left, daysLeft(date, today)) : left, 0)
+}
+
+async function renderStory() {
+  const visit = ++storyVisit
+  try {
+    const { selectStory } = await import('./stories.js?v=6.3.14-stories')
+    if (current !== 2 || visit !== storyVisit) return
+    try { lastStory = Number(appStorage().getItem(storyKey) ?? lastStory) } catch {}
+    const { index, name, quote, text } = selectStory(lastStory)
+    lastStory = index
+    try { appStorage().setItem(storyKey, String(index)) } catch {}
+    storyName.textContent = name
+    storyQuote.textContent = quote
+    storyText.textContent = text
+  } catch {
+    if (current === 2 && visit === storyVisit) showNotice('暂时读不到典故，请刷新后重试。')
+  }
 }
 
 function movingName(reading) {
@@ -769,7 +808,10 @@ function prepareShareDownload(name, emblem, person, category) {
   shareFile = null
   share.setAttribute('aria-disabled', 'true')
   share.setAttribute('aria-busy', 'true')
-  const request = createShareImage(shareBody, emblem, person, category)
+  const request = import('./share-image.js?v=6.3.14-reading')
+    .then(({ createShareImage }) => {
+      if (shareImageRequest === request) return createShareImage(shareBody, emblem, person, category)
+    })
   shareImageRequest = request
   request.then(blob => {
     if (shareImageRequest !== request) return
@@ -912,14 +954,16 @@ form.addEventListener('submit', async event => {
       const today = localDay()
       const left = !testing && key ? matchingQuestion(key, today, latest.cooldowns) : 0
       if (left) {
-        showRestriction('同一件事 90 天内只能算一次', '还剩 ' + left + ' 天可以重算。现在可以去历史记录回看上次的结果。')
+        const record = records().find(item => daysLeft(item.date, today) > 0 && sameQuestion(key, normalizeQuestion(recordQuestion(item))))
+        showRestriction('同一件事 90 天内只能算一次', '还剩 ' + left + ' 天可以重算。', record)
         return
       }
       const quota = enforceDailyLimit ? datedQuota(latest.quota, today) : null
       if (quota && quota.count >= (quota.shared ? 2 : 1)) {
         updateShare()
-        if (quota.shared) showRestriction('今天的两次已用完', '明天可以再起卦。现在可以去历史记录回看结果。')
-        else showRestriction('今天的免费次数已用完', '去历史记录打开上次结果，再到分享页解锁第 2 次。')
+        const record = latest.records.find(item => item.date === today)
+        if (quota.shared) showRestriction('今天的两次已用完', '明天可以再起卦。', record)
+        else showRestriction('今天的免费次数已用完', '打开上次结果，再到分享页解锁第 2 次。', record)
         return
       }
       const id = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10)
@@ -992,8 +1036,11 @@ function switchCard(index, direction = 0) {
   document.documentElement.classList.remove('opening-share')
   syncCastTour()
   refreshCoach()
-  if (index === 2) renderHistory()
-  if (index === 3 && last !== index) shareBody.scrollTop = 0
+  if (index === 2 && last !== index) renderStory()
+  if (index === 3 && last !== index) {
+    shareBody.scrollTop = 0
+    loadSharePlateMask()
+  }
   if (index === 1 || index === 3) updateShare()
 }
 stage.addEventListener('animationend', event => {
@@ -1036,14 +1083,24 @@ function closeShare() {
   omen.focus({ preventScroll: true })
 }
 
-loadArtwork(cards[3], '--plate').then(image => {
-  const mask = document.createElement('canvas')
-  mask.width = Math.ceil(image.naturalWidth / 6)
-  mask.height = Math.ceil(image.naturalHeight / 6)
-  const ctx = mask.getContext('2d', { willReadFrequently: true })
-  ctx.drawImage(image, 0, 0, mask.width, mask.height)
-  sharePlateMask = ctx.getImageData(0, 0, mask.width, mask.height)
-}).catch(() => {})
+async function loadSharePlateMask() {
+  if (sharePlateMask || sharePlateMaskLoading) return
+  sharePlateMaskLoading = true
+  try {
+    const { loadArtwork } = await import('./share-image.js?v=6.3.14-reading')
+    const image = await loadArtwork(cards[3], '--plate')
+    const mask = document.createElement('canvas')
+    mask.width = Math.ceil(image.naturalWidth / 6)
+    mask.height = Math.ceil(image.naturalHeight / 6)
+    const ctx = mask.getContext('2d', { willReadFrequently: true })
+    ctx.drawImage(image, 0, 0, mask.width, mask.height)
+    sharePlateMask = ctx.getImageData(0, 0, mask.width, mask.height)
+  } catch {
+    // The share card has a geometric fallback while the mask is unavailable.
+  } finally {
+    sharePlateMaskLoading = false
+  }
+}
 
 deck.addEventListener('click', event => {
   if (current !== 3 || event.target.closest('a, button, article, figure')) return
@@ -1080,14 +1137,6 @@ deckNavigation.addEventListener('click', event => {
     if (index !== current) changeSlide(Math.sign(index - current), index)
   }
 })
-archives.addEventListener('click', event => {
-  const id = event.target.closest('button')?.dataset.record
-  const record = id && records().find(entry => entry.id === id)
-  if (!record) return
-  setOmen(record, false)
-  go(1, -1)
-})
-
 function route() {
   const [page, id, categoryKey, packedNumbers, sharedFace] = location.hash.slice(1).split('/')
   if (page === 'result' || page === 'share') {
@@ -1110,7 +1159,6 @@ function route() {
 }
 window.addEventListener('hashchange', route)
 function refreshToday() {
-  if (current === 2) renderHistory()
   if (enforceDailyLimit && (current === 1 || current === 3)) updateShare()
 }
 window.addEventListener('storage', e => { if (e.key === storageKey) refreshToday() })
@@ -1118,7 +1166,7 @@ window.addEventListener('pageshow', refreshToday)
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshToday() })
 setInterval(refreshToday, 60_000)
 
-const scrollAreas = '#card-history, #reading-scroll'
+const scrollAreas = '#reading-scroll'
 const gestureThreshold = 8
 const cardThreshold = 33
 const flickThreshold = 18
