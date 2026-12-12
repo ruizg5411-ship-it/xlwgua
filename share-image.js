@@ -1,5 +1,5 @@
 import qrcode from './vendor/qrcode.mjs'
-import { displayFontFor, questionFontFor } from './display-fonts.js?v=6.3.14-preload'
+import { displayFontFor, questionFontFor } from './display-fonts.js?v=6.3.14-expanded'
 
 const boardWidth = 1170
 const previewScale = 3

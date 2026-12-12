@@ -5,7 +5,7 @@
 }
 @font-face {
   font-family: Q11 Signboard;
-  src: url('./assets/v6/signboard.woff2') format('woff2');
+  src: url('./assets/v6/signboard.woff2?v=expanded-8256779272') format('woff2');
   font-display: swap;
 }
 :root {

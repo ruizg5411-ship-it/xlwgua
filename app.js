@@ -1,4 +1,4 @@
-import { displayFontFor, questionFontFor } from './display-fonts.js?v=6.3.14-preload'
+import { displayFontFor, questionFontFor } from './display-fonts.js?v=6.3.14-expanded'
 import { selectStory } from './stories.js?v=6.3.14-classics'
 import { cast, interpretation, localDay, daysLeft, normalizeQuestion } from './reading.js?v=6.3.14-reading'
 
@@ -324,7 +324,7 @@ function applyDisplayFont(element) {
 document.querySelectorAll(
   '.guide-disc :is(h1, h2, p), .number-slot span:not([id]), #cast-submit span, #review-input span, ' +
   '.action-pill, .share-skin, .share-page-action span:not(.share-icon), #story-title, #guide-tab, ' +
-  '#cast-tour-skip, #cast-tour-next'
+  '#cast-tour-skip, #cast-tour-next, .story-meaning strong'
 ).forEach(applyDisplayFont)
 
 function drawArc(element, text, radius, from, to, size, centerY, { button = false, font = displayFontFor(text) } = {}) {
@@ -829,7 +829,7 @@ function prepareShareDownload(name, emblem, person, category) {
   shareFile = null
   share.setAttribute('aria-disabled', 'true')
   share.setAttribute('aria-busy', 'true')
-  const request = import('./share-image.js?v=6.3.14-preload')
+  const request = import('./share-image.js?v=6.3.14-expanded')
     .then(({ createShareImage }) => {
       if (shareImageRequest === request) return createShareImage(shareBody, emblem, person, category)
     })
@@ -1108,7 +1108,7 @@ async function loadSharePlateMask() {
   if (sharePlateMask || sharePlateMaskLoading) return
   sharePlateMaskLoading = true
   try {
-    const { loadArtwork } = await import('./share-image.js?v=6.3.14-preload')
+    const { loadArtwork } = await import('./share-image.js?v=6.3.14-expanded')
     const image = await loadArtwork(cards[3], '--plate')
     const mask = document.createElement('canvas')
     mask.width = Math.ceil(image.naturalWidth / 6)
