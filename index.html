@@ -15,7 +15,7 @@
   <link rel="icon" href="data:,">
   <link rel="preload" href="./assets/v6/signboard.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/v6/cloud.webp" as="image">
-  <link rel="stylesheet" href="./style.css?v=6.3.14-stories">
+  <link rel="stylesheet" href="./style.css?v=6.3.14-classics">
   <title>算卦</title>
 <script>
 var _hmt = _hmt || [];
@@ -117,8 +117,12 @@ var _hmt = _hmt || [];
             <h1 id="story-title">周易小典故</h1>
             <div id="story-content" aria-live="polite">
               <h2 id="story-name"></h2>
-              <blockquote id="story-quote"></blockquote>
+              <div class="story-source">
+                <p id="story-source"></p>
+                <blockquote id="story-quote"></blockquote>
+              </div>
               <p id="story-text"></p>
+              <p class="story-meaning"><strong>寓意</strong> <span id="story-meaning"></span></p>
             </div>
           </article>
           <div class="card-art" aria-hidden="true"></div>
@@ -186,6 +190,6 @@ var _hmt = _hmt || [];
   <div id="notice" class="notice" hidden>
     <span id="notice-message" role="status" aria-live="polite"></span>
   </div>
-  <script type="module" src="./app.js?v=6.3.14-stories"></script>
+  <script type="module" src="./app.js?v=6.3.14-classics"></script>
 </body>
 </html>

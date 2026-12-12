@@ -7,7 +7,7 @@ const textWidth = 648
 const ink = '#503314'
 const backdrop = '#a92832'
 const displayFont = '"Q11 Signboard", "Ma Shan Zheng", KaiTi, cursive'
-const questionFont = '"Zhi Mang Xing", KaiTi, cursive'
+const questionFont = '"Songti SC", "Noto Serif CJK SC", SimSun, serif'
 const shareCode = qrcode(0, 'L')
 shareCode.addData('https://xlwgua.com')
 shareCode.make()
@@ -196,8 +196,7 @@ export async function createShareImage(article, emblem, person, category) {
     loadImage('./assets/v6/cloud.webp'),
     loadImage('./assets/v6/share-koi.webp'),
     document.fonts.load('36px "Q11 Signboard"', text),
-    document.fonts.load('36px "Ma Shan Zheng"', text),
-    document.fonts.load('36px "Zhi Mang Xing"', blocks.find(block => block.question)?.text ?? '')
+    document.fonts.load('36px "Ma Shan Zheng"', text)
   ])
   const canvas = document.createElement('canvas')
   const context = canvas.getContext('2d')

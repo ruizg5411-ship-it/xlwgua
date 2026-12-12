@@ -11,8 +11,10 @@ document.querySelector('#build-label').textContent = '版本 ' + build
 const cards = [...stage.querySelectorAll('.card')]
 const caster = cards[1]
 const storyName = document.querySelector('#story-name')
+const storySource = document.querySelector('#story-source')
 const storyQuote = document.querySelector('#story-quote')
 const storyText = document.querySelector('#story-text')
+const storyMeaning = document.querySelector('#story-meaning')
 const shareBody = document.querySelector('#reading-scroll')
 const shareArt = cards[3].querySelector('.card-art')
 const omenArt = caster.querySelector('.card-art')
@@ -677,15 +679,17 @@ function matchingQuestion(key, today, cooldowns) {
 async function renderStory() {
   const visit = ++storyVisit
   try {
-    const { selectStory } = await import('./stories.js?v=6.3.14-stories')
+    const { selectStory } = await import('./stories.js?v=6.3.14-classics')
     if (current !== 2 || visit !== storyVisit) return
     try { lastStory = Number(appStorage().getItem(storyKey) ?? lastStory) } catch {}
-    const { index, name, quote, text } = selectStory(lastStory)
+    const { index, title, source, quote, text, meaning } = selectStory(lastStory)
     lastStory = index
     try { appStorage().setItem(storyKey, String(index)) } catch {}
-    storyName.textContent = name
+    storyName.textContent = title
+    storySource.textContent = source
     storyQuote.textContent = quote
     storyText.textContent = text
+    storyMeaning.textContent = meaning
   } catch {
     if (current === 2 && visit === storyVisit) showNotice('暂时读不到典故，请刷新后重试。')
   }
@@ -808,7 +812,7 @@ function prepareShareDownload(name, emblem, person, category) {
   shareFile = null
   share.setAttribute('aria-disabled', 'true')
   share.setAttribute('aria-busy', 'true')
-  const request = import('./share-image.js?v=6.3.14-reading')
+  const request = import('./share-image.js?v=6.3.14-classics')
     .then(({ createShareImage }) => {
       if (shareImageRequest === request) return createShareImage(shareBody, emblem, person, category)
     })
@@ -1087,7 +1091,7 @@ async function loadSharePlateMask() {
   if (sharePlateMask || sharePlateMaskLoading) return
   sharePlateMaskLoading = true
   try {
-    const { loadArtwork } = await import('./share-image.js?v=6.3.14-reading')
+    const { loadArtwork } = await import('./share-image.js?v=6.3.14-classics')
     const image = await loadArtwork(cards[3], '--plate')
     const mask = document.createElement('canvas')
     mask.width = Math.ceil(image.naturalWidth / 6)
