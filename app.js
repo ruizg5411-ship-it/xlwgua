@@ -1,3 +1,4 @@
+import { displayFontFor } from './display-fonts.js?v=6.3.14-fonts'
 import { cast, interpretation, localDay, daysLeft, normalizeQuestion } from './reading.js?v=6.3.14-reading'
 
 // 开启后，正式模式恢复每日一卦免费、分享解锁第二卦。
@@ -316,8 +317,19 @@ function pointOnArc(angle, radius, centerX, centerY) {
   return [centerX + radius * Math.cos(radians), centerY + radius * Math.sin(radians)]
 }
 
+function applyDisplayFont(element) {
+  element.style.fontFamily = displayFontFor(element.textContent)
+}
+
+document.querySelectorAll(
+  '.guide-disc :is(h1, h2, p), .number-slot span:not([id]), #cast-submit span, #review-input span, ' +
+  '.action-pill, .share-skin, .share-page-action span:not(.share-icon), #story-title, #guide-tab, ' +
+  '#cast-tour-skip, #cast-tour-next'
+).forEach(applyDisplayFont)
+
 function drawArc(element, text, radius, from, to, size, centerY, { button = false } = {}) {
   const letters = [...text]
+  element.style.setProperty('--arc-font', displayFontFor(text))
   const points = letters.map((_, index) => {
     const angle = letters.length < 2 ? (from + to) / 2 : from + index * (to - from) / (letters.length - 1)
     const [x, y] = pointOnArc(angle, radius, 195, centerY)
@@ -479,6 +491,7 @@ function showCastTour(step) {
   const { target, text } = castTourSteps[step]
   castTour.toggleAttribute('data-round', target === submit)
   castTourText.textContent = text
+  applyDisplayFont(castTourText)
   castTourSpotlight.setAttribute('aria-label', text)
   positionCastTour()
   if (!castTour.open) castTour.showModal()
@@ -686,6 +699,7 @@ async function renderStory() {
     lastStory = index
     try { appStorage().setItem(storyKey, String(index)) } catch {}
     storyName.textContent = title
+    applyDisplayFont(storyName)
     storySource.textContent = source
     storyQuote.textContent = quote
     storyText.textContent = text
@@ -718,6 +732,8 @@ function fillOmen(record) {
   document.querySelector('#changed-order').textContent = '变卦 ' + ordinal(reading.changed.number)
   document.querySelector('#changed-name').textContent = reading.changed.name
   document.querySelector('#verdict').textContent = shortVerdict(verdict)
+  omen.querySelectorAll('#initial-order, #initial-name, #moving-name, #changed-order, #changed-name, #verdict')
+    .forEach(applyDisplayFont)
   const categoryLabel = document.querySelector('#omen-category')
   categoryLabel.textContent = record.category === '不分类' ? '' : (record.category || '')
   categoryLabel.hidden = !categoryLabel.textContent
@@ -793,6 +809,7 @@ function renderShare(record) {
     makeElement('p', shortVerdict(verdict) + '。' + verdict, 'reading-paragraph'),
     credit
   )
+  shareBody.querySelectorAll('.gua-title, .reading-ordinal, h2, h3, .reading-paragraph').forEach(applyDisplayFont)
   shareBody.scrollTop = 0
   cards[3].classList.toggle('share-with-reference', record.category !== '不分类')
   const { emblem, person: [name, y, width, height] } = shareScenes[record.category] ?? shareScenes.不分类
@@ -812,7 +829,7 @@ function prepareShareDownload(name, emblem, person, category) {
   shareFile = null
   share.setAttribute('aria-disabled', 'true')
   share.setAttribute('aria-busy', 'true')
-  const request = import('./share-image.js?v=6.3.14-classics')
+  const request = import('./share-image.js?v=6.3.14-fonts')
     .then(({ createShareImage }) => {
       if (shareImageRequest === request) return createShareImage(shareBody, emblem, person, category)
     })
@@ -1091,7 +1108,7 @@ async function loadSharePlateMask() {
   if (sharePlateMask || sharePlateMaskLoading) return
   sharePlateMaskLoading = true
   try {
-    const { loadArtwork } = await import('./share-image.js?v=6.3.14-classics')
+    const { loadArtwork } = await import('./share-image.js?v=6.3.14-fonts')
     const image = await loadArtwork(cards[3], '--plate')
     const mask = document.createElement('canvas')
     mask.width = Math.ceil(image.naturalWidth / 6)

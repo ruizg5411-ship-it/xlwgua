@@ -265,7 +265,7 @@ button:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 1
   left: calc(var(--arc-x) * var(--u));
   top: calc(var(--arc-y) * var(--u));
   transform: translate(-50%, -50%) rotate(var(--arc-rotation));
-  font: calc(var(--arc-size) * var(--u))/1 var(--display);
+  font: calc(var(--arc-size) * var(--u))/1 var(--arc-font, var(--display));
   white-space: pre;
   pointer-events: none;
 }
@@ -279,6 +279,7 @@ button:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 1
 }
 .arc-target .arc-glyph { top: calc(50% + var(--arc-y) * var(--u)); }
 .categories .arc { color: #ffe15b; }
+.categories .arc-glyph, #omen-category { font-family: var(--song); }
 .categories .arc[aria-pressed="true"] { color: #fff1a2; }
 .categories .arc[aria-pressed="true"] .arc-glyph {
   text-decoration: underline;

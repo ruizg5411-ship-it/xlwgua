@@ -1,4 +1,5 @@
 import qrcode from './vendor/qrcode.mjs'
+import { displayFontFor, songFont } from './display-fonts.js?v=6.3.14-fonts'
 
 const boardWidth = 1170
 const previewScale = 3
@@ -6,8 +7,6 @@ const center = boardWidth / 2
 const textWidth = 648
 const ink = '#503314'
 const backdrop = '#a92832'
-const displayFont = '"Q11 Signboard", "Ma Shan Zheng", KaiTi, cursive'
-const questionFont = '"Songti SC", "Noto Serif CJK SC", SimSun, serif'
 const shareCode = qrcode(0, 'L')
 shareCode.addData('https://xlwgua.com')
 shareCode.make()
@@ -86,7 +85,7 @@ function layOutReading(context, blocks) {
     const heading = block.tag === 'H2'
     const subheading = block.tag === 'H3'
     const fontSize = heading ? 53 : subheading ? 42 : 36
-    const font = fontSize + 'px ' + (block.question ? questionFont : displayFont)
+    const font = fontSize + 'px ' + (block.question ? songFont : displayFontFor(block.text))
     context.font = font
     if (heading || subheading) y += heading ? 29 : 21
     if (block.paragraph) y += block.interpretation ? 10 : 18
@@ -149,9 +148,9 @@ function drawDiagrams(context, { y, diagrams }) {
     const x = center + (index - 0.5) * (width + gap)
     const left = x - width / 2
     context.fillStyle = ink
-    context.font = '36px ' + displayFont
+    context.font = '36px ' + displayFontFor(title)
     context.fillText(title, x, y, width)
-    context.font = '39px ' + displayFont
+    context.font = '39px ' + displayFontFor(order)
     context.fillText(order, x, y + 40, width)
     context.fillStyle = '#78541b'
     for (const [line, solid] of lines.entries()) {
