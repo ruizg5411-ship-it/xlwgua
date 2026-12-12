@@ -36,8 +36,13 @@ function fontCovers(text, exclusiveGlyphs) {
   return true
 }
 
+export function questionFontFor(text) {
+  return fontCovers(text, signboardGlyphs) ? signboardFont : songFont
+}
+
 export function displayFontFor(text) {
-  if (fontCovers(text, signboardGlyphs)) return signboardFont
+  const preferred = questionFontFor(text)
+  if (preferred === signboardFont) return preferred
   if ([...text].every(character => /\s/u.test(character) || maShanGlyphs.has(character))) return maShanFont
   return songFont
 }

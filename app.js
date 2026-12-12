@@ -1,4 +1,5 @@
-import { displayFontFor } from './display-fonts.js?v=6.3.14-fonts'
+import { displayFontFor, questionFontFor } from './display-fonts.js?v=6.3.14-preload'
+import { selectStory } from './stories.js?v=6.3.14-classics'
 import { cast, interpretation, localDay, daysLeft, normalizeQuestion } from './reading.js?v=6.3.14-reading'
 
 // 开启后，正式模式恢复每日一卦免费、分享解锁第二卦。
@@ -91,7 +92,6 @@ let categoryOverride = null
 let currentReading = null
 let sharingRecord = null
 let guideMotion
-let storyVisit = 0
 let lastStory = -1
 let previousResult
 let sharePlateMask
@@ -327,9 +327,9 @@ document.querySelectorAll(
   '#cast-tour-skip, #cast-tour-next'
 ).forEach(applyDisplayFont)
 
-function drawArc(element, text, radius, from, to, size, centerY, { button = false } = {}) {
+function drawArc(element, text, radius, from, to, size, centerY, { button = false, font = displayFontFor(text) } = {}) {
   const letters = [...text]
-  element.style.setProperty('--arc-font', displayFontFor(text))
+  element.style.setProperty('--arc-font', font)
   const points = letters.map((_, index) => {
     const angle = letters.length < 2 ? (from + to) / 2 : from + index * (to - from) / (letters.length - 1)
     const [x, y] = pointOnArc(angle, radius, 195, centerY)
@@ -376,9 +376,12 @@ function visibleQuestion(text) {
 }
 
 function updateQuestionArc() {
-  const text = visibleQuestion(question.value.trim() || question.placeholder)
+  const fullQuestion = question.value.trim() || question.placeholder
+  const text = visibleQuestion(fullQuestion)
+  const font = questionFontFor(fullQuestion)
+  question.style.fontFamily = font
   const spread = Math.min(125, Math.max(56, (text.length - 1) * 13))
-  drawArc(questionArc, text, 118, -90 - spread / 2, -90 + spread / 2, 18, 228)
+  drawArc(questionArc, text, 118, -90 - spread / 2, -90 + spread / 2, 18, 228, { font })
   refreshCategory()
 }
 
@@ -689,24 +692,17 @@ function matchingQuestion(key, today, cooldowns) {
     sameQuestion(key, previous) ? Math.max(left, daysLeft(date, today)) : left, 0)
 }
 
-async function renderStory() {
-  const visit = ++storyVisit
-  try {
-    const { selectStory } = await import('./stories.js?v=6.3.14-classics')
-    if (current !== 2 || visit !== storyVisit) return
-    try { lastStory = Number(appStorage().getItem(storyKey) ?? lastStory) } catch {}
-    const { index, title, source, quote, text, meaning } = selectStory(lastStory)
-    lastStory = index
-    try { appStorage().setItem(storyKey, String(index)) } catch {}
-    storyName.textContent = title
-    applyDisplayFont(storyName)
-    storySource.textContent = source
-    storyQuote.textContent = quote
-    storyText.textContent = text
-    storyMeaning.textContent = meaning
-  } catch {
-    if (current === 2 && visit === storyVisit) showNotice('暂时读不到典故，请刷新后重试。')
-  }
+function renderStory() {
+  try { lastStory = Number(appStorage().getItem(storyKey) ?? lastStory) } catch {}
+  const { index, title, source, quote, text, meaning } = selectStory(lastStory)
+  lastStory = index
+  try { appStorage().setItem(storyKey, String(index)) } catch {}
+  storyName.textContent = title
+  applyDisplayFont(storyName)
+  storySource.textContent = source
+  storyQuote.textContent = quote
+  storyText.textContent = text
+  storyMeaning.textContent = meaning
 }
 
 function movingName(reading) {
@@ -736,6 +732,7 @@ function fillOmen(record) {
     .forEach(applyDisplayFont)
   const categoryLabel = document.querySelector('#omen-category')
   categoryLabel.textContent = record.category === '不分类' ? '' : (record.category || '')
+  applyDisplayFont(categoryLabel)
   categoryLabel.hidden = !categoryLabel.textContent
   omenArt.querySelectorAll('.omen-character').forEach(node => node.remove())
   const { emblem, person } = shareScenes[record.category] ?? shareScenes.不分类
@@ -750,7 +747,9 @@ function fillOmen(record) {
   const fullQuestion = recordQuestion(record) || '未填写问题'
   const asked = visibleQuestion(fullQuestion)
   const spread = Math.min(125, Math.max(50, (asked.length - 1) * 13))
-  drawArc(document.querySelector('#omen-question'), asked, 118, -90 - spread / 2, -90 + spread / 2, 18, 228)
+  drawArc(document.querySelector('#omen-question'), asked, 118, -90 - spread / 2, -90 + spread / 2, 18, 228, {
+    font: questionFontFor(fullQuestion)
+  })
   for (const [i, key, from, to] of [[0, 'upper', -146, -121], [1, 'lower', -102, -78], [2, 'moving', -58, -34]]) {
     drawArc(document.querySelector('#omen-' + key), chineseDigits(record.numbers[i]), 116, from, to, 21, 618)
   }
@@ -786,6 +785,7 @@ function renderShare(record) {
   )
   const asked = recordQuestion(record)
   const shareQuestion = makeElement('p', asked ? '问：「' + asked + '」' : '未填写问题', 'reading-question')
+  shareQuestion.style.fontFamily = questionFontFor(shareQuestion.textContent)
   const showQuestion = Boolean(asked || record.id)
   const source = makeElement('a', '《周易》经文出处')
   source.href = 'https://github.com/shengyustudio/i-ching-hexagrams'
@@ -829,7 +829,7 @@ function prepareShareDownload(name, emblem, person, category) {
   shareFile = null
   share.setAttribute('aria-disabled', 'true')
   share.setAttribute('aria-busy', 'true')
-  const request = import('./share-image.js?v=6.3.14-fonts')
+  const request = import('./share-image.js?v=6.3.14-preload')
     .then(({ createShareImage }) => {
       if (shareImageRequest === request) return createShareImage(shareBody, emblem, person, category)
     })
@@ -1025,6 +1025,7 @@ function clearCardDrag(card) {
 function switchCard(index, direction = 0) {
   const last = current
   current = index
+  if (index === 2 && last !== index) renderStory()
   const moving = direction && index !== last && !reducedMotion.matches
   clearTimeout(pageTimer)
   cards.forEach((card, i) => {
@@ -1057,7 +1058,6 @@ function switchCard(index, direction = 0) {
   document.documentElement.classList.remove('opening-share')
   syncCastTour()
   refreshCoach()
-  if (index === 2 && last !== index) renderStory()
   if (index === 3 && last !== index) {
     shareBody.scrollTop = 0
     loadSharePlateMask()
@@ -1108,7 +1108,7 @@ async function loadSharePlateMask() {
   if (sharePlateMask || sharePlateMaskLoading) return
   sharePlateMaskLoading = true
   try {
-    const { loadArtwork } = await import('./share-image.js?v=6.3.14-fonts')
+    const { loadArtwork } = await import('./share-image.js?v=6.3.14-preload')
     const image = await loadArtwork(cards[3], '--plate')
     const mask = document.createElement('canvas')
     mask.width = Math.ceil(image.naturalWidth / 6)

@@ -1,5 +1,5 @@
 import qrcode from './vendor/qrcode.mjs'
-import { displayFontFor, songFont } from './display-fonts.js?v=6.3.14-fonts'
+import { displayFontFor, questionFontFor } from './display-fonts.js?v=6.3.14-preload'
 
 const boardWidth = 1170
 const previewScale = 3
@@ -85,7 +85,8 @@ function layOutReading(context, blocks) {
     const heading = block.tag === 'H2'
     const subheading = block.tag === 'H3'
     const fontSize = heading ? 53 : subheading ? 42 : 36
-    const font = fontSize + 'px ' + (block.question ? songFont : displayFontFor(block.text))
+    const fontFamily = block.question ? questionFontFor(block.text) : displayFontFor(block.text)
+    const font = fontSize + 'px ' + fontFamily
     context.font = font
     if (heading || subheading) y += heading ? 29 : 21
     if (block.paragraph) y += block.interpretation ? 10 : 18

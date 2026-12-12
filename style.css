@@ -12,7 +12,6 @@
   color-scheme: light;
   --song: "Songti SC", "Noto Serif CJK SC", SimSun, serif;
   --display: "Q11 Signboard", "Ma Shan Zheng", KaiTi, cursive;
-  --question: var(--song);
   --clerical: var(--song);
   --hexagram-order-size: clamp(9px, 3.333333cqw, 14px);
   --red: #a92832;
@@ -279,7 +278,6 @@ button:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 1
 }
 .arc-target .arc-glyph { top: calc(50% + var(--arc-y) * var(--u)); }
 .categories .arc { color: #ffe15b; }
-.categories .arc-glyph, #omen-category { font-family: var(--song); }
 .categories .arc[aria-pressed="true"] { color: #fff1a2; }
 .categories .arc[aria-pressed="true"] .arc-glyph {
   text-decoration: underline;
@@ -294,14 +292,13 @@ button:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 1
   height: calc(63 * var(--u));
   text-align: center;
   font-size: max(16px, calc(19 * var(--u)));
-  font-family: var(--question);
+  font-family: var(--display);
   -webkit-text-fill-color: transparent;
   appearance: none;
 }
 .inline-question:focus { -webkit-text-fill-color: var(--gold-ink); caret-color: var(--gold-ink); outline: 0; }
 .inline-question::placeholder { opacity: 0; }
 .inline-question:focus + .question-arc { visibility: hidden; }
-.question-arc .arc-glyph, #omen-question .arc-glyph { font-family: var(--question); }
 .number-slot {
   position: absolute;
   top: calc(var(--y) * var(--u));
@@ -545,7 +542,7 @@ button:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 1
 }
 .reading-scroll .reading-question {
   margin: 0 0 calc(3 * var(--u));
-  font: clamp(10px, calc(12 * var(--u)), 14px) / 1 var(--question);
+  font: clamp(10px, calc(12 * var(--u)), 14px) / 1 var(--display);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
