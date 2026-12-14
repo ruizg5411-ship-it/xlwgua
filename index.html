@@ -1106,6 +1106,13 @@
   setH(); window.addEventListener('resize', setH); window.addEventListener('orientationchange', setH);
 }catch(e){}})();
 </script>
+<style>
+  /* 文字与图形分开：八卦下移缩小，铜钱避开标题，下半装饰退后 */
+  #gate .gateBagua { top:66%; width:min(44vw,176px); }
+  #gate .gateCoin:nth-of-type(1) { left:4% !important; top:46% !important; }
+  #gate .gateBottom .gateDeco { opacity:.5; }
+  #gate .gateTitle, #gate .gateSub { text-shadow:0 2px 14px rgba(20,2,30,.9),0 0 26px rgba(20,2,30,.55); }
+</style>
 </head>
 <body data-state="gate">
 <div id="scene" aria-label="3D 八卦盘场景：选起卦方式时可直接转动八卦盘进入数字起卦、点铜钱翻转进入铜钱起卦，也可点护守签或按钮；数字起卦转盘时可拨盘、松手减速停到数字；拖动空白处旋转视角，双指缩放"></div>
