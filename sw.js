@@ -1,4 +1,4 @@
-const CACHE_NAME = 'q11-dual-20261214i'
+const CACHE_NAME = 'q11-dual-20261214j'
 const CORE_ASSETS = [
   './',
   './index.html',

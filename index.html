@@ -1163,6 +1163,27 @@
       radial-gradient(ellipse 90% 65% at 50% 118%, rgba(120,60,140,.34), transparent 70%),
       linear-gradient(180deg, #9c2430 0%, #7c1f36 34%, #4c1a44 58%, #2e123e 78%, #2e123e 100%); }
 </style>
+<style>
+  /* 整页一条红→紫渐变，上下两半不再各刷一层 */
+  #gate { background:linear-gradient(180deg,#dd5550 0%,#c93a3e 26%,#a92832 46%,#7c1f36 64%,#4c1a44 82%,#2e123e 92%,#2e123e 100%); }
+  #gate .gateTop { background:radial-gradient(ellipse 90% 60% at 50% -15%, rgba(255,190,100,.35), transparent 70%); }
+  #gate .gateBottom { background:
+      radial-gradient(1.5px 1.5px at 12% 22%, rgba(255,240,200,.95) 50%, transparent 51%),
+      radial-gradient(1px 1px at 28% 64%, rgba(255,240,200,.8) 50%, transparent 51%),
+      radial-gradient(2px 2px at 44% 16%, rgba(255,225,170,.95) 50%, transparent 51%),
+      radial-gradient(1px 1px at 61% 38%, rgba(255,240,200,.75) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 76% 14%, rgba(255,240,200,.9) 50%, transparent 51%),
+      radial-gradient(1px 1px at 88% 46%, rgba(255,240,200,.8) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 68% 72%, rgba(255,233,184,.85) 50%, transparent 51%),
+      radial-gradient(1px 1px at 18% 82%, rgba(255,233,184,.7) 50%, transparent 51%); }
+  /* 人物后面的背景圆圈和透明云光晕不要 */
+  #gateCenter .gateGlow { display:none; }
+  /* 北斗七星光效加强 */
+  #gate .gateBottom .gateDeco polyline { stroke:#ffe6b4; stroke-width:2;
+    filter:drop-shadow(0 0 6px rgba(255,215,140,1)) drop-shadow(0 0 16px rgba(255,190,100,.75)) drop-shadow(0 0 30px rgba(255,170,80,.4)); }
+  #gate .gateBottom .gateDeco g[fill="#ffe9b8"] circle { fill:#fff3d6;
+    filter:drop-shadow(0 0 6px rgba(255,220,150,1)) drop-shadow(0 0 14px rgba(255,195,105,.8)); }
+</style>
 </head>
 <body data-state="gate">
 <div id="scene" aria-label="3D 八卦盘场景：选起卦方式时可直接转动八卦盘进入数字起卦、点铜钱翻转进入铜钱起卦，也可点护守签或按钮；数字起卦转盘时可拨盘、松手减速停到数字；拖动空白处旋转视角，双指缩放"></div>
