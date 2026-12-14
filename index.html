@@ -1076,6 +1076,13 @@
   body { height: 100dvh; min-height: 100dvh; background-color: #dd5550; }
   #scene { height: 100dvh; }
 </style>
+<style>
+  /* 主屏幕全屏模式底部黑边修复：固定背景层铺满物理屏幕 */
+  html { background: linear-gradient(180deg,#9c2430 0%,#a92832 42%,#c93a3e 78%,#dd5550 100%) #dd5550; }
+  body::before { content:""; position:fixed; inset:-80px 0; z-index:-1;
+    background: linear-gradient(180deg,#9c2430 0%,#a92832 42%,#c93a3e 78%,#dd5550 100%); }
+  #scene { height:100lvh; }
+</style>
 </head>
 <body data-state="gate">
 <div id="scene" aria-label="3D 八卦盘场景：选起卦方式时可直接转动八卦盘进入数字起卦、点铜钱翻转进入铜钱起卦，也可点护守签或按钮；数字起卦转盘时可拨盘、松手减速停到数字；拖动空白处旋转视角，双指缩放"></div>
