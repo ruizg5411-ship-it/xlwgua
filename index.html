@@ -1232,7 +1232,7 @@ document.addEventListener('DOMContentLoaded',function initDipper(){try{
   var scene=new THREE.Scene();
   var camera=new THREE.OrthographicCamera(-1,1,1,-1,0.1,10); camera.position.z=5;
   // 北斗七星：斗勺四星 + 斗柄三星（避开下方文字区）
-  var pts=[[-0.36,0.34],[-0.33,0.12],[-0.19,0.15],[-0.22,0.36],[-0.06,0.43],[0.10,0.52],[0.27,0.67]];
+  var pts=[[-0.40,0.28],[-0.37,-0.02],[-0.20,0.02],[-0.23,0.30],[-0.05,0.38],[0.13,0.48],[0.32,0.66]];
   var order=[3,0,1,2,3,4,5,6];
   var lineGeo=new THREE.BufferGeometry().setFromPoints(order.map(function(i){return new THREE.Vector3(pts[i][0],pts[i][1],0)}));
   var line=new THREE.Line(lineGeo,new THREE.LineBasicMaterial({color:0xffd896,transparent:true,opacity:0.6}));
@@ -1246,11 +1246,11 @@ document.addEventListener('DOMContentLoaded',function initDipper(){try{
   var tex=new THREE.CanvasTexture(c);
   var sprites=pts.map(function(p,i){
     var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
-    sp.position.set(p[0],p[1],0); sp.scale.set(0.11,0.11,1); sp.userData.phase=i*0.9; scene.add(sp); return sp;
+    sp.position.set(p[0],p[1],0); sp.scale.set(0.16,0.16,1); sp.userData.phase=i*0.9; scene.add(sp); return sp;
   });
   // 沿星座流动的光束
   var beam=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0.95}));
-  beam.scale.set(0.20,0.20,1); scene.add(beam);
+  beam.scale.set(0.30,0.30,1); scene.add(beam);
   var path=order.map(function(i){return pts[i]});
   var segs=[],total=0;
   for(var i=0;i<path.length-1;i++){var dx=path[i+1][0]-path[i][0],dy=path[i+1][1]-path[i][1];var len=Math.hypot(dx,dy);segs.push(len);total+=len;}
