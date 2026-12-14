@@ -1079,9 +1079,11 @@
 <style>
   /* 主屏幕全屏模式底部黑边修复：固定背景层铺满物理屏幕 */
   html { background: linear-gradient(180deg,#9c2430 0%,#a92832 42%,#c93a3e 78%,#dd5550 100%) #dd5550; }
-  body::before { content:""; position:fixed; inset:-80px 0; z-index:-1;
-    background: linear-gradient(180deg,#9c2430 0%,#a92832 42%,#c93a3e 78%,#dd5550 100%); }
   #scene { height:100lvh; }
+</style>
+<style>
+  /* 背景本体上下延展：选择页上下两半背景直接拉满物理屏幕，不加色块 */
+  #gate { top:-90px; bottom:-90px; height:auto; }
 </style>
 </head>
 <body data-state="gate">
