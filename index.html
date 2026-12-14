@@ -1287,9 +1287,7 @@ document.addEventListener('DOMContentLoaded',function initDipper(){try{
 document.addEventListener('DOMContentLoaded',function(){try{
   var img=document.querySelector('#gateGodWrap img.gateGodAnim'); if(!img) return;
   img.removeAttribute('srcset'); img.src='./assets/god-sharp.webp?v=20261215';
-  ['beardLayer','handLayer','whiskLayer'].forEach(function(cls){
-    var layer=img.cloneNode(); layer.className='gateGodAnim '+cls; img.parentNode.appendChild(layer);
-  });
+  /* 不再叠分层，避免重影；只留一张高清图 */
 }catch(e){}});
 </script>
 <script>
