@@ -1,4 +1,4 @@
-const CACHE_NAME = 'q11-dual-20261214g'
+const CACHE_NAME = 'q11-dual-20261214h'
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -32,7 +32,7 @@ function isCacheable(request, response) {
 async function networkFirst(request) {
   const cache = await caches.open(CACHE_NAME)
   try {
-    const response = await fetch(request)
+    const response = await fetch(request, { cache: 'no-cache' })
     if (isCacheable(request, response)) cache.put(request, response.clone())
     return response
   } catch {
@@ -50,7 +50,7 @@ async function cacheFirst(request) {
   const cache = await caches.open(CACHE_NAME)
   const cached = await cache.match(request, { ignoreSearch: false })
   if (cached) return cached
-  const response = await fetch(request)
+  const response = await fetch(request, { cache: 'no-cache' })
   if (isCacheable(request, response)) cache.put(request, response.clone())
   return response
 }

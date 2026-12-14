@@ -1137,6 +1137,10 @@
     document.documentElement.classList.add('standalone');
 }catch(e){}})();
 </script>
+<style>
+  /* 根本原因：底部露的是 html 红色底。底色改成下半背景末端紫色，露出也无缝 */
+  html, body { background:#2e123e; background-color:#2e123e; }
+</style>
 </head>
 <body data-state="gate">
 <div id="scene" aria-label="3D 八卦盘场景：选起卦方式时可直接转动八卦盘进入数字起卦、点铜钱翻转进入铜钱起卦，也可点护守签或按钮；数字起卦转盘时可拨盘、松手减速停到数字；拖动空白处旋转视角，双指缩放"></div>
