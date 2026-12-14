@@ -1141,6 +1141,28 @@
   /* 根本原因：底部露的是 html 红色底。底色改成下半背景末端紫色，露出也无缝 */
   html, body { background:#2e123e; background-color:#2e123e; }
 </style>
+<style>
+  /* 北斗七星：实线+光效，星点只亮暗不伸缩 */
+  #gate .gateBottom .gateDeco polyline { stroke:rgba(255,230,180,.9); stroke-width:1.6;
+    stroke-dasharray:none; animation:dipperGlow 3s ease-in-out infinite;
+    filter:drop-shadow(0 0 4px rgba(255,210,130,.9)) drop-shadow(0 0 10px rgba(255,190,100,.45)); }
+  #gate .gateBottom .gateDeco g[fill] circle { animation:dipperBright 2.6s ease-in-out infinite; }
+  @keyframes dipperBright { 0%,100%{opacity:.65} 50%{opacity:1} }
+  @keyframes dipperGlow { 0%,100%{opacity:.75} 50%{opacity:1} }
+  /* 底部断层根源：渐变在页面底边还没走到末端色就被截断，露出更深的底色。
+     让下半渐变提前收尾到底色，页面底边以上已是纯底色，露出部分无缝。 */
+  #gate .gateBottom { background:
+      radial-gradient(1.5px 1.5px at 12% 22%, rgba(255,240,200,.95) 50%, transparent 51%),
+      radial-gradient(1px 1px at 28% 64%, rgba(255,240,200,.8) 50%, transparent 51%),
+      radial-gradient(2px 2px at 44% 16%, rgba(255,225,170,.95) 50%, transparent 51%),
+      radial-gradient(1px 1px at 61% 38%, rgba(255,240,200,.75) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 76% 14%, rgba(255,240,200,.9) 50%, transparent 51%),
+      radial-gradient(1px 1px at 88% 46%, rgba(255,240,200,.8) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 68% 72%, rgba(255,233,184,.85) 50%, transparent 51%),
+      radial-gradient(1px 1px at 18% 82%, rgba(255,233,184,.7) 50%, transparent 51%),
+      radial-gradient(ellipse 90% 65% at 50% 118%, rgba(120,60,140,.34), transparent 70%),
+      linear-gradient(180deg, #9c2430 0%, #7c1f36 34%, #4c1a44 58%, #2e123e 78%, #2e123e 100%); }
+</style>
 </head>
 <body data-state="gate">
 <div id="scene" aria-label="3D 八卦盘场景：选起卦方式时可直接转动八卦盘进入数字起卦、点铜钱翻转进入铜钱起卦，也可点护守签或按钮；数字起卦转盘时可拨盘、松手减速停到数字；拖动空白处旋转视角，双指缩放"></div>
