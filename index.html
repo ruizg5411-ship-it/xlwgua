@@ -1113,6 +1113,30 @@
   #gate .gateBottom .gateDeco { opacity:.5; }
   #gate .gateTitle, #gate .gateSub { text-shadow:0 2px 14px rgba(20,2,30,.9),0 0 26px rgba(20,2,30,.55); }
 </style>
+<style>
+  /* 北斗七星动效：星点轮流闪烁、连线流光、整组缓漂 */
+  #gate .gateBottom .gateDeco polyline { stroke:rgba(255,225,170,.75); stroke-width:1.4;
+    stroke-dasharray:4 6; animation:dipperFlow 3.2s linear infinite; }
+  #gate .gateBottom .gateDeco g[fill] circle { transform-box:fill-box; transform-origin:center;
+    animation:dipperTwinkle 2.6s ease-in-out infinite; filter:drop-shadow(0 0 5px rgba(255,220,150,.95)); }
+  #gate .gateBottom .gateDeco g[fill] circle:nth-child(2){animation-delay:.37s}
+  #gate .gateBottom .gateDeco g[fill] circle:nth-child(3){animation-delay:.74s}
+  #gate .gateBottom .gateDeco g[fill] circle:nth-child(4){animation-delay:1.11s}
+  #gate .gateBottom .gateDeco g[fill] circle:nth-child(5){animation-delay:1.48s}
+  #gate .gateBottom .gateDeco g[fill] circle:nth-child(6){animation-delay:1.85s}
+  #gate .gateBottom .gateDeco g[fill] circle:nth-child(7){animation-delay:2.22s}
+  @keyframes dipperTwinkle { 0%,100%{transform:scale(1);opacity:.75} 50%{transform:scale(1.9);opacity:1} }
+  @keyframes dipperFlow { to { stroke-dashoffset:-40; } }
+  /* 主屏幕全屏再补高：盖住底部露出区，标题位置不变 */
+  html.standalone #gate { height:calc(var(--app-h,100dvh) + 80px); }
+  html.standalone #gate .gateBottom { padding-bottom:calc(116px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))); }
+</style>
+<script>
+(function(){try{
+  if(window.navigator.standalone||window.matchMedia('(display-mode: standalone)').matches)
+    document.documentElement.classList.add('standalone');
+}catch(e){}})();
+</script>
 </head>
 <body data-state="gate">
 <div id="scene" aria-label="3D 八卦盘场景：选起卦方式时可直接转动八卦盘进入数字起卦、点铜钱翻转进入铜钱起卦，也可点护守签或按钮；数字起卦转盘时可拨盘、松手减速停到数字；拖动空白处旋转视角，双指缩放"></div>
