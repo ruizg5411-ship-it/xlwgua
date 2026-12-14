@@ -1217,6 +1217,68 @@ document.addEventListener('DOMContentLoaded',function(){try{
   #gate .gateBottom .gateDeco { transform:translateY(-72px) scaleY(-1); }
   #gate .gateBottom .gateDeco path { transform:translate(26px,10px); }
 </style>
+<style>
+  /* 北斗改 three.js 渲染，SVG 版隐藏（月亮与星轨圈保留） */
+  #gate .gateBottom .gateDeco polyline, #gate .gateBottom .gateDeco g[fill="#ffe9b8"] { display:none; }
+  #dipper3d { position:absolute; inset:0; z-index:1; width:100%; height:100%; pointer-events:none; }
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function initDipper(){try{
+  if(!window.THREE){setTimeout(initDipper,300);return;}
+  var host=document.querySelector('#gate .gateBottom'); if(!host) return;
+  var canvas=document.createElement('canvas'); canvas.id='dipper3d'; host.appendChild(canvas);
+  var renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+  var scene=new THREE.Scene();
+  var camera=new THREE.OrthographicCamera(-1,1,1,-1,0.1,10); camera.position.z=5;
+  // 北斗七星：斗勺四星 + 斗柄三星（避开下方文字区）
+  var pts=[[-0.40,0.30],[-0.37,0.02],[-0.20,0.05],[-0.23,0.32],[-0.05,0.40],[0.13,0.50],[0.32,0.68]];
+  var order=[3,0,1,2,3,4,5,6];
+  var lineGeo=new THREE.BufferGeometry().setFromPoints(order.map(function(i){return new THREE.Vector3(pts[i][0],pts[i][1],0)}));
+  var line=new THREE.Line(lineGeo,new THREE.LineBasicMaterial({color:0xffd896,transparent:true,opacity:0.85}));
+  scene.add(line);
+  // 光晕贴图
+  var c=document.createElement('canvas'); c.width=c.height=128;
+  var ctx=c.getContext('2d'); var grd=ctx.createRadialGradient(64,64,0,64,64,64);
+  grd.addColorStop(0,'rgba(255,246,220,1)'); grd.addColorStop(0.25,'rgba(255,220,150,0.85)');
+  grd.addColorStop(0.6,'rgba(255,195,105,0.28)'); grd.addColorStop(1,'rgba(255,190,100,0)');
+  ctx.fillStyle=grd; ctx.fillRect(0,0,128,128);
+  var tex=new THREE.CanvasTexture(c);
+  var sprites=pts.map(function(p,i){
+    var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
+    sp.position.set(p[0],p[1],0); sp.scale.set(0.16,0.16,1); sp.userData.phase=i*0.9; scene.add(sp); return sp;
+  });
+  // 沿星座流动的光束
+  var beam=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0.95}));
+  beam.scale.set(0.30,0.30,1); scene.add(beam);
+  var path=order.map(function(i){return pts[i]});
+  var segs=[],total=0;
+  for(var i=0;i<path.length-1;i++){var dx=path[i+1][0]-path[i][0],dy=path[i+1][1]-path[i][1];var len=Math.hypot(dx,dy);segs.push(len);total+=len;}
+  function resize(){
+    var w=host.clientWidth,h=host.clientHeight; if(!w||!h) return;
+    renderer.setSize(w,h,false);
+    var a=w/h; camera.left=-a; camera.right=a; camera.top=1; camera.bottom=-1; camera.updateProjectionMatrix();
+  }
+  resize(); window.addEventListener('resize',resize);
+  var t0=performance.now();
+  (function animate(now){
+    requestAnimationFrame(animate);
+    var gate=document.getElementById('gate');
+    if(!gate||gate.style.display==='none'||!host.clientWidth) return;
+    if(canvas.width!==Math.round(host.clientWidth*Math.min(devicePixelRatio||1,2))) resize();
+    var t=((now||performance.now())-t0)/1000;
+    sprites.forEach(function(sp){sp.material.opacity=0.72+0.28*Math.sin(t*2.2+sp.userData.phase);});
+    var d=(t*0.22%1)*total;
+    for(var i=0;i<segs.length;i++){
+      if(d<=segs[i]){var f=segs[i]?d/segs[i]:0;
+        beam.position.set(path[i][0]+(path[i+1][0]-path[i][0])*f,path[i][1]+(path[i+1][1]-path[i][1])*f,0);break;}
+      d-=segs[i];
+    }
+    line.material.opacity=0.68+0.22*Math.sin(t*1.6);
+    renderer.render(scene,camera);
+  })(performance.now());
+}catch(e){}});
+</script>
 </head>
 <body data-state="gate">
 <div id="scene" aria-label="3D 八卦盘场景：选起卦方式时可直接转动八卦盘进入数字起卦、点铜钱翻转进入铜钱起卦，也可点护守签或按钮；数字起卦转盘时可拨盘、松手减速停到数字；拖动空白处旋转视角，双指缩放"></div>
