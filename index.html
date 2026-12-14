@@ -1184,6 +1184,34 @@
   #gate .gateBottom .gateDeco g[fill="#ffe9b8"] circle { fill:#fff3d6;
     filter:drop-shadow(0 0 6px rgba(255,220,150,1)) drop-shadow(0 0 14px rgba(255,195,105,.8)); }
 </style>
+<style>
+  /* 北斗七星光效设计：实线底光 + 一束光沿线流动 + 星点光晕呼吸 */
+  #gate .gateBottom .gateDeco polyline { stroke:rgba(255,214,150,.55); stroke-width:1.6;
+    filter:drop-shadow(0 0 5px rgba(255,205,125,.8)); animation:none; }
+  #gate .gateBottom .gateDeco polyline.dipperBeam { stroke:#fff6dc; stroke-width:2.4;
+    stroke-linecap:round; stroke-dasharray:46 420; animation:dipperBeam 4.5s linear infinite;
+    filter:drop-shadow(0 0 7px rgba(255,225,160,1)) drop-shadow(0 0 18px rgba(255,195,105,.85)); }
+  @keyframes dipperBeam { from{stroke-dashoffset:466} to{stroke-dashoffset:0} }
+  #gate .gateBottom .gateDeco circle.dipperHalo { fill:rgba(255,220,155,.18);
+    animation:dipperHalo 3s ease-in-out infinite; }
+  @keyframes dipperHalo { 0%,100%{opacity:.35} 50%{opacity:.95} }
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){try{
+  var svg=document.querySelector('#gate .gateBottom .gateDeco'); if(!svg) return;
+  var line=svg.querySelector('polyline');
+  var beam=line.cloneNode(); beam.setAttribute('class','dipperBeam'); beam.removeAttribute('stroke-dasharray');
+  line.parentNode.insertBefore(beam,line.nextSibling);
+  var stars=svg.querySelectorAll('g[fill="#ffe9b8"] circle');
+  stars.forEach(function(c,i){
+    var h=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    h.setAttribute('cx',c.getAttribute('cx')); h.setAttribute('cy',c.getAttribute('cy'));
+    h.setAttribute('r',(+c.getAttribute('r')*2.1).toFixed(1)); h.setAttribute('class','dipperHalo');
+    h.style.animationDelay=(i*0.43)+'s';
+    c.parentNode.insertBefore(h,c);
+  });
+}catch(e){}});
+</script>
 </head>
 <body data-state="gate">
 <div id="scene" aria-label="3D 八卦盘场景：选起卦方式时可直接转动八卦盘进入数字起卦、点铜钱翻转进入铜钱起卦，也可点护守签或按钮；数字起卦转盘时可拨盘、松手减速停到数字；拖动空白处旋转视角，双指缩放"></div>
