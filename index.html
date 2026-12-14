@@ -1070,6 +1070,12 @@
     .zwTop .zwSpacer { width: 64px; }
   }
 </style>
+<style>
+  /* iPhone Safari 底部黑边修复：画布与背景铺满动态视口 */
+  html { background: #dd5550; height: 100dvh; }
+  body { height: 100dvh; min-height: 100dvh; background-color: #dd5550; }
+  #scene { height: 100dvh; }
+</style>
 </head>
 <body data-state="gate">
 <div id="scene" aria-label="3D 八卦盘场景：选起卦方式时可直接转动八卦盘进入数字起卦、点铜钱翻转进入铜钱起卦，也可点护守签或按钮；数字起卦转盘时可拨盘、松手减速停到数字；拖动空白处旋转视角，双指缩放"></div>
