@@ -1220,7 +1220,7 @@ document.addEventListener('DOMContentLoaded',function(){try{
 <style>
   /* 北斗改 three.js 渲染，SVG 版隐藏（月亮与星轨圈保留） */
   #gate .gateBottom .gateDeco polyline, #gate .gateBottom .gateDeco g[fill="#ffe9b8"] { display:none; }
-  #dipper3d { position:absolute; left:0; right:0; top:0; z-index:1; width:100%; height:calc(100% + 90px); pointer-events:none; }
+  #dipper3d { position:absolute; inset:0; z-index:1; width:100%; height:100%; pointer-events:none; }
 </style>
 <script>
 document.addEventListener('DOMContentLoaded',function initDipper(){try{
@@ -1278,6 +1278,28 @@ document.addEventListener('DOMContentLoaded',function initDipper(){try{
     renderer.render(scene,camera);
   })(performance.now());
 }catch(e){}});
+</script>
+<style>
+  /* 底部断开真凶：选择页下方露的是 3D 场景的红色底。场景底色改末端紫，与渐变无缝 */
+  html, body, #scene { background:#2e123e !important; background-color:#2e123e !important; }
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){try{
+  var img=document.querySelector('#gateGodWrap img.gateGodAnim'); if(!img) return;
+  img.removeAttribute('srcset'); img.src='./assets/god-sharp.webp?v=20261215';
+  ['beardLayer','handLayer','whiskLayer'].forEach(function(cls){
+    var layer=img.cloneNode(); layer.className='gateGodAnim '+cls; img.parentNode.appendChild(layer);
+  });
+}catch(e){}});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var gate=document.getElementById('gate'),scene=document.getElementById('scene');
+  if(!gate||!scene) return;
+  function sync(){scene.style.visibility=(gate.style.display!=='none')?'hidden':'visible';}
+  sync(); new MutationObserver(sync).observe(gate,{attributes:true,attributeFilter:['style','class']});
+  setInterval(sync,800);
+});
 </script>
 </head>
 <body data-state="gate">
