@@ -1303,6 +1303,11 @@ document.addEventListener('DOMContentLoaded',function(){
   /* 渐变提前收尾：页面底边以上已是纯末端紫，与露出区同色无硬边 */
   #gate { background:linear-gradient(180deg,#dd5550 0%,#c93a3e 24%,#a92832 42%,#7c1f36 58%,#4c1a44 70%,#2e123e 80%,#2e123e 100%); }
 </style>
+<style>
+  /* 人物只做整体轻微浮动，不叠层不重影 */
+  #gateGodWrap img.gateGodAnim { animation:godFloat 3.6s ease-in-out infinite; }
+  @keyframes godFloat { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(-5px)} }
+</style>
 </head>
 <body data-state="gate">
 <div id="scene" aria-label="3D 八卦盘场景：选起卦方式时可直接转动八卦盘进入数字起卦、点铜钱翻转进入铜钱起卦，也可点护守签或按钮；数字起卦转盘时可拨盘、松手减速停到数字；拖动空白处旋转视角，双指缩放"></div>
