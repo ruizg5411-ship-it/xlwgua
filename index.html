@@ -5521,7 +5521,7 @@ function buildZwShare(){
   g.fillText("命宫在"+ming.branchName+(mingStars.borrowed?"（无主星，借对宫）":"")+" · "+chart.juName+" · 命主"+chart.mingzhu+" 身主"+chart.shenzhu,450,300);
   g.fillStyle="#ffd98a";g.font="700 62px 'Songti SC','STSong',serif";
   g.fillText(mingStars.stars.join(" · ")||"命宫无主星",450,368);
-  chartShareGod(g,726,352,"其他",150);
+  
   /* 总评一句 */
   var one=chart.readingOne||"";
   g.beginPath();g.roundRect(130,416,640,168,20);
@@ -5559,12 +5559,13 @@ function buildZwShare(){
   g.fillStyle="rgba(74,20,80,.75)";g.fill();
   g.strokeStyle="rgba(243,212,138,.7)";g.lineWidth=2;g.stroke();
   g.fillStyle="#ffd98a";g.font="700 34px 'Songti SC','STSong',serif";
-  g.fillText(chart.juName,450,gy+ch*1.5-44);
+  g.fillText(chart.juName,450,gy+ch*1.5-4);
   g.fillStyle="#f7e8ff";g.font="24px 'Songti SC','STSong',serif";
-  g.fillText("命宫 "+ming.branchName+" · "+(mingStars.stars.join("、")||"无主星"),450,gy+ch*1.5+2);
-  g.fillText("命主"+chart.mingzhu+" · 身主"+chart.shenzhu,450,gy+ch*1.5+42);
+  g.fillText("命宫 "+ming.branchName+" · "+(mingStars.stars.join("、")||"无主星"),450,gy+ch*1.5+42);
+  g.fillText("命主"+chart.mingzhu+" · 身主"+chart.shenzhu,450,gy+ch*1.5+82);
   /* 底部：二维码 + 出生资料（开关） */
   drawQRPlaceholder(g,150,1104,132);
+  chartShareGod(g,692,1170,"其他",148);
   g.fillStyle="rgba(247,232,255,.92)";g.font="23px 'Songti SC','STSong',serif";
   g.textAlign="left";
   g.fillText("扫码排自己的命盘",316,1122);
@@ -5572,7 +5573,7 @@ function buildZwShare(){
   g.fillText("xlwgua.com",316,1182);
   if(chartShare.includeBirth){
     g.fillStyle="#ffe9b8";g.font="22px 'Songti SC','STSong',serif";
-    wrapText(g,zwBirthTextLast,316,1200,430,30,2);
+    wrapText(g,zwBirthTextLast,316,1200,320,30,2);
     g.textAlign="center";
   }else{
     g.textAlign="center";
@@ -5595,7 +5596,7 @@ function buildBzShare(){
   g.fillText("日主 "+dayChar+bz.dayWx+" · 八字"+bz.strength,450,300);
   g.fillStyle="#b03a1e";g.font="700 58px 'Songti SC','STSong',serif";
   g.fillText("喜用 "+(bz.strength==="中和"?"五行流通":bz.favor),450,366);
-  chartShareGod(g,726,352,"求财",150);
+  
   /* 四柱表 */
   var gx=130,gy=420,cw=160;
   bz.pillars.forEach(function(p,i){
@@ -5629,7 +5630,7 @@ function buildBzShare(){
   /* 五行条 */
   var max=Math.max.apply(null,BZ_WX_ORDER.map(function(w){return bz.wxCount[w];}));
   BZ_WX_ORDER.forEach(function(w,i){
-    var y=902+i*42;
+    var y=890+i*38;
     g.fillStyle="#7a3b14";g.font="700 26px 'Songti SC','STSong',serif";
     g.textAlign="right";g.fillText(w,196,y);
     g.beginPath();g.roundRect(216,y-11,420,22,11);
@@ -5646,14 +5647,15 @@ function buildBzShare(){
   g.textAlign="center";
   /* 底部 */
   drawQRPlaceholder(g,150,1082,132);
+  chartShareGod(g,692,1148,"求财",148);
   g.fillStyle="#5c2a0e";g.font="23px 'Songti SC','STSong',serif";
   g.textAlign="left";
-  g.fillText("扫码排自己的八字",316,1144);
+  g.fillText("扫码排自己的八字",316,1130);
   g.fillStyle="rgba(122,59,20,.8)";g.font="21px 'Songti SC','STSong',serif";
-  g.fillText("xlwgua.com",316,1160);
+  g.fillText("xlwgua.com",316,1174);
   if(chartShare.includeBirth){
     g.fillStyle="#7a3b14";g.font="22px 'Songti SC','STSong',serif";
-    wrapText(g,bzBirthTextLast,316,1222,430,30,2);
+    wrapText(g,bzBirthTextLast,316,1222,320,30,2);
     g.textAlign="center";
   }else{
     g.textAlign="center";
@@ -6293,6 +6295,13 @@ function sceneReady(){
 <style>
   #ziweiEn{bottom:calc(28% - 9px);font-size:4.5px;letter-spacing:.34em;
     text-align:right;padding-left:0;padding-right:13%}
+</style>
+<style>
+  /* 流年/流月/流日/流时日期控件：iOS 日期框固有宽度会溢出 flex 与时辰框交叠 */
+  .zwSelRow .zwField,.zwLunarRow .zwField{flex:1 1 0;min-width:0}
+  .zwSelRow input,.zwSelRow select,.zwLunarRow input,.zwLunarRow select{
+    width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+  .zwSelRow input[type="date"]{padding:0 8px;font-size:14px}
 </style>
 </body>
 </html>
