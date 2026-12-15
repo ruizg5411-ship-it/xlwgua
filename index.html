@@ -6061,7 +6061,7 @@ function sceneReady(){
     var renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:true});
     renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
     var scene=new THREE.Scene();
-    var camera=new THREE.PerspectiveCamera(38,0.5,0.1,100);camera.position.z=7.2;
+    var camera=new THREE.PerspectiveCamera(38,0.5,0.1,100);camera.position.z=7.8;
     function ring(radius,opacity,symbols){
       var outer=new THREE.Group(),spin=new THREE.Group();outer.add(spin);
       var band=new THREE.Mesh(new THREE.RingGeometry(radius*0.90,radius,180),
@@ -6092,9 +6092,9 @@ function sceneReady(){
     var chars=['命宫','兄弟','夫妻','子女','财帛','疾厄','迁移','交友','事业','田宅','福德','父母','紫微','天机','太阳','武曲'];
     var chars2=['乾','坤','震','巽','坎','离','艮','兑','☰','☷','☳','☴','☵','☲','☶','☱'];
     var chars3=['天同','廉贞','天府','太阴','贪狼','巨门','天相','天梁','七杀','破军','文昌','文曲','左辅','右弼','禄存','天马'];
-    var r1=ring(2.55,0.95,chars);r1.outer.rotation.set(0.82,0,0.08);r1.outer.position.y=0.15;
-    var r2=ring(2.65,1.0,chars2);r2.outer.rotation.set(0.42,-0.30,-0.55);r2.outer.position.y=-0.15;
-    var r3=ring(2.95,0.35,chars3);r3.outer.rotation.set(-0.58,0.48,0.68);
+    var r1=ring(2.15,0.95,chars);r1.outer.rotation.set(0.82,0,0.08);r1.outer.position.y=0.15;
+    var r2=ring(2.25,1.0,chars2);r2.outer.rotation.set(0.42,-0.30,-0.55);r2.outer.position.y=-0.15;
+    var r3=ring(2.5,0.35,chars3);r3.outer.rotation.set(-0.58,0.48,0.68);
     var last=performance.now();
     function frame(now){
       requestAnimationFrame(frame);
