@@ -4253,15 +4253,15 @@ function buildTalisman(includeQuestion){
   g.fillStyle="#274435";g.font="20px Xingshu,'Songti SC',serif";
   g.fillText(result.ben.short+"卦",803,gy+138);
   /* 左上竖排内容（右→左）：卦名 / 动爻变卦 / 标语 / 结论 */
-  vtext(result.ben.full,300,86,58,"#1d2b22","700 ");
+  vtext(result.ben.full,292,74,44,"#1d2b22","700 ");
   var mv=(result.moving.length?result.moving.map(function(i){return YAO_NAMES[i];}).join("")+"爻动":"无动爻")+(result.bian?" · "+result.bian.full:"");
-  vtext(mv,222,72,36,"#274435");
-  vtext("心有所问 · 卦有所答",162,72,27,"#5a7a66");
+  vtext(mv,222,62,28,"#274435");
+  vtext("心有所问 · 卦有所答",168,62,21,"#5a7a66");
   var concl=result.concl.replace(/[，。；、]/g,"，");
   var per=13,cols=[];
   for(var k=0;k<concl.length&&cols.length<2;k+=per)cols.push(concl.slice(k,k+per));
-  cols.forEach(function(col,ci){vtext(col,104-ci*52,72,30,"#274435");});
-  if(includeQuestion)vtext((result.category+" · "+result.question).slice(0,16),352,72,24,"#8a4a2e");
+  cols.forEach(function(col,ci){vtext(col,116-ci*44,62,24,"#274435");});
+  if(includeQuestion)vtext((result.category+" · "+result.question).slice(0,14),344,62,19,"#8a4a2e");
   return c;
 }
 function renderShare(){
