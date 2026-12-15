@@ -6269,5 +6269,18 @@ function sceneReady(){
   #gate{position:fixed !important;inset:0 !important;height:auto !important;top:0 !important;bottom:0 !important;
     background:linear-gradient(180deg,#dd5550 0%,#c93a3e 30%,#a92832 52%,#7c1f36 72%,#4c1a44 88%,#2e123e 98%,#2e123e 100%) !important}
 </style>
+<style>
+  /* 首页底部色块：standalone 高度规则特异性更高压过了 inset:0，渐变被拉长、
+     可见底边还没走到末端色就露底。统一高度并让渐变提前收尾到末端紫 */
+  html.standalone #gate{position:fixed !important;inset:0 !important;height:auto !important;top:0 !important;bottom:0 !important;
+    background:linear-gradient(180deg,#dd5550 0%,#c93a3e 30%,#a92832 52%,#7c1f36 70%,#4c1a44 82%,#2e123e 90%,#2e123e 100%) !important}
+  #ziweiEn{position:absolute;left:50%;transform:translateX(-50%);width:68%;bottom:calc(28% - 20px);
+    text-align:right;padding-right:6%;box-sizing:border-box;z-index:3;pointer-events:none;
+    font-size:10px;letter-spacing:.35em;color:#e8c98a;opacity:.9;text-shadow:0 1px 6px rgba(20,2,30,.6)}
+</style>
+<script>
+(function(){var g=document.getElementById('gate');if(!g||document.getElementById('ziweiEn'))return;
+  var d=document.createElement('div');d.id='ziweiEn';d.textContent='ZIWEI ASTROLOGY';g.appendChild(d);})();
+</script>
 </body>
 </html>
