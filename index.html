@@ -6196,5 +6196,32 @@ function sceneReady(){
 <style>
   #modePill{left:auto !important;right:12px !important;transform:none !important;max-width:62vw}
 </style>
+<style>
+  /* 首页整体上移：标题、人物、星环一起往上收 */
+  #calliTop{top:16% !important}
+  #calliBottom{bottom:28% !important}
+  #gateCenter{top:43% !important}
+  #cover3d{transform:translateY(-5%)}
+  /* 算卦内页底部露色根因：旧规则 html,body,#scene 紫色 !important 压过了脚本的内联底色。
+     按状态给 html/body 定底色：选择页/紫微紫，算卦各状态与场景末端同红 */
+  html:has(body[data-state="gate"]),html:has(body[data-state="ziwei"]),
+  body[data-state="gate"],body[data-state="ziwei"]{background:#2e123e !important;background-color:#2e123e !important}
+  html:has(body[data-state="ask"]),html:has(body[data-state="coin"]),
+  html:has(body[data-state="number"]),html:has(body[data-state="free"]),
+  html:has(body[data-state="result"]),
+  body[data-state="ask"],body[data-state="coin"],body[data-state="number"],
+  body[data-state="free"],body[data-state="result"]{background:#d84a4a !important;background-color:#d84a4a !important}
+</style>
+<script>
+(function(){
+  function syncTheme(){
+    var st=document.body.dataset.state||'gate';
+    var c=(st==='gate'||st==='ziwei')?'#2e123e':'#d84a4a';
+    var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',c);
+  }
+  new MutationObserver(syncTheme).observe(document.body,{attributes:true,attributeFilter:['data-state']});
+  syncTheme();
+})();
+</script>
 </body>
 </html>
