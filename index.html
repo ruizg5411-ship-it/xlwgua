@@ -6158,5 +6158,17 @@ function sceneReady(){
   #calliTop{top:19% !important}
   #calliBottom{bottom:16% !important}
 </style>
+<script>
+(function(){
+  if('serviceWorker' in navigator){
+    navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update();});
+    var reloaded=false;
+    navigator.serviceWorker.addEventListener('controllerchange',function(){
+      if(reloaded)return;reloaded=true;
+      if(!sessionStorage.getItem('swReloaded')){sessionStorage.setItem('swReloaded','1');location.reload();}
+    });
+  }
+})();
+</script>
 </body>
 </html>
