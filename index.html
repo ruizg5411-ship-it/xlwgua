@@ -1316,6 +1316,7 @@ document.addEventListener('DOMContentLoaded',function(){
   #gateGua{top:0;height:50%}
   #gateZiwei{bottom:0;height:50%}
 </style>
+<style>@font-face{font-family:Xingshu;src:url("assets/ma-shan-zheng.woff2") format("woff2");font-display:swap}</style>
 </head>
 <body data-state="gate">
 <div id="scene" aria-label="3D 八卦盘场景：选起卦方式时可直接转动八卦盘进入数字起卦、点铜钱翻转进入铜钱起卦，也可点护守签或按钮；数字起卦转盘时可拨盘、松手减速停到数字；拖动空白处旋转视角，双指缩放"></div>
@@ -4234,31 +4235,33 @@ function buildTalisman(includeQuestion){
   g.fillStyle="#cdeeda";g.fillRect(0,0,900,1200);
   if(SHARE_POSTER.complete&&SHARE_POSTER.naturalWidth)g.drawImage(SHARE_POSTER,0,0,900,1200);
   g.textAlign="center";g.textBaseline="middle";
-  /* 右上角竖版品牌：小二维码 + 竖排玄靈問卦 */
-  g.fillStyle="rgba(255,255,255,.92)";g.beginPath();g.roundRect(736,24,142,150,16);g.fill();
-  drawQRPlaceholder(g,748,36,92);
-  g.fillStyle="#274435";g.font="700 24px 'Songti SC','STSong',serif";
-  "玄靈問卦".split("").forEach(function(ch,i){g.fillText(ch,858,48+i*27);});
-  g.font="17px 'Songti SC','STSong',serif";g.fillStyle="#5a7a66";
-  g.fillText("xlwgua.com",807,158);
-  /* 顶部内容：标语、卦名、动爻、结论 */
-  g.fillStyle="#7a5a2e";g.font="27px 'Songti SC','STSong',serif";
-  g.fillText("心有所问 · 卦有所答",360,58);
-  g.fillStyle="#1d2b22";g.font="700 84px 'Songti SC','STSong',serif";
-  g.fillText(result.ben.full,360,138);
-  g.fillStyle="#8a4a2e";g.font="34px 'Songti SC','STSong',serif";
-  var mv=result.moving.length?result.moving.map(function(i){return YAO_NAMES[i]+"动";}).join("、"):"无动爻";
-  g.fillText(mv+(result.bian?" → "+result.bian.full:""),360,208);
-  g.fillStyle="#274435";g.font="32px 'Songti SC','STSong',serif";
-  wrapText(g,result.concl,360,268,620,44,2);
-  if(includeQuestion){g.fillStyle="#5a7a66";g.font="25px 'Songti SC','STSong',serif";
-    wrapText(g,result.category+" · "+result.question,360,352,620,36,1);}
-  /* 卦象六爻小图（左上内容区下） */
-  var lx=300,ly=330;
-  for(var i=5;i>=0;i--){var y=ly+(5-i)*22,isMv=result.moving.indexOf(i)>=0;
+  function vtext(txt,x,y,size,color,weight){
+    g.fillStyle=color;g.font=(weight||"")+size+"px Xingshu,'Songti SC','STSong',serif";
+    txt.split("").forEach(function(ch,i){g.fillText(ch,x,y+i*(size*1.18));});
+  }
+  /* 右上角：二维码 + 卦象图标（黄框位置） */
+  g.fillStyle="rgba(255,255,255,.95)";g.beginPath();g.roundRect(736,30,134,134,14);g.fill();
+  drawQRPlaceholder(g,748,42,110);
+  g.fillStyle="#274435";g.font="19px Xingshu,'Songti SC',serif";
+  g.fillText("扫码问卦",803,182);
+  /* 卦象图标：六爻 */
+  var gx=748,gy=206;
+  for(var i=5;i>=0;i--){var y=gy+(5-i)*20,isMv=result.moving.indexOf(i)>=0;
     g.fillStyle=isMv?"#c0392b":"#274435";
-    if(result.lines[i])g.fillRect(lx,y,120,13);
-    else{g.fillRect(lx,y,50,13);g.fillRect(lx+70,y,50,13);}}
+    if(result.lines[i])g.fillRect(gx,y,110,12);
+    else{g.fillRect(gx,y,46,12);g.fillRect(gx+64,y,46,12);}}
+  g.fillStyle="#274435";g.font="20px Xingshu,'Songti SC',serif";
+  g.fillText(result.ben.short+"卦",803,gy+138);
+  /* 左上竖排内容（右→左）：卦名 / 动爻变卦 / 标语 / 结论 */
+  vtext(result.ben.full,300,86,58,"#1d2b22","700 ");
+  var mv=(result.moving.length?result.moving.map(function(i){return YAO_NAMES[i];}).join("")+"爻动":"无动爻")+(result.bian?" · "+result.bian.full:"");
+  vtext(mv,222,72,36,"#274435");
+  vtext("心有所问 · 卦有所答",162,72,27,"#5a7a66");
+  var concl=result.concl.replace(/[，。；、]/g,"，");
+  var per=13,cols=[];
+  for(var k=0;k<concl.length&&cols.length<2;k+=per)cols.push(concl.slice(k,k+per));
+  cols.forEach(function(col,ci){vtext(col,104-ci*52,72,30,"#274435");});
+  if(includeQuestion)vtext((result.category+" · "+result.question).slice(0,16),352,72,24,"#8a4a2e");
   return c;
 }
 function renderShare(){
