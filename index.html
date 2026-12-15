@@ -2428,64 +2428,42 @@ function makeFaceTexture(){
   var S=1024,c=document.createElement("canvas");
   c.width=c.height=S;
   var x=c.getContext("2d"),cx=S/2,cy=S/2;
-  x.fillStyle="#f2e3c2";
-  x.beginPath();x.arc(cx,cy,512,0,Math.PI*2);x.fill();
-  x.fillStyle="#241207";
-  x.beginPath();x.arc(cx,cy,505,0,Math.PI*2);x.fill();
-  x.fillStyle="#f2e3c2";
-  x.beginPath();x.arc(cx,cy,382,0,Math.PI*2);x.fill();
-  x.strokeStyle="#c9973f";
-  [505,486,382,366].forEach(function(r){
-    x.lineWidth=r===486?3:5;
-    x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.stroke();
-  });
-  var trigrams=[
-    {ch:"乾",bars:[1,1,1]},{ch:"巽",bars:[0,1,1]},
-    {ch:"坎",bars:[0,1,0]},{ch:"艮",bars:[0,0,1]},
-    {ch:"坤",bars:[0,0,0]},{ch:"震",bars:[1,0,0]},
-    {ch:"离",bars:[1,0,1]},{ch:"兑",bars:[1,1,0]}
+  x.fillStyle="#f2e3c2";x.beginPath();x.arc(cx,cy,512,0,Math.PI*2);x.fill();
+  x.strokeStyle="#c9973f";x.lineWidth=6;x.beginPath();x.arc(cx,cy,500,0,Math.PI*2);x.stroke();
+  /* 后天八卦方位，参考图版式：八边形爻线+内圈字圆牌+外圈自然字 */
+  var tri=[
+    {ch:"离",nat:"火",bars:[1,0,1]},{ch:"坤",nat:"地",bars:[0,0,0]},
+    {ch:"兑",nat:"泽",bars:[1,1,0]},{ch:"乾",nat:"天",bars:[1,1,1]},
+    {ch:"坎",nat:"水",bars:[0,1,0]},{ch:"艮",nat:"山",bars:[0,0,1]},
+    {ch:"震",nat:"雷",bars:[1,0,0]},{ch:"巽",nat:"风",bars:[0,1,1]}
   ];
-  x.fillStyle="#e8be6a";
   x.textAlign="center";x.textBaseline="middle";
   for(var i=0;i<8;i++){
     var a=-Math.PI/2+i*Math.PI/4;
-    x.save();
-    x.translate(cx,cy);x.rotate(a);
-    x.fillRect(-2,-505,4,123);
-    x.font="700 34px 'Songti SC','STSong','Noto Serif SC',serif";
-    x.fillText(trigrams[i].ch,0,-462);
+    x.save();x.translate(cx,cy);x.rotate(a);
+    x.fillStyle="#241207";
     for(var b=0;b<3;b++){
-      var ry=-428+b*22;
-      var solid=trigrams[i].bars[2-b]===1;
-      if(solid){x.fillRect(-34,ry-6,68,12);}
-      else{x.fillRect(-34,ry-6,28,12);x.fillRect(6,ry-6,28,12);}
+      var ry=-398+b*46;
+      if(tri[i].bars[2-b]===1){x.fillRect(-86,ry-13,172,26);}
+      else{x.fillRect(-86,ry-13,74,26);x.fillRect(12,ry-13,74,26);}
     }
+    x.beginPath();x.arc(0,-228,52,0,Math.PI*2);x.fill();
+    x.fillStyle="#e8be6a";x.font="700 54px 'Songti SC','STSong','Noto Serif SC',serif";
+    x.fillText(tri[i].ch,0,-226);
+    x.fillStyle="#b8a888";x.beginPath();x.arc(0,-462,34,0,Math.PI*2);x.fill();
+    x.fillStyle="#f7efdb";x.font="700 36px 'Songti SC','STSong','Noto Serif SC',serif";
+    x.fillText(tri[i].nat,0,-460);
     x.restore();
   }
-  x.fillStyle="#8a5a24";
-  for(var t=0;t<24;t++){
-    var ta=t*Math.PI/12;
-    x.save();x.translate(cx,cy);x.rotate(ta);
-    x.fillRect(-2,-362,4,t%3===0?20:11);
-    x.restore();
-  }
-  var R=252;
-  x.fillStyle="#f7efdb";
-  x.beginPath();x.arc(cx,cy,R,0,Math.PI*2);x.fill();
-  x.fillStyle="#17100c";
-  x.beginPath();x.arc(cx,cy,R,-Math.PI/2,Math.PI/2);x.fill();
+  var R=128;
+  x.fillStyle="#f7efdb";x.beginPath();x.arc(cx,cy,R,0,Math.PI*2);x.fill();
+  x.fillStyle="#17100c";x.beginPath();x.arc(cx,cy,R,-Math.PI/2,Math.PI/2);x.fill();
   x.beginPath();x.arc(cx,cy-R/2,R/2,0,Math.PI*2);x.fill();
-  x.fillStyle="#f7efdb";
-  x.beginPath();x.arc(cx,cy+R/2,R/2,0,Math.PI*2);x.fill();
+  x.fillStyle="#f7efdb";x.beginPath();x.arc(cx,cy+R/2,R/2,0,Math.PI*2);x.fill();
   x.beginPath();x.arc(cx,cy-R/2,R/6.5,0,Math.PI*2);x.fill();
-  x.fillStyle="#17100c";
-  x.beginPath();x.arc(cx,cy+R/2,R/6.5,0,Math.PI*2);x.fill();
-  x.strokeStyle="#c9973f";x.lineWidth=6;
-  x.beginPath();x.arc(cx,cy,R+4,0,Math.PI*2);x.stroke();
-  x.fillStyle="#a92832";
-  x.beginPath();x.arc(cx,cy,13,0,Math.PI*2);x.fill();
-  x.strokeStyle="#e8be6a";x.lineWidth=3;
-  x.beginPath();x.arc(cx,cy,13,0,Math.PI*2);x.stroke();
+  x.fillStyle="#17100c";x.beginPath();x.arc(cx,cy+R/2,R/6.5,0,Math.PI*2);x.fill();
+  x.strokeStyle="#c9973f";x.lineWidth=5;x.beginPath();x.arc(cx,cy,R+3,0,Math.PI*2);x.stroke();
+  x.fillStyle="#a92832";x.beginPath();x.arc(cx,cy,11,0,Math.PI*2);x.fill();
   var tex=new THREE.CanvasTexture(c);
   tex.colorSpace=THREE.SRGBColorSpace;
   tex.anisotropy=renderer.capabilities.getMaxAnisotropy();
@@ -6062,5 +6040,66 @@ function sceneReady(){
 })();
 </script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){});});}</script>
+<style>
+  #cover3d{position:absolute;inset:0;z-index:0;pointer-events:none}
+  #gate .gateTop,#gate .gateBottom{position:relative;z-index:2}
+</style>
+<script>
+(function(){
+  function init(){
+    var gate=document.getElementById('gate');
+    if(!gate||typeof THREE==='undefined'){setTimeout(init,300);return;}
+    var canvas=document.createElement('canvas');canvas.id='cover3d';gate.insertBefore(canvas,gate.firstChild);
+    var renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:true});
+    renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+    var scene=new THREE.Scene();
+    var camera=new THREE.PerspectiveCamera(38,0.5,0.1,100);camera.position.z=6;
+    function ring(radius,opacity,symbols){
+      var outer=new THREE.Group(),spin=new THREE.Group();outer.add(spin);
+      var band=new THREE.Mesh(new THREE.RingGeometry(radius*0.90,radius,180),
+        new THREE.MeshBasicMaterial({color:0xd4af37,transparent:true,opacity:opacity*0.14,side:THREE.DoubleSide,depthWrite:false}));
+      spin.add(band);
+      [radius*0.90,radius].forEach(function(r,k){
+        var pts=[];for(var i=0;i<=180;i++){var a=i/180*Math.PI*2;pts.push(new THREE.Vector3(Math.cos(a)*r,Math.sin(a)*r,0));}
+        var line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),
+          new THREE.LineBasicMaterial({color:0xf0d48a,transparent:true,opacity:opacity*(k?0.95:0.65)}));
+        spin.add(line);
+      });
+      var sp=[];for(var i=0;i<72;i++){var a=i/72*Math.PI*2,r1=radius*(i%6===0?0.62:0.90);
+        sp.push(new THREE.Vector3(Math.cos(a)*r1,Math.sin(a)*r1,0),new THREE.Vector3(Math.cos(a)*radius*0.90,Math.sin(a)*radius*0.90,0));}
+      spin.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(sp),
+        new THREE.LineBasicMaterial({color:0xe8c877,transparent:true,opacity:opacity*0.55})));
+      symbols.forEach(function(ch,i){
+        var c=document.createElement('canvas');c.width=c.height=128;var g=c.getContext('2d');
+        g.fillStyle='#f0d48a';g.font='700 64px serif';g.textAlign='center';g.textBaseline='middle';g.fillText(ch,64,68);
+        var m=new THREE.Mesh(new THREE.PlaneGeometry(0.44,0.44),
+          new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,opacity:opacity,depthWrite:false,side:THREE.DoubleSide}));
+        var a=i/symbols.length*Math.PI*2;
+        m.position.set(Math.cos(a)*radius*0.95,Math.sin(a)*radius*0.95,0.01);m.rotation.z=a-Math.PI/2;
+        spin.add(m);
+      });
+      scene.add(outer);
+      return {outer:outer,spin:spin};
+    }
+    var chars=['乾','兑','离','震','巽','坎','艮','坤','☰','☱','☲','☳','☴','☵','☶','☷'];
+    var r1=ring(2.6,0.85,chars);r1.outer.rotation.set(1.12,0,0.08);r1.outer.position.y=0.55;
+    var r2=ring(2.55,0.95,chars.slice().reverse());r2.outer.rotation.set(0.52,-0.38,-0.62);r2.outer.position.y=0.35;
+    var r3=ring(3.3,0.30,chars);r3.outer.rotation.set(-0.58,0.48,0.68);
+    var last=performance.now();
+    function frame(now){
+      requestAnimationFrame(frame);
+      var dt=Math.min(0.05,(now-last)/1000);last=now;
+      if(getComputedStyle(gate).display==='none')return;
+      var w=gate.clientWidth,h=gate.clientHeight;
+      if(canvas.width!==w*renderer.getPixelRatio()){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+      r1.spin.rotation.z-=0.008*dt;r2.spin.rotation.z+=0.013*dt;r3.spin.rotation.z+=0.006*dt;
+      r1.outer.rotation.y+=0.0025*dt;r2.outer.rotation.x+=0.0018*dt;r3.outer.rotation.y-=0.002*dt;
+      renderer.render(scene,camera);
+    }
+    requestAnimationFrame(frame);
+  }
+  init();
+})();
+</script>
 </body>
 </html>
