@@ -1294,7 +1294,7 @@ document.addEventListener('DOMContentLoaded',function(){try{
 document.addEventListener('DOMContentLoaded',function(){
   var gate=document.getElementById('gate'),scene=document.getElementById('scene');
   if(!gate||!scene) return;
-  function sync(){scene.style.visibility=(gate.style.display!=='none')?'hidden':'visible';}
+  function sync(){var cs=getComputedStyle(gate);scene.style.visibility=(cs.display!=='none'&&cs.visibility!=='hidden'&&+cs.opacity>0.05)?'hidden':'visible';}
   sync(); new MutationObserver(sync).observe(gate,{attributes:true,attributeFilter:['style','class']});
   setInterval(sync,800);
 });
