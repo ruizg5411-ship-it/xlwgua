@@ -6094,7 +6094,7 @@ function sceneReady(){
     var chars3=['天同','廉贞','天府','太阴','贪狼','巨门','天相','天梁','七杀','破军','文昌','文曲','左辅','右弼','禄存','天马'];
     var r1=ring(2.15,0.95,chars);r1.outer.rotation.set(0.82,0,0.08);r1.outer.position.y=0.85;
     var r2=ring(2.25,1.0,chars2);r2.outer.rotation.set(0.42,-0.30,-0.55);r2.outer.position.y=-0.35;
-    var r3=ring(2.5,0.35,chars3);r3.outer.rotation.set(-0.58,0.48,0.68);r3.outer.position.y=-0.95;
+    var r3=ring(2.5,0.35,chars3);r3.outer.rotation.set(-0.58,0.48,0.68);r3.outer.position.y=-1.35;
     var last=performance.now();
     function frame(now){
       requestAnimationFrame(frame);
@@ -6152,6 +6152,11 @@ function sceneReady(){
   /* 内页背景渐变末端收尾到底色，底部不露断色块 */
   #scene{background:linear-gradient(180deg,#dd5550 0%,#c93a3e 34%,#a92832 58%,#6e1420 80%,#3d0a10 92%,#3d0a10 100%) !important}
   #ziwei{background:linear-gradient(180deg,#7c1f36 0%,#4c1a44 45%,#2e123e 80%,#2e123e 100%) !important}
+</style>
+<style>
+  .gateCalli{width:48% !important}
+  #calliTop{top:19% !important}
+  #calliBottom{bottom:16% !important}
 </style>
 </body>
 </html>
