@@ -1422,7 +1422,8 @@ document.addEventListener('DOMContentLoaded',function(){
         <label for="zwHour">出生时辰</label>
         <select id="zwHour">
           <option value="">选时辰</option>
-          <option value="0">子时 · 23:00–01:00</option>
+          <option value="0">子时 · 00:00–01:00（早子）</option>
+          <option value="12">子时 · 23:00–24:00（晚子·换日）</option>
           <option value="1">丑时 · 01:00–03:00</option>
           <option value="2">寅时 · 03:00–05:00</option>
           <option value="3">卯时 · 05:00–07:00</option>
@@ -1440,7 +1441,7 @@ document.addEventListener('DOMContentLoaded',function(){
         <button type="button" id="zwMale" class="on" aria-pressed="true">男</button>
         <button type="button" id="zwFemale" aria-pressed="false">女</button>
       </div>
-      <p class="zwHint">时辰按出生钟点选，23 点后出生也选子时。闰月出生按本月排盘。</p>
+      <p class="zwHint">时辰按出生钟点选：23 点后出生选「晚子时」，按换日排（紫微、八字都进次日）。紫微闰月：十五及以前按本月、十六起按次月。</p>
       <p class="zwErr" id="zwErr" role="alert"></p>
       <button id="zwGo" type="button">排 命 盘</button>
     </div>
@@ -1624,6 +1625,7 @@ document.addEventListener('DOMContentLoaded',function(){
   <div class="sharePreview"><img id="shareImg" alt="透明底护身符图片：卦象、结论与小神仙，护身符以外是透明的，可长按保存"></div>
   <p id="shareNote" aria-live="polite"></p>
   <div class="shareBtns">
+    <button id="btnSharePoster" type="button" class="ghost">换人物：财神</button>
     <button id="btnShareQuestion" type="button" class="ghost" aria-pressed="false">带原问题：关</button>
     <button id="btnShareDownload" type="button">保存护身符</button>
     <button id="btnShareClose" type="button" class="ghost">关闭</button>
@@ -1764,17 +1766,17 @@ function guaOf(lines){
   return {full:full,short:short,upper:upper,lower:lower,
     guaci:info[0],keyword:info[1],tone:parseInt(info[2],10)||0,meaning:info[3]};
 }
-var YAO_CI={"乾为天":["潜龙勿用。","见龙在田，利见大人。","君子终日乾乾，夕惕若厉，无咎。","或跃在渊，无咎。","飞龙在天，利见大人。","亢龙有悔。","见群龙无首，吉。"],"天风姤":["系于金柅，贞吉，有攸往，见凶，羸豕孚蹢躅。","包有鱼，无咎，不利宾。","臀无肤，其行次且，厉，无大咎。","包无鱼，起凶。","以杞包瓜，含章，有陨自天。","姤其角，吝，无咎。"],"天山遁":["遁尾，厉，勿用有攸往。","执之用黄牛之革，莫之胜说。","系遁，有疾厉，畜臣妾，吉。","好遁，君子吉，小人否。","嘉遁，贞吉。","肥遁，无不利。"],"天地否":["拔茅茹，以其汇，贞吉，亨。","包承，小人吉，大人否，亨。","包羞。","有命，无咎，畴离祉。","休否，大人吉，其亡，其亡，系于苞桑。","倾否，先否后喜。"],"风地观":["童观，小人无咎，君子吝。","窥观，利女贞。","观我生，进退。","观国之光，利用宾于王。","观我生，君子无咎。","观其生，君子无咎。"],"山地剥":["剥床以足，蔑贞，凶。","剥床以辨，蔑贞凶。","剥之，无咎。","剥床以肤，凶。","贯鱼，以宫人宠，无不利。","硕果不食，君子得舆，小人剥庐。"],"火地晋":["晋如摧如，贞吉，罔孚，裕无咎。","晋如愁如，贞吉。受兹介福，于其王母。","众允，悔亡。","晋如硕鼠，贞厉。","悔亡，失得勿恤，往吉，无不利。","晋其角，维用伐邑，厉吉无咎，贞吝。"],"火天大有":["无交害，匪咎，艰则无咎。","大车以载，有攸往，无咎。","公用亨于天子，小人弗克。","匪其彭，无咎。","厥孚交如，威如，吉。","自天佑之，吉，无不利。"],"兑为泽":["和兑，吉。","孚兑，吉，悔亡。","来兑，凶。","商兑未宁，介疾有喜。","孚于剥，有厉。","引兑。"],"泽水困":["臀困于株木，入于幽谷，三岁不觌。","困于酒食，朱绂方来，利用享祀：征凶，无咎。","困于石，据于蒺蔾，入于其宫，不见其妻，凶。","来徐徐，困于金车，吝，有终。","劓刖，困于赤绂，乃徐有说，利用祭祀。","困于葛藟，于臲卼，曰动悔。有悔，征吉。"],"泽地萃":["有孚不终，乃乱乃萃，若号，一握为笑，勿恤，往无咎。","引吉，无咎，孚乃利用禴。","萃如，嗟如，无攸利，往无咎，小吝。","大吉无咎。","萃有位，无咎。匪孚，元永贞，悔亡。","赍咨涕洟，无咎。"],"泽山咸":["咸其拇。","咸其腓，凶，居吉。","咸其股，执其随，往吝。","贞吉，悔亡，憧憧往来，朋从尔思。","咸其脢，无悔。","咸其辅，颊，舌。"],"水山蹇":["往蹇，来誉。","王臣蹇蹇，匪躬之故。","往蹇，来反。","往蹇，来连。","大蹇，朋来。","往蹇，来硕，吉，利见大人。"],"地山谦":["谦谦君子，用涉大川，吉。","鸣谦，贞吉。","劳谦，君子有终，吉。","无不利，撝谦。","不富以其邻，利用侵伐，无不利。","鸣谦，利用行师，征邑国。"],"雷山小过":["飞鸟以凶。","过其祖，遇其妣，不及其君，遇其臣，无咎。","弗过防之，从或戕之，凶。","无咎，弗过遇之，往厉必戒，勿用永贞。","密云不雨，自我西郊，公弋取彼在穴。","弗遇过之，飞鸟离之，凶，是谓灾眚。"],"雷泽归妹":["归妹以娣，跛能履，征吉。","眇能视，利幽人之贞。","归妹以须，反归以娣。","归妹愆期，迟归有时。","帝乙归妹，其君之袂，不如其娣之袂良，月几望，吉。","女承筐无实，士刲羊无血，无攸利。"],"离为火":["履错然，敬之，无咎。","黄离，元吉。","日昃之离，不鼓缶而歌，则大耋之嗟，凶。","突如、其来如、焚如、死如、弃如。","出涕沱若，戚嗟若，吉。","王用出征，有嘉。折首，获匪其丑，无咎。"],"火山旅":["旅琐琐，斯其所取灾。","旅即次，怀其资，得童仆贞。","旅焚其次，丧其童仆，贞厉。","旅于处，得其资斧，我心不快。","射雉，一矢亡，终以誉命。","鸟焚其巢，旅人先笑后号咷，丧牛于易，凶。"],"火风鼎":["鼎颠趾，利出否。得妾以其子，无咎。","鼎有实，我仇有疾，不我能即，吉。","鼎耳革，其行塞，雉膏不食，方雨亏悔，终吉。","鼎折足，覆公餗，其形渥，凶。","鼎黄耳，金铉，利贞。","鼎玉铉，大吉，无不利。"],"火水未济":["濡其尾，吝。","曳其轮，贞吉。","未济，征凶，利涉大川。","贞吉，悔亡，震用伐鬼方，三年有赏于大国。","贞吉，无悔，君子之光，有孚，吉。","有孚于饮酒，无咎，濡其首，有孚失是。"],"山水蒙":["发蒙，利用刑人，用说桎梏，以往吝。","包蒙吉，纳妇吉，子克家。","勿用，取女见金夫，不有躬，无攸利。","困蒙，吝。","童蒙，吉。","击蒙，不利为寇，利御寇。"],"风水涣":["用拯马壮，吉。","涣奔其机，悔亡。","涣其躬，无悔。","涣其群，元吉。涣有丘，匪夷所思。","涣汗其大号，涣王居，无咎。","涣其血，去逖出，无咎。"],"天水讼":["不永所事，小有言，终吉。","不克讼，归而逋，其邑人三百户，无眚。","食旧德，贞厉终吉。或从王事，无成。","不克讼，复即命，渝安贞，吉。","讼，元吉。","或锡之鞶带，终朝三褫之。"],"天火同人":["同人于门，无咎。","同人于宗，吝！","伏戎于莽，升其高陵，三岁不兴。","乘其墉，弗克攻，吉。","同人，先号咷而后笑，大师克相遇。","同人于郊，无悔。"],"震为雷":["震来虩虩，后笑言哑哑，吉。","震来厉，亿丧贝，跻于九陵，勿逐，七日得。","震苏苏，震行无眚。","震遂泥。","震往来厉，亿无丧有事。","震索索，视矍矍，征凶。震不于其躬，于其邻，无咎，婚媾有言。"],"雷地豫":["鸣豫，凶。","介于石，不终日，贞吉。","盱豫，悔。迟有悔。","由豫，大有得，勿疑，朋盍簪。","贞疾，恒不死。","冥豫，成有渝，无咎。"],"雷水解":["无咎。","田获三狐，得黄矢，贞吉。","负且乘，致寇至，贞吝。","解而拇，朋至斯孚。","君子维有解，吉，有孚于小人。","公用射隼于高墉之上，获之无不利。"],"雷风恒":["浚恒，贞凶，无攸利。","悔亡。","不恒其德，或承之羞，贞吝。","田无禽。","恒其德，贞，妇人吉，夫子凶。","振恒，凶。"],"地风升":["允升，大吉。","孚乃利用禴，无咎。","升虚邑。","王用亨于岐山，吉，无咎。","贞，吉，升阶。","冥升，利于不息之贞。"],"水风井":["井泥不食，旧井无禽。","井谷射鲋，瓮敝漏。","井渫不食，为我心恻，可用汲，王明并受其福。","井甃，无咎。","井冽，寒泉食。","井收勿幕，有孚元吉。"],"泽风大过":["藉用白茅，无咎。","枯杨生稊，老夫得其女妻，无不利。","栋桡，凶。","栋隆，吉，有它吝。","枯杨生华，老妇得士夫，无咎无誉。","过涉灭顶，凶，无咎。"],"泽雷随":["官有渝，贞吉，出门交有功。","系小子，失丈夫。","系丈夫，失小子，随有求得，利居贞。","随有获，贞凶，有孚在道以明，何咎？","孚于嘉，吉。","拘系之，乃从维之，王用亨于西山。"],"巽为风":["进退，利武人之贞。","巽在床下，用史巫纷若，吉，无咎。","频巽，吝。","悔亡，田获三品。","贞吉，悔亡无不利，无初有终，先庚三日，后庚三日，吉。","巽在床下，丧其资斧，贞凶。"],"风天小畜":["复自道，何其咎，吉。","牵复，吉。","舆说辐，夫妻反目。(说即脱)","有孚，血去惕出，无咎。","有孚挛如，富以其邻。","既雨既处，尚德载，妇贞厉。月几望，君子征凶。"],"风火家人":["闲有家，悔亡。","无攸遂，在中馈，贞吉。","家人嗃嗃，悔厉吉，妇子嘻嘻，终吝。","富家，大吉。","王假有家，勿恤，往吉。","有孚威如，终吉。"],"风雷益":["利用为大作，元吉，无咎。","或益之，十朋之龟，弗克违，永贞吉，王用享于帝，吉。","益之用凶事，无咎。有孚中行，告公用圭。","中行，告公从，利用为依迁国。","有孚惠心，勿问元吉，有孚惠我德。","莫益之，或击之，立心勿恒，凶。"],"天雷无妄":["无妄，往吉。","不耕获，不菑畬，则利有攸往。","无妄之灾，或系之牛，行人之得，邑人之灾。","可贞，无咎。","无妄之疾，勿药有喜。","无妄，行有眚，无攸利。"],"火雷噬嗑":["屦校灭趾，无咎。","噬肤灭鼻，无咎。","噬腊肉遇毒，小吝，无咎。","噬乾胏，得金矢，利艰贞，吉。","噬乾肉，得黄金，贞厉，无咎。","何校灭耳，凶。"],"山雷颐":["舍尔灵龟，观我朵颐，凶。","颠颐，拂经，于丘颐，征凶。","拂颐，贞凶，十年勿用，无攸利。","颠颐，吉，虎视眈眈，其欲逐逐，无咎。","拂经，居贞吉，不可涉大川。","由颐，厉吉，利涉大川。"],"山风蛊":["干父之蛊，有子，考无咎，厉终吉。","干母之蛊，不可贞。","干父之蛊，小有悔，无大咎。","裕父之蛊，往见吝。","干父之蛊，用誉。","不事王侯，高尚其事。"],"坎为水":["习坎，入于坎窞，凶。","坎有险，求小得。","来之坎坎，险且枕，入于坎窞，勿用。","樽酒，簋贰，用缶，纳约自牖，终无咎。","坎不盈，祗既平，无咎。","系用徽纆，寘于丛棘，三岁不得，凶。"],"水泽节":["不出户庭，无咎。","不出门庭，凶。","不节若，则嗟若，无咎。","安节，亨。","甘节，吉，往有尚。","苦节，贞凶，悔亡。"],"水雷屯":["磐桓，利居贞，利建侯。","屯如邅如，乘马班如，匪寇，婚媾，女子贞不字，十年乃字。","即鹿无虞，惟入于林中，君子几，不如舍，往吝。","乘马班如，求婚媾，往吉，无不利。","屯其膏，小贞吉，大贞凶。","乘马班如，泣血涟如。"],"水火既济":["曳其轮，濡其尾，无咎。","妇丧其茀，勿逐，七日得。","高宗伐鬼方，三年克之，小人勿用。","繻有衣袽，终日戒。","东邻杀牛，不如西邻之禴祭，实受其福。","濡其首，厉。"],"泽火革":["巩用黄牛之革。","巳日乃革之，征吉，无咎。","征凶，贞厉。革言三就，有孚。","悔亡，有孚，改命，吉。","大人虎变，未占有孚。","君子豹变，小人革面，征凶，居贞吉。"],"雷火丰":["遇其配主，虽旬无咎，往有尚。","丰其蔀，日中见斗，往得疑疾，有孚发若，吉。","丰其沛，日中见沫，折其右肱，无咎。","丰其蔀，日中见斗，遇其夷主，吉。","来章，有庆誉，吉。","丰其屋，蔀其家，窥其户，阒其无人，三岁不觌，凶。"],"地火明夷":["明夷于飞，垂其翼。君子于行，三日不食，有攸往，主人有言。","明夷，夷于左股，用拯马壮，吉。","明夷于南狩，得其大首，不可疾贞。","入于左腹，获明夷之心，出于门庭。","箕子之明夷，利贞。","不明晦，初登于天，后入于地。"],"地水师":["师出以律，否臧凶。","在师中，吉，无咎，王三锡命。","师或舆尸，凶。","师左次，无咎。","田有禽，利执言，无咎。长子帅师，弟子舆尸，贞凶。","大君有命，开国承家，小人勿用。"],"艮为山":["艮其趾，无咎，利永贞。","艮其腓，不拯其随，其心不快。","艮其限，列其夤，厉薰心。","艮其身，无咎。","艮其辅，言有序，悔亡。","敦艮，吉。"],"山火贲":["贲其趾，舍车而徒。","贲其须。","贲如濡如，永贞，吉。","贲如皤如，白马翰如，匪寇婚媾。","贲于丘园，束帛戋戋，吝，终吉。","白贲，无咎。"],"山天大畜":["有厉利已。","舆说輹。","良马逐，利艰贞，曰闲舆卫，利有攸往。","童牛之牿，元吉。","豮豕之牙，吉。","何天之衢，亨。"],"山泽损":["已事遄往，无咎，酌损之。","利贞，征凶，弗损益之。","三人行，则损一人。一人行，则得其友。","损其疾，使遄有喜，无咎。","或益之，十朋之龟，弗克违，元吉。","弗损益之，无咎，贞吉，有攸往，得臣无家。"],"火泽睽":["悔亡，丧马勿逐，自复；见恶人，无咎。","遇主于巷，无咎。","见舆曳，其牛掣，其人天且劓，无初有终。","睽孤，遇元夫，交孚，厉无咎。","悔亡，厥宗噬肤，往何咎。","睽孤，见豕负涂，载鬼一车，先张之弧，后说之弧，匪寇婚媾，往遇雨则吉。"],"天泽履":["素履往，无咎。","履道坦坦，幽人贞吉。","眇能视，跛能履，履虎尾，咥人凶，武人为于大君。","履虎尾，愬愬终吉。","夬履贞厉。","视履考祥，其旋元吉。"],"风泽中孚":["虞吉。有他不燕。","鸣鹤在阴，其子和之，我有好爵，吾与尔靡之。","得敌，或鼓或罢，或泣或歌。","月几望，马匹亡，无咎。","有孚挛如，无咎。","翰音登于天，贞凶。"],"风山渐":["鸿渐于干，小子厉，有言，无咎。","鸿渐于磐，饮食衎衎，吉。","鸿渐于陆，夫征不复，妇孕不育，凶，利御寇。","鸿渐于木，或得其桷，无咎。","鸿渐于陵，妇三岁不孕，终莫之胜，吉。","鸿渐于陆，其羽可用为仪，吉。"],"坤为地":["履霜，坚冰至。","直方大，不习，无不利。","含章可贞，或从王事，无成有终。","括囊，无咎，无誉。","黄裳，元吉。","龙战于野，其血玄黄。","利永贞。"],"地雷复":["不远复，无祗悔，元吉。","休复，吉。","频复，厉，无咎。","中行独复。","敦复，无悔。","迷复，凶，有灾眚，用行师，终有大败，以其国君凶，至于十年不克征。"],"地泽临":["咸临，贞吉。","咸临，吉无不利。","甘临，无攸利，既忧之，无咎。","至临，无咎。","知临，大君之宜，吉。","敦临，吉，无咎。"],"地天泰":["拔茅茹，以其汇，征吉。","包荒，用冯河，不遐遗，朋亡，得尚于中行。","无平不陂，无往不复，艰贞无咎，勿恤其孚，于食有福。","翩翩不富，以其邻，不戒以孚。","帝乙归妹，以祉元吉。","城复于隍，勿用师，自邑告命，贞吝。"],"雷天大壮":["壮于趾，征凶，有孚。","贞吉。","小人用壮，君子用罔。贞厉，羝羊触藩，羸其角。","贞吉，悔亡，藩决不羸，壮于大舆之輹。","丧羊于易，无悔。","羝羊触藩，不能退，不能遂，无攸利，艰则吉。"],"泽天夬":["壮于前趾，往不胜为咎。","惕号，莫夜有戎，勿恤。","壮于頄，有凶。君子夬夬，独行遇雨，若濡有愠，无咎。","臀无肤，其行次且，牵羊悔亡，闻言不信。","苋陆夬夬，中行无咎。","无号，终有凶。"],"水天需":["需于郊，利用恒，无咎。","需于沙，小有言，终吉。","需于泥，致寇至。","需于血，出自穴。","需于酒食，贞吉。","入于穴，有不速之客三人来，敬之终吉。"],"水地比":["有孚，比之无咎。有孚盈缶，终来有它，吉。","比之自内，贞吉。","比之匪人。","外比之，贞吉。","显比，王用三驱，失前禽，邑人不诫，吉。","比之无首，凶。"]};
+var YAO_CI={"乾为天":["潜龙勿用。","见龙在田，利见大人。","君子终日乾乾，夕惕若厉，无咎。","或跃在渊，无咎。","飞龙在天，利见大人。","亢龙有悔。","见群龙无首，吉。"],"天风姤":["系于金柅，贞吉，有攸往，见凶，羸豕孚蹢躅。","包有鱼，无咎，不利宾。","臀无肤，其行次且，厉，无大咎。","包无鱼，起凶。","以杞包瓜，含章，有陨自天。","姤其角，吝，无咎。"],"天山遁":["遁尾，厉，勿用有攸往。","执之用黄牛之革，莫之胜说。","系遁，有疾厉，畜臣妾，吉。","好遁，君子吉，小人否。","嘉遁，贞吉。","肥遁，无不利。"],"天地否":["拔茅茹，以其汇，贞吉，亨。","包承，小人吉，大人否，亨。","包羞。","有命，无咎，畴离祉。","休否，大人吉，其亡，其亡，系于苞桑。","倾否，先否后喜。"],"风地观":["童观，小人无咎，君子吝。","窥观，利女贞。","观我生，进退。","观国之光，利用宾于王。","观我生，君子无咎。","观其生，君子无咎。"],"山地剥":["剥床以足，蔑贞，凶。","剥床以辨，蔑贞凶。","剥之，无咎。","剥床以肤，凶。","贯鱼，以宫人宠，无不利。","硕果不食，君子得舆，小人剥庐。"],"火地晋":["晋如摧如，贞吉，罔孚，裕无咎。","晋如愁如，贞吉。受兹介福，于其王母。","众允，悔亡。","晋如硕鼠，贞厉。","悔亡，失得勿恤，往吉，无不利。","晋其角，维用伐邑，厉吉无咎，贞吝。"],"火天大有":["无交害，匪咎，艰则无咎。","大车以载，有攸往，无咎。","公用亨于天子，小人弗克。","匪其彭，无咎。","厥孚交如，威如，吉。","自天佑之，吉，无不利。"],"兑为泽":["和兑，吉。","孚兑，吉，悔亡。","来兑，凶。","商兑未宁，介疾有喜。","孚于剥，有厉。","引兑。"],"泽水困":["臀困于株木，入于幽谷，三岁不觌。","困于酒食，朱绂方来，利用享祀：征凶，无咎。","困于石，据于蒺蔾，入于其宫，不见其妻，凶。","来徐徐，困于金车，吝，有终。","劓刖，困于赤绂，乃徐有说，利用祭祀。","困于葛藟，于臲卼，曰动悔。有悔，征吉。"],"泽地萃":["有孚不终，乃乱乃萃，若号，一握为笑，勿恤，往无咎。","引吉，无咎，孚乃利用禴。","萃如，嗟如，无攸利，往无咎，小吝。","大吉无咎。","萃有位，无咎。匪孚，元永贞，悔亡。","赍咨涕洟，无咎。"],"泽山咸":["咸其拇。","咸其腓，凶，居吉。","咸其股，执其随，往吝。","贞吉，悔亡，憧憧往来，朋从尔思。","咸其脢，无悔。","咸其辅，颊，舌。"],"水山蹇":["往蹇，来誉。","王臣蹇蹇，匪躬之故。","往蹇，来反。","往蹇，来连。","大蹇，朋来。","往蹇，来硕，吉，利见大人。"],"地山谦":["谦谦君子，用涉大川，吉。","鸣谦，贞吉。","劳谦，君子有终，吉。","无不利，撝谦。","不富以其邻，利用侵伐，无不利。","鸣谦，利用行师，征邑国。"],"雷山小过":["飞鸟以凶。","过其祖，遇其妣，不及其君，遇其臣，无咎。","弗过防之，从或戕之，凶。","无咎，弗过遇之，往厉必戒，勿用永贞。","密云不雨，自我西郊，公弋取彼在穴。","弗遇过之，飞鸟离之，凶，是谓灾眚。"],"雷泽归妹":["归妹以娣，跛能履，征吉。","眇能视，利幽人之贞。","归妹以须，反归以娣。","归妹愆期，迟归有时。","帝乙归妹，其君之袂，不如其娣之袂良，月几望，吉。","女承筐无实，士刲羊无血，无攸利。"],"离为火":["履错然，敬之，无咎。","黄离，元吉。","日昃之离，不鼓缶而歌，则大耋之嗟，凶。","突如、其来如、焚如、死如、弃如。","出涕沱若，戚嗟若，吉。","王用出征，有嘉。折首，获匪其丑，无咎。"],"火山旅":["旅琐琐，斯其所取灾。","旅即次，怀其资，得童仆贞。","旅焚其次，丧其童仆，贞厉。","旅于处，得其资斧，我心不快。","射雉，一矢亡，终以誉命。","鸟焚其巢，旅人先笑后号咷，丧牛于易，凶。"],"火风鼎":["鼎颠趾，利出否。得妾以其子，无咎。","鼎有实，我仇有疾，不我能即，吉。","鼎耳革，其行塞，雉膏不食，方雨亏悔，终吉。","鼎折足，覆公餗，其形渥，凶。","鼎黄耳，金铉，利贞。","鼎玉铉，大吉，无不利。"],"火水未济":["濡其尾，吝。","曳其轮，贞吉。","未济，征凶，利涉大川。","贞吉，悔亡，震用伐鬼方，三年有赏于大国。","贞吉，无悔，君子之光，有孚，吉。","有孚于饮酒，无咎，濡其首，有孚失是。"],"山水蒙":["发蒙，利用刑人，用说桎梏，以往吝。","包蒙吉，纳妇吉，子克家。","勿用，取女见金夫，不有躬，无攸利。","困蒙，吝。","童蒙，吉。","击蒙，不利为寇，利御寇。"],"风水涣":["用拯马壮，吉。","涣奔其机，悔亡。","涣其躬，无悔。","涣其群，元吉。涣有丘，匪夷所思。","涣汗其大号，涣王居，无咎。","涣其血，去逖出，无咎。"],"天水讼":["不永所事，小有言，终吉。","不克讼，归而逋，其邑人三百户，无眚。","食旧德，贞厉终吉。或从王事，无成。","不克讼，复即命，渝安贞，吉。","讼，元吉。","或锡之鞶带，终朝三褫之。"],"天火同人":["同人于门，无咎。","同人于宗，吝！","伏戎于莽，升其高陵，三岁不兴。","乘其墉，弗克攻，吉。","同人，先号咷而后笑，大师克相遇。","同人于郊，无悔。"],"震为雷":["震来虩虩，后笑言哑哑，吉。","震来厉，亿丧贝，跻于九陵，勿逐，七日得。","震苏苏，震行无眚。","震遂泥。","震往来厉，亿无丧有事。","震索索，视矍矍，征凶。震不于其躬，于其邻，无咎，婚媾有言。"],"雷地豫":["鸣豫，凶。","介于石，不终日，贞吉。","盱豫，悔。迟有悔。","由豫，大有得，勿疑，朋盍簪。","贞疾，恒不死。","冥豫，成有渝，无咎。"],"雷水解":["无咎。","田获三狐，得黄矢，贞吉。","负且乘，致寇至，贞吝。","解而拇，朋至斯孚。","君子维有解，吉，有孚于小人。","公用射隼于高墉之上，获之无不利。"],"雷风恒":["浚恒，贞凶，无攸利。","悔亡。","不恒其德，或承之羞，贞吝。","田无禽。","恒其德，贞，妇人吉，夫子凶。","振恒，凶。"],"地风升":["允升，大吉。","孚乃利用禴，无咎。","升虚邑。","王用亨于岐山，吉，无咎。","贞，吉，升阶。","冥升，利于不息之贞。"],"水风井":["井泥不食，旧井无禽。","井谷射鲋，瓮敝漏。","井渫不食，为我心恻，可用汲，王明并受其福。","井甃，无咎。","井冽，寒泉食。","井收勿幕，有孚元吉。"],"泽风大过":["藉用白茅，无咎。","枯杨生稊，老夫得其女妻，无不利。","栋桡，凶。","栋隆，吉，有它吝。","枯杨生华，老妇得士夫，无咎无誉。","过涉灭顶，凶，无咎。"],"泽雷随":["官有渝，贞吉，出门交有功。","系小子，失丈夫。","系丈夫，失小子，随有求得，利居贞。","随有获，贞凶，有孚在道以明，何咎？","孚于嘉，吉。","拘系之，乃从维之，王用亨于西山。"],"巽为风":["进退，利武人之贞。","巽在床下，用史巫纷若，吉，无咎。","频巽，吝。","悔亡，田获三品。","贞吉，悔亡无不利，无初有终，先庚三日，后庚三日，吉。","巽在床下，丧其资斧，贞凶。"],"风天小畜":["复自道，何其咎，吉。","牵复，吉。","舆说辐，夫妻反目。","有孚，血去惕出，无咎。","有孚挛如，富以其邻。","既雨既处，尚德载，妇贞厉。月几望，君子征凶。"],"风火家人":["闲有家，悔亡。","无攸遂，在中馈，贞吉。","家人嗃嗃，悔厉吉，妇子嘻嘻，终吝。","富家，大吉。","王假有家，勿恤，往吉。","有孚威如，终吉。"],"风雷益":["利用为大作，元吉，无咎。","或益之，十朋之龟，弗克违，永贞吉，王用享于帝，吉。","益之用凶事，无咎。有孚中行，告公用圭。","中行，告公从，利用为依迁国。","有孚惠心，勿问元吉，有孚惠我德。","莫益之，或击之，立心勿恒，凶。"],"天雷无妄":["无妄，往吉。","不耕获，不菑畬，则利有攸往。","无妄之灾，或系之牛，行人之得，邑人之灾。","可贞，无咎。","无妄之疾，勿药有喜。","无妄，行有眚，无攸利。"],"火雷噬嗑":["屦校灭趾，无咎。","噬肤灭鼻，无咎。","噬腊肉遇毒，小吝，无咎。","噬乾胏，得金矢，利艰贞，吉。","噬乾肉，得黄金，贞厉，无咎。","何校灭耳，凶。"],"山雷颐":["舍尔灵龟，观我朵颐，凶。","颠颐，拂经，于丘颐，征凶。","拂颐，贞凶，十年勿用，无攸利。","颠颐，吉，虎视眈眈，其欲逐逐，无咎。","拂经，居贞吉，不可涉大川。","由颐，厉吉，利涉大川。"],"山风蛊":["干父之蛊，有子，考无咎，厉终吉。","干母之蛊，不可贞。","干父之蛊，小有悔，无大咎。","裕父之蛊，往见吝。","干父之蛊，用誉。","不事王侯，高尚其事。"],"坎为水":["习坎，入于坎窞，凶。","坎有险，求小得。","来之坎坎，险且枕，入于坎窞，勿用。","樽酒，簋贰，用缶，纳约自牖，终无咎。","坎不盈，祗既平，无咎。","系用徽纆，寘于丛棘，三岁不得，凶。"],"水泽节":["不出户庭，无咎。","不出门庭，凶。","不节若，则嗟若，无咎。","安节，亨。","甘节，吉，往有尚。","苦节，贞凶，悔亡。"],"水雷屯":["磐桓，利居贞，利建侯。","屯如邅如，乘马班如，匪寇，婚媾，女子贞不字，十年乃字。","即鹿无虞，惟入于林中，君子几，不如舍，往吝。","乘马班如，求婚媾，往吉，无不利。","屯其膏，小贞吉，大贞凶。","乘马班如，泣血涟如。"],"水火既济":["曳其轮，濡其尾，无咎。","妇丧其茀，勿逐，七日得。","高宗伐鬼方，三年克之，小人勿用。","繻有衣袽，终日戒。","东邻杀牛，不如西邻之禴祭，实受其福。","濡其首，厉。"],"泽火革":["巩用黄牛之革。","巳日乃革之，征吉，无咎。","征凶，贞厉。革言三就，有孚。","悔亡，有孚，改命，吉。","大人虎变，未占有孚。","君子豹变，小人革面，征凶，居贞吉。"],"雷火丰":["遇其配主，虽旬无咎，往有尚。","丰其蔀，日中见斗，往得疑疾，有孚发若，吉。","丰其沛，日中见沫，折其右肱，无咎。","丰其蔀，日中见斗，遇其夷主，吉。","来章，有庆誉，吉。","丰其屋，蔀其家，窥其户，阒其无人，三岁不觌，凶。"],"地火明夷":["明夷于飞，垂其翼。君子于行，三日不食，有攸往，主人有言。","明夷，夷于左股，用拯马壮，吉。","明夷于南狩，得其大首，不可疾贞。","入于左腹，获明夷之心，出于门庭。","箕子之明夷，利贞。","不明晦，初登于天，后入于地。"],"地水师":["师出以律，否臧凶。","在师中，吉，无咎，王三锡命。","师或舆尸，凶。","师左次，无咎。","田有禽，利执言，无咎。长子帅师，弟子舆尸，贞凶。","大君有命，开国承家，小人勿用。"],"艮为山":["艮其趾，无咎，利永贞。","艮其腓，不拯其随，其心不快。","艮其限，列其夤，厉薰心。","艮其身，无咎。","艮其辅，言有序，悔亡。","敦艮，吉。"],"山火贲":["贲其趾，舍车而徒。","贲其须。","贲如濡如，永贞，吉。","贲如皤如，白马翰如，匪寇婚媾。","贲于丘园，束帛戋戋，吝，终吉。","白贲，无咎。"],"山天大畜":["有厉利已。","舆说輹。","良马逐，利艰贞，曰闲舆卫，利有攸往。","童牛之牿，元吉。","豮豕之牙，吉。","何天之衢，亨。"],"山泽损":["已事遄往，无咎，酌损之。","利贞，征凶，弗损益之。","三人行，则损一人。一人行，则得其友。","损其疾，使遄有喜，无咎。","或益之，十朋之龟，弗克违，元吉。","弗损益之，无咎，贞吉，有攸往，得臣无家。"],"火泽睽":["悔亡，丧马勿逐，自复；见恶人，无咎。","遇主于巷，无咎。","见舆曳，其牛掣，其人天且劓，无初有终。","睽孤，遇元夫，交孚，厉无咎。","悔亡，厥宗噬肤，往何咎。","睽孤，见豕负涂，载鬼一车，先张之弧，后说之弧，匪寇婚媾，往遇雨则吉。"],"天泽履":["素履往，无咎。","履道坦坦，幽人贞吉。","眇能视，跛能履，履虎尾，咥人凶，武人为于大君。","履虎尾，愬愬终吉。","夬履贞厉。","视履考祥，其旋元吉。"],"风泽中孚":["虞吉。有他不燕。","鸣鹤在阴，其子和之，我有好爵，吾与尔靡之。","得敌，或鼓或罢，或泣或歌。","月几望，马匹亡，无咎。","有孚挛如，无咎。","翰音登于天，贞凶。"],"风山渐":["鸿渐于干，小子厉，有言，无咎。","鸿渐于磐，饮食衎衎，吉。","鸿渐于陆，夫征不复，妇孕不育，凶，利御寇。","鸿渐于木，或得其桷，无咎。","鸿渐于陵，妇三岁不孕，终莫之胜，吉。","鸿渐于陆，其羽可用为仪，吉。"],"坤为地":["履霜，坚冰至。","直方大，不习，无不利。","含章可贞，或从王事，无成有终。","括囊，无咎，无誉。","黄裳，元吉。","龙战于野，其血玄黄。","利永贞。"],"地雷复":["不远复，无祗悔，元吉。","休复，吉。","频复，厉，无咎。","中行独复。","敦复，无悔。","迷复，凶，有灾眚，用行师，终有大败，以其国君凶，至于十年不克征。"],"地泽临":["咸临，贞吉。","咸临，吉无不利。","甘临，无攸利，既忧之，无咎。","至临，无咎。","知临，大君之宜，吉。","敦临，吉，无咎。"],"地天泰":["拔茅茹，以其汇，征吉。","包荒，用冯河，不遐遗，朋亡，得尚于中行。","无平不陂，无往不复，艰贞无咎，勿恤其孚，于食有福。","翩翩不富，以其邻，不戒以孚。","帝乙归妹，以祉元吉。","城复于隍，勿用师，自邑告命，贞吝。"],"雷天大壮":["壮于趾，征凶，有孚。","贞吉。","小人用壮，君子用罔。贞厉，羝羊触藩，羸其角。","贞吉，悔亡，藩决不羸，壮于大舆之輹。","丧羊于易，无悔。","羝羊触藩，不能退，不能遂，无攸利，艰则吉。"],"泽天夬":["壮于前趾，往不胜为咎。","惕号，莫夜有戎，勿恤。","壮于頄，有凶。君子夬夬，独行遇雨，若濡有愠，无咎。","臀无肤，其行次且，牵羊悔亡，闻言不信。","苋陆夬夬，中行无咎。","无号，终有凶。"],"水天需":["需于郊，利用恒，无咎。","需于沙，小有言，终吉。","需于泥，致寇至。","需于血，出自穴。","需于酒食，贞吉。","入于穴，有不速之客三人来，敬之终吉。"],"水地比":["有孚，比之无咎。有孚盈缶，终来有它，吉。","比之自内，贞吉。","比之匪人。","外比之，贞吉。","显比，王用三驱，失前禽，邑人不诫，吉。","比之无首，凶。"]};
 var CN_NUM=["","一","二","三","四","五","六","七","八","九"];
 var YAO_NAMES=["初爻","二爻","三爻","四爻","五爻","上爻"];
-var YAO_POS=["事之发端，根基未稳，宜潜心准备","居中得位，稳步推进可得助力","内外交界，进退之际，须谨慎抉择",
+var YAO_POS=["事之发端，根基未稳，宜潜心准备","居中（得中），稳步推进可得助力","内外交界，进退之际，须谨慎抉择",
   "近君之位，处事须恭谨、防猜忌","尊位主事，把握大局、决断在心","事之终极，盛极防衰，宜知进退"];
 function readRule(moving,ben,bian){
   var n=moving.length;
   if(n===0)return "六爻皆静，以本卦卦辞为主断：事态相对稳定，按卦辞所示守正而行。";
   if(n===1)return "一爻动，以本卦"+YAO_NAMES[moving[0]]+"爻辞为主断，变卦为事态走向。";
   if(n===2)return "二爻动，以本卦两动爻爻辞参看，以上爻（"+YAO_NAMES[moving[1]]+"）为主。";
-  if(n===3)return "三爻动，本卦与变卦卦辞合看：本卦为主、变卦为辅，事态正处转折。";
+  if(n===3)return "三爻动，按朱熹法本卦与变卦卦辞合看：本卦为贞（现状）、变卦为悔（去向），事态正处转折。";
   if(n===4){var still=[0,1,2,3,4,5].filter(function(i){return moving.indexOf(i)<0;});
     return "四爻动，以变卦两静爻爻辞参看，以下静爻（"+YAO_NAMES[still[0]]+"）为主。";}
   if(n===5){var s=[0,1,2,3,4,5].filter(function(i){return moving.indexOf(i)<0;})[0];
@@ -3435,20 +3437,27 @@ function yaoLabel(i,line){
 function yaoExplain(i,line,isMoving,ci){
   var notes=[];
   if(ci){
-    if(/元吉|大吉/.test(ci))notes.push("爻辞明言大吉，这一爻是全卦的吉点，宜顺着它发力");
-    else if(/吉/.test(ci))notes.push("爻辞带「吉」，说明此路走得通、结果向好");
-    if(/凶/.test(ci))notes.push("爻辞带「凶」，是明确的警示：这条路或这个做法要避开");
-    if(/悔亡/.test(ci))notes.push("「悔亡」即懊悔消散，之前的纠结会随行动化解");
-    else if(/悔/.test(ci))notes.push("爻辞提「悔」，提醒此举易生后悔，落子前多想一步");
-    if(/无咎/.test(ci))notes.push("「无咎」即无灾无过，守正而行便不会招来麻烦");
-    if(/吝/.test(ci))notes.push("「吝」是小有遗憾、略显难堪，不算大祸，但要防小处失分");
-    if(/厉/.test(ci))notes.push("「厉」主危险警戒，此处须打起精神、防患未然");
-    if(/眚|灾/.test(ci))notes.push("爻辞提及灾眚，属无妄之灾的提醒，宜低调避险");
-    if(/利见大人|利涉大川|利有攸往|利贞/.test(ci))notes.push("爻辞给出有利方向：宜见贵人、宜行动或宜守正，照着做便是顺卦");
-    if(/勿用|不可|不利/.test(ci))notes.push("爻辞有「勿用/不利」之戒，此刻不宜硬上，等待或换路更明智");
+    var c=ci;
+    if(/小贞吉，大贞凶/.test(c))notes.push("「小贞吉，大贞凶」是带条件的判断：小事守正可吉、大事硬上则凶，宜小步守正、忌大举冒进");
+    if(/无不利/.test(c))notes.push("「无不利」即没有什么不利，是明确的好话：照此行事顺当");
+    if(/无悔/.test(c))notes.push("「无悔」即没有悔恨，此举坦荡、无须懊悔");
+    if(/悔亡/.test(c))notes.push("「悔亡」即懊悔消散，之前的纠结会随行动化解");
+    if(/元吉|大吉/.test(c))notes.push("爻辞明言大吉，这一爻是全卦的吉点，宜顺着它发力");
+    else if(/吉/.test(c)&&!/小贞吉/.test(c))notes.push("爻辞带「吉」，说明此路走得通、结果向好");
+    if(/凶/.test(c)&&!/小贞吉，大贞凶/.test(c))notes.push("爻辞带「凶」，是明确的警示：这条路或这个做法要避开");
+    var c2=c.replace(/无不利|无悔|悔亡/g,"");
+    if(/悔/.test(c2))notes.push("爻辞提「悔」，提醒此举易生后悔，落子前多想一步");
+    if(/无咎/.test(c))notes.push("「无咎」即无灾无过，守正而行便不会招来麻烦");
+    if(/吝/.test(c))notes.push("「吝」是小有遗憾、略显难堪，不算大祸，但要防小处失分");
+    if(/厉/.test(c))notes.push("「厉」主危险警戒，此处须打起精神、防患未然");
+    if(/眚|灾/.test(c))notes.push("爻辞提及灾眚，属无妄之灾的提醒，宜低调避险");
+    if(/利见大人|利涉大川|利有攸往|利贞/.test(c))notes.push("爻辞给出有利方向：宜见贵人、宜行动或宜守正，照着做便是顺卦");
+    if(/勿用|不可/.test(c)||(/不利/.test(c2)))notes.push("爻辞有「勿用/不利」之戒，此刻不宜硬上，等待或换路更明智");
+    if(/舆说辐/.test(c))notes.push("注：「说」通「脱」，车辐脱落之象");
   }
   if(!notes.length)notes.push("爻辞以象喻事，重在体会其处境：位置与时机对了，事便顺了");
   var yinYang=line?"阳爻主刚健主动":"阴爻主柔顺守成";
+  if(i===1)yinYang+=line?"，九二得中但阳居阴位，刚中带柔、忌过刚":"，六二居中得位，中正柔顺最得当";
   var change=isMoving?(line?"此爻由阳变阴：刚势转柔，提示收敛锋芒、以柔克刚"
     :"此爻由阴变阳：柔势转刚，提示主动出击、把想法落到行动"):"";
   return YAO_POS[i]+"。"+yinYang+"，"+notes.join("；")+"。"+(change?change+"。":"");
@@ -3873,7 +3882,24 @@ function finishGua(){
   result={ben:ben,bian:bian,lines:lines.slice(),moving:moving.slice(),
     changed:changed,numbers:numbers.slice(),mode:lastMode,
     question:questionText(),category:category};
-  var tone=ben.tone,adv=CAT_ADVICE[category];
+  var adv=CAT_ADVICE[category];
+  /* 主断定调：首屏、时机、行动建议与详解共用同一依据（G1） */
+  var prim0=primaryYao();
+  function yaoTone(ci,fb){
+    if(!ci)return fb;
+    var c2=ci.replace(/无不利|无悔|悔亡/g,"");
+    if(/潜龙勿用|勿用|不可|不利|凶/.test(c2))return -1;
+    if(/元吉|大吉/.test(ci))return 2;
+    if(/吉|无不利|无悔|悔亡|无咎/.test(ci))return 1;
+    if(/吝|厉|悔/.test(c2))return -1;
+    return fb;
+  }
+  var tone;
+  if(!moving.length)tone=ben.tone;
+  else if(moving.length===3)tone=Math.round((ben.tone+(bian?bian.tone:ben.tone))/2);
+  else if(moving.length===6)tone=(ben.short==="乾"||ben.short==="坤")?1:(bian?bian.tone:ben.tone);
+  else if(prim0)tone=yaoTone((YAO_CI[(prim0.inBian&&bian?bian:ben).full]||[])[prim0.idx],ben.tone);
+  else tone=ben.tone;
   var tier=tone>=1?"good":tone===0?"flat":"bad";
   var god=godOf(category);
   /* 首屏只说人话：一句结论。卦名是术语，后面立刻跟一句大白话解释 */
@@ -3925,6 +3951,13 @@ function finishGua(){
       yaoHTML+='<p class="ci mainYao"><b>变卦'+yaoLabel(si,changed[si])+'爻辞</b><span class="tag">主断</span>：「'+
         (sci||"（原文未收录）")+"」</p><p>动爻过多时反看变卦静爻："+
         yaoExplain(si,changed[si],false,sci)+"</p>";
+      if(moving.length===4){
+        var still2=[0,1,2,3,4,5].filter(function(i){return moving.indexOf(i)<0;});
+        var oi=still2[1],oci=(YAO_CI[bian.full]||[])[oi];
+        yaoHTML+='<p class="ci"><b>变卦'+yaoLabel(oi,changed[oi])+'爻辞</b><span class="tag">参看</span>：「'+
+          (oci||"（原文未收录）")+"」</p><p>另一静爻参看："+
+          yaoExplain(oi,changed[oi],false,oci)+"</p>";
+      }
     }
     if(moving.length===3&&bian)
       yaoHTML+="<p>三爻动属转折之卦：本卦看现状、变卦看去向，两边卦辞合起来读，结论才完整。</p>";
@@ -3939,7 +3972,7 @@ function finishGua(){
        :bian.tone<ben.tone?"转为"+toneWord(bian.tone)+"，提示后段要收敛防变，顺境里先留后手。"
        :"仍为"+toneWord(bian.tone)+"，局面性质不变，重在把眼下这步走对。")+"</p>"
     :"<p>无变卦，宜以不变应万变：把现有节奏守好，不因一时心急而改弦更张。</p>";
-  var timing=(moving.length?YAO_TIME[moving[0]]+" ":"")+
+  var timing=(prim0?YAO_TIME[prim0.idx]+" ":"")+
     (tier==="good"?"接下来一周宜主动推进一件最关键的事，同时留一分余地防盛极而衰。"
       :tier==="flat"?"接下来一周先补信息、再做决定；小步验证，确认后再加码。"
       :"接下来一周先止损与复盘，不签大单、不做不可逆决定，等气机转圜。");
@@ -4228,6 +4261,7 @@ function buildTalismanOld(includeQuestion){
   g.fillText("玄灵问卦 · xlwgua.com",450,1484);
   return c;
 }
+var SHARE_POSTERS=["caishen","yuelao","green"],SHARE_POSTER_NAMES=["财神","月老","绿袍仙"],sharePosterIdx=0;
 var SHARE_POSTER=new Image();SHARE_POSTER.src="assets/share-caishen.webp";
 function buildTalisman(includeQuestion){
   var c=document.createElement("canvas");c.width=900;c.height=1200;
@@ -4808,7 +4842,7 @@ function zwRenderChart(){
           html+='<div class="zwCenter"><div class="zcJu">'+
             (zwTab==="natal"?chart.juName:zwFlow.title)+'</div>'+
             '<div class="zcLine">'+escapeHTML(zwFlow.desc)+"</div>"+
-            '<div class="zcLine">命宫 <b>'+chart.mingGZ+"</b> · 身宫 <b>"+
+            '<div class="zcLine">本命命宫 <b>'+chart.mingGZ+"</b> · 本命身宫 <b>"+
             chart.cells[chart.shen].palace+"（"+ZW_BRANCHES.charAt(chart.shen)+"）</b></div>"+
             '<div class="zcLine">'+chart.juName+" · 命主 <b>"+chart.mingzhu+
             "</b> · 身主 <b>"+chart.shenzhu+"</b></div></div>";
@@ -5084,7 +5118,7 @@ function bzRender(bz,birthText){
       '<div class="bzGod">'+(i===2?"日主":bzGod(bz.dayStem,p.stem))+"</div>"+
       '<div class="bzSub">藏干 '+BZ_CANG[p.branch].join(" ")+"<br>"+bzNayin(p.stem,p.branch)+"</div></div>";
   }).join("");
-  $("bzNote").textContent=birthText+" · 年柱以立春为界、月柱以节气为界（节气日为近似值）；23点后出生日柱有按次日算的说法，可改填次日核对。";
+  $("bzNote").textContent=birthText+" · 年柱以立春时刻为界、月柱以节气时刻为界（按时辰中点估算，交节落在所选时辰内时两种盘都可能，见解读提示）；晚子时（23点后）按换日排。";
   var max=Math.max.apply(null,BZ_WX_ORDER.map(function(w){return bz.wxCount[w];}));
   $("bzWx").innerHTML=BZ_WX_ORDER.map(function(w){
     return '<div class="bzWxRow"><span class="bzWxName">'+w+'</span>'+
@@ -5423,7 +5457,7 @@ function bzRenderReading(bz){
           return w+"（颜色宜"+BZ_WX_PLAIN[w].color+"，方位宜"+BZ_WX_PLAIN[w].dir+
             "，行业宜"+BZ_WX_PLAIN[w].job+"）";}).join("；")+
         "。相对要少沾的是"+avoidList.join("、")+"，不是完全不能碰，是别把大投入压在上面。"
-      :"五行比较均衡，没有特别缺的，喜用随大运走：运里补什么，就顺什么。",
+      :"日主中和，喜用不取固定两行，随大运风向调整：运里补什么，就顺什么。（五行是否缺行看下面健康项的表层计数，中和不等于五行俱全。）",
     basis:"依据：日主"+bz.strength+"，"+(bz.strength==="偏弱"?"宜生扶（印和比劫帮身）"
       :bz.strength==="偏强"?"宜泄耗（食伤生财、财官疏通）":"宜流通")+"。"});
   items.push({lab:"性格",
@@ -5464,7 +5498,7 @@ function bzRenderReading(bz){
   var lacking=BZ_WX_ORDER.filter(function(w){return bz.wxCount[w]===0;});
   var excess=BZ_WX_ORDER.filter(function(w){return bz.wxCount[w]>=3;});
   areas.push({lab:"健康",
-    text:(lacking.length?"五行缺"+lacking.join("、")+"，多留意"+
+    text:(lacking.length?"天干地支表层未见"+lacking.join("、")+"（藏干里可能有，不算全缺），多留意"+
         lacking.map(function(w){return BZ_WX_PLAIN[w].organ;}).join("、")+"；":"五行俱全，底子不差；")+
       (excess.length?excess.join("、")+"偏旺，也要注意"+
         excess.map(function(w){return BZ_WX_PLAIN[w].organ;}).join("、")+"别过劳。":"")+
@@ -5484,7 +5518,7 @@ function bzRenderReading(bz){
     items.push({lab:"当前大运",
       text:"你现在约"+age+"岁（虚岁），正走"+cur.from+"–"+cur.to+"岁的「"+cur.gz+"」大运（十年一步的大环境），"+
         "这步运的主题是「"+curGod+"」："+BZ_GOD_PLAIN[curGod]+"。"+
-        (curGood?"运干属"+curWx+"，正是你的喜用，这十年是顺风期，适合主动推进、扩大投入。"
+        (curGood?"运干属"+curWx+"，正是你的喜用，这十年风向偏顺，适合主动推进；具体投入多少还要看现实条件，别只凭运干下注。"
           :curBad?"运干属"+curWx+"，不是你的喜用，这十年宜保守蓄势、少做不可逆的大决定，守住就是赢。"
           :"运干属"+curWx+"，对你中性，成败看自己打法，稳扎稳打即可。")+
         (next?"下一步"+next.from+"–"+next.to+"岁走「"+next.gz+"」，提前一两年布局。":""),
@@ -5993,6 +6027,14 @@ $("btnSpinDisc").addEventListener("click",function(){dismissGuide("number");spin
 $("btnShare").addEventListener("click",function(){shareImage();});
 $("btnShareDownload").addEventListener("click",function(){downloadShare();});
 $("btnShareClose").addEventListener("click",function(){$("shareModal").classList.remove("show");});
+$("btnSharePoster").addEventListener("click",function(){
+  sharePosterIdx=(sharePosterIdx+1)%3;
+  this.textContent="换人物："+SHARE_POSTER_NAMES[sharePosterIdx];
+  SHARE_POSTER=new Image();
+  SHARE_POSTER.onload=function(){renderShare();};
+  SHARE_POSTER.src="assets/share-"+SHARE_POSTERS[sharePosterIdx]+".webp";
+  if(SHARE_POSTER.complete)renderShare();
+});
 $("btnShareQuestion").addEventListener("click",function(){
   shareIncludeQuestion=!shareIncludeQuestion;renderShare();
 });
@@ -6349,5 +6391,244 @@ function sceneReady(){
   #ziweiEn{bottom:calc(25% - 9px)}
   #cover3d{transform:translateY(-2%)}
 </style>
+<script>
+/* ===== 内容准确性修复 2026-12-15（Codex 6.3 检查 Z1/Z2/Z3/Z5/B1）=====
+   农历改用校验表双向换算（弃 Intl，修差一天）；节气按交节时刻；
+   晚子换日；闰月十五前按本月、十六起按次月；不存在的农历日期报错不混盘。 */
+var LUNAR_INFO=[0x04bd8,0x04ae0,0x0a570,0x054d5,0x0d260,0x0d950,0x16554,0x056a0,0x09ad0,0x055d2,
+0x04ae0,0x0a5b6,0x0a4d0,0x0d250,0x1d255,0x0b540,0x0d6a0,0x0ada2,0x095b0,0x14977,
+0x04970,0x0a4b0,0x0b4b5,0x06a50,0x06d40,0x1ab54,0x02b60,0x09570,0x052f2,0x04970,
+0x06566,0x0d4a0,0x0ea50,0x06e95,0x05ad0,0x02b60,0x186e3,0x092e0,0x1c8d7,0x0c950,
+0x0d4a0,0x1d8a6,0x0b550,0x056a0,0x1a5b4,0x025d0,0x092d0,0x0d2b2,0x0a950,0x0b557,
+0x06ca0,0x0b550,0x15355,0x04da0,0x0a5b0,0x14573,0x052b0,0x0a9a8,0x0e950,0x06aa0,
+0x0aea6,0x0ab50,0x04b60,0x0aae4,0x0a570,0x05260,0x0f263,0x0d950,0x05b57,0x056a0,
+0x096d0,0x04dd5,0x04ad0,0x0a4d0,0x0d4d4,0x0d250,0x0d558,0x0b540,0x0b6a0,0x195a6,
+0x095b0,0x049b0,0x0a974,0x0a4b0,0x0b27a,0x06a50,0x06d40,0x0af46,0x0ab60,0x09570,
+0x04af5,0x04970,0x064b0,0x074a3,0x0ea50,0x06b58,0x055c0,0x0ab60,0x096d5,0x092e0,
+0x0c960,0x0d954,0x0d4a0,0x0da50,0x07552,0x056a0,0x0abb7,0x025d0,0x092d0,0x0cab5,
+0x0a950,0x0b4a0,0x0baa4,0x0ad50,0x055d9,0x04ba0,0x0a5b0,0x15176,0x052b0,0x0a930,
+0x07954,0x06aa0,0x0ad50,0x05b52,0x04b60,0x0a6e6,0x0a4e0,0x0d260,0x0ea65,0x0d530,
+0x05aa0,0x076a3,0x096d0,0x04afb,0x04ad0,0x0a4d0,0x1d0b6,0x0d250,0x0d520,0x0dd45,
+0x0b5a0,0x056d0,0x055b2,0x049b0,0x0a577,0x0a4b0,0x0aa50,0x1b255,0x06d20,0x0ada0,
+0x14b63,0x09370,0x049f8,0x04970,0x064b0,0x168a6,0x0ea50,0x06b20,0x1a6c4,0x0aae0,
+0x0a2e0,0x0d2e3,0x0c960,0x0d557,0x0d4a0,0x0da50,0x05d55,0x056a0,0x0a6d0,0x055d4,
+0x052d0,0x0a9b8,0x0a950,0x0b4a0,0x0b6a6,0x0ad50,0x055a0,0x0aba4,0x0a5b0,0x052b0,
+0x0b273,0x06930,0x07337,0x06aa0,0x0ad50,0x14b55,0x04b60,0x0a570,0x054e4,0x0d160,
+0x0e968,0x0d520,0x0daa0,0x16aa6,0x056d0,0x04ae0,0x0a9d4,0x0a2d0,0x0d150,0x0f252,
+0x0d520];
+function lunarLeapMonth(y){return (y>=1900&&y<=2100)?(LUNAR_INFO[y-1900]&0xf):0;}
+function lunarLeapDays(y){return lunarLeapMonth(y)?((LUNAR_INFO[y-1900]&0x10000)?30:29):0;}
+function lunarMonthDays(y,m){return (LUNAR_INFO[y-1900]&(0x10000>>m))?30:29;}
+function lunarYearDays(y){var s=348;for(var i=0x8000;i>8;i>>=1)s+=(LUNAR_INFO[y-1900]&i)?1:0;return s+lunarLeapDays(y);}
+solarToLunar=function(y,m,d){
+  var offset=Math.round((Date.UTC(y,m-1,d)-Date.UTC(1900,0,31))/86400000);
+  if(offset<0)return null;
+  var ly=1900,temp;
+  while(ly<=2100){temp=lunarYearDays(ly);if(offset<temp)break;offset-=temp;ly++;}
+  if(ly>2100)return null;
+  var leap=lunarLeapMonth(ly),isLeap=false,lm=1;
+  while(true){
+    var md=isLeap?lunarLeapDays(ly):lunarMonthDays(ly,lm);
+    if(offset<md)break;
+    offset-=md;
+    if(leap&&lm===leap&&!isLeap)isLeap=true;
+    else{lm++;isLeap=false;}
+  }
+  return{year:ly,month:lm,day:offset+1,leap:isLeap};
+};
+lunarToSolar=function(ly,lm,ld,leap){
+  if(ly<1900||ly>2100||lm<1||lm>12||ld<1)return null;
+  var lp=lunarLeapMonth(ly);
+  if(leap&&lp!==lm)return null;
+  var md=leap?lunarLeapDays(ly):lunarMonthDays(ly,lm);
+  if(ld>md)return null;
+  var offset=0;
+  for(var y=1900;y<ly;y++)offset+=lunarYearDays(y);
+  for(var m=1;m<lm;m++){offset+=lunarMonthDays(ly,m);if(lp===m)offset+=lunarLeapDays(ly);}
+  if(leap)offset+=lunarMonthDays(ly,lm);
+  offset+=ld-1;
+  var dt=new Date(Date.UTC(1900,0,31)+offset*86400000);
+  return{y:dt.getUTCFullYear(),m:dt.getUTCMonth()+1,d:dt.getUTCDate()};
+};
+/* 交节时刻：太阳视黄经求解，误差数分钟（时辰粒度下足够，跨界另有提示） */
+function sunLongitude(jd){
+  var T=(jd-2451545)/36525;
+  var L0=280.46646+T*(36000.76983+0.0003032*T);
+  var M=357.52911+T*(35999.05029-0.0001537*T);
+  var Mr=M*Math.PI/180;
+  var C=(1.914602-T*(0.004817+0.000014*T))*Math.sin(Mr)
+       +(0.019993-0.000101*T)*Math.sin(2*Mr)+0.000289*Math.sin(3*Mr);
+  var omega=125.04-1934.136*T;
+  var lambda=L0+C-0.00569-0.00478*Math.sin(omega*Math.PI/180);
+  return ((lambda%360)+360)%360;
+}
+var TERM_APPROX={285:[1,5],300:[1,20],315:[2,4],330:[2,19],345:[3,5],0:[3,20],15:[4,5],30:[4,20],
+  45:[5,5],60:[5,21],75:[6,5],90:[6,21],105:[7,7],120:[7,22],135:[8,7],150:[8,23],165:[9,7],
+  180:[9,22],195:[10,8],210:[10,23],225:[11,7],240:[11,22],255:[12,7],270:[12,21]};
+function termMomentMs(year,lon){
+  var a=TERM_APPROX[lon],center=Date.UTC(year,a[0]-1,a[1]);
+  var lo=center-12*86400000,hi=center+12*86400000;
+  function diff(ms){var d=sunLongitude(ms/86400000+2440587.5)-lon;
+    while(d>180)d-=360;while(d<-180)d+=360;return d;}
+  for(var i=0;i<50;i++){var mid=(lo+hi)/2;if(diff(mid)<0)lo=mid;else hi=mid;}
+  return (lo+hi)/2;
+}
+/* 十二节（月支分界）：小寒丑…大雪子 */
+var JIE_TERMS=[[285,1],[315,2],[345,3],[15,4],[45,5],[75,6],[105,7],[135,8],[165,9],[195,10],[225,11],[255,0]];
+computeBazi=function(solar,hour,gender){
+  var y=solar.y,m=solar.m,d=solar.d;
+  var lateZi=(hour===12), hourBranch=lateZi?0:hour;
+  /* 出生时刻按时辰中点估（东八区）；晚子 23:30 */
+  var midHour=lateZi?23.5:(hourBranch===0?0.5:hourBranch*2);
+  var birthMs=Date.UTC(y,m-1,d)+ (midHour-8)*3600000;
+  var lichun=termMomentMs(y,315);
+  var yearForPillar=birthMs<lichun?y-1:y;
+  var yStem=((yearForPillar-4)%10+10)%10, yBranch=((yearForPillar-4)%12+12)%12;
+  /* 月支：找出生前最近的节 */
+  var jieList=[];
+  [y-1,y,y+1].forEach(function(yy){
+    JIE_TERMS.forEach(function(t){jieList.push({ms:termMomentMs(yy,t[0]),branch:t[1]});});
+  });
+  jieList.sort(function(a,b){return a.ms-b.ms;});
+  var mBranch=0,prevJie=null,nextJie=null;
+  jieList.forEach(function(j){
+    if(j.ms<=birthMs){mBranch=j.branch;prevJie=j;}
+    else if(!nextJie)nextJie=j;
+  });
+  var yinStem=((yStem%5)*2+2)%10;
+  var mStem=(yinStem+zwMod(mBranch-2))%10;
+  /* 日柱：晚子换日 */
+  var dayDate=new Date(Date.UTC(y,m-1,d)+(lateZi?86400000:0));
+  var dg=zwDayGanzhi(dayDate.getUTCFullYear(),dayDate.getUTCMonth()+1,dayDate.getUTCDate());
+  var hStem=(((dg.stem%5)*2)+hourBranch)%10;
+  var pillars=[
+    {lab:"年柱",stem:yStem,branch:yBranch},
+    {lab:"月柱",stem:mStem,branch:mBranch},
+    {lab:"日柱",stem:dg.stem,branch:dg.branch},
+    {lab:"时柱",stem:hStem,branch:hourBranch}
+  ];
+  var wxCount={"木":0,"火":0,"土":0,"金":0,"水":0};
+  pillars.forEach(function(p){
+    wxCount[BZ_STEM_WX[p.stem]]++;
+    wxCount[BZ_BRANCH_WX[p.branch]]++;
+  });
+  var dayWx=BZ_STEM_WX[dg.stem], di=BZ_WX_ORDER.indexOf(dayWx);
+  var support=wxCount[dayWx]+wxCount[BZ_WX_ORDER[(di+4)%5]];
+  var strength=support>=4?"偏强":(support<=2?"偏弱":"中和");
+  var favor=strength==="偏弱"?BZ_WX_ORDER[(di+4)%5]+"、"+dayWx:
+    strength==="偏强"?BZ_WX_ORDER[(di+1)%5]+"、"+BZ_WX_ORDER[(di+2)%5]:"五行流通，顺势而为";
+  var yangYear=yStem%2===0;
+  var forward=(yangYear&&gender==="男")||(!yangYear&&gender==="女");
+  var diffMs=forward?(nextJie.ms-birthMs):(birthMs-prevJie.ms);
+  var diffDays=diffMs/86400000;
+  var startMs=birthMs+diffDays*4*30.4375*86400000; /* 3天折1年 */
+  var startAge=Math.max(1,new Date(startMs).getUTCFullYear()-y+1);
+  var dayun=[];
+  for(var k=1;k<=8;k++){
+    var s=((mStem+(forward?k:-k))%10+10)%10;
+    var b=zwMod(mBranch+(forward?k:-k));
+    dayun.push({gz:ZW_STEMS.charAt(s)+ZW_BRANCHES.charAt(b),
+      from:startAge+(k-1)*10,to:startAge+k*10-1});
+  }
+  /* 交节落在所选时辰内：提示两种盘 */
+  var slotStart=Date.UTC(y,m-1,d)+((lateZi?23:(hourBranch===0?0:hourBranch*2-1))-8)*3600000;
+  var slotEnd=slotStart+3600000*(lateZi||hourBranch===0?1:2);
+  var termWarn="";
+  jieList.forEach(function(j){
+    if(j.ms>=slotStart&&j.ms<slotEnd){
+      var t=new Date(j.ms+8*3600000);
+      termWarn="注意：节气交界约在当天 "+t.getUTCHours()+":"+(t.getUTCMinutes()<10?"0":"")+t.getUTCMinutes()+
+        "，正落在你选的时辰里——交节前出生与交节后出生的月柱（立春还含年柱）不同，本盘按时辰中点排，确切分钟知道的话可对照两种结果。";
+    }
+  });
+  return{pillars:pillars,dayStem:dg.stem,dayWx:dayWx,wxCount:wxCount,birthYear:y,gender:gender,
+    strength:strength,favor:favor,dayun:dayun,startAge:startAge,forward:forward,termWarn:termWarn};
+};
+/* 八字解读末尾追加交节提示 */
+var _bzRenderReading=bzRenderReading;
+bzRenderReading=function(bz){
+  _bzRenderReading(bz);
+  if(bz.termWarn){
+    var el=$("bzReading");
+    if(el)el.innerHTML+='<div class="zwDim advice"><b>交节提示</b><span>'+escapeHTML(bz.termWarn)+"</span></div>";
+  }
+};
+/* 农历手填加闰月勾选 */
+(function(){
+  var fields=$("zwLunarFields");
+  if(fields&&!$("zwLLeap")){
+    var wrap=document.createElement("div");
+    wrap.className="zwField";
+    wrap.innerHTML='<label for="zwLLeap">闰月</label><input id="zwLLeap" type="checkbox" style="width:22px;height:22px;margin-top:10px">';
+    fields.appendChild(wrap);
+  }
+})();
+zwGo=function(){
+  zwError("");
+  var hourVal=$("zwHour").value;
+  if(hourVal===""){zwError("先选出生时辰，命宫要靠它定。");$("zwHour").focus();return;}
+  var hour=parseInt(hourVal,10), lateZi=(hour===12), hourBranch=lateZi?0:hour;
+  var lunar=null, birthText="", solar=null;
+  function fail(msg,focusId){
+    zwError(msg);
+    var zr=$("zwResult"),br=$("bzResult");
+    if(zr)zr.classList.remove("show");
+    if(br)br.classList.remove("show");
+    if(focusId&&$(focusId))$(focusId).focus();
+  }
+  var hourName=ZW_BRANCHES.charAt(hourBranch)+"时"+(lateZi?"（晚子·换日）":hourBranch===0?"（早子）":"");
+  if(zwCal==="solar"){
+    var v=$("zwDate").value;
+    if(!v){fail("先填出生日期。","zwDate");return;}
+    var p=v.split("-").map(Number); solar={y:p[0],m:p[1],d:p[2]};
+    lunar=solarToLunar(p[0],p[1],p[2]);
+    if(!lunar){fail("这个日期不在可排范围（1900–2100），检查一下。","zwDate");return;}
+    birthText="公历 "+p[0]+" 年 "+p[1]+" 月 "+p[2]+" 日 · 农历 "+lunar.year+" 年 "+
+      (lunar.leap?"闰":"")+lunar.month+" 月 "+lunar.day+" 日 "+hourName+" · "+zwGender;
+  }else{
+    var ly=parseInt($("zwLYear").value,10), lm=parseInt($("zwLMonth").value,10),
+        ld=parseInt($("zwLDay").value,10), leap=!!($("zwLLeap")&&$("zwLLeap").checked);
+    if(!(ly>=1900&&ly<=2100)){fail("农历年填 1900–2100 之间的年份。","zwLYear");return;}
+    if(!(lm>=1&&lm<=12)){fail("农历月填 1–12。","zwLMonth");return;}
+    if(!(ld>=1&&ld<=30)){fail("农历日填 1–30。","zwLDay");return;}
+    if(leap&&lunarLeapMonth(ly)!==lm){
+      fail(ly+" 年没有闰"+lm+"月"+(lunarLeapMonth(ly)?"（这年闰"+lunarLeapMonth(ly)+"月）":"（这年无闰月）")+"，检查一下。","zwLMonth");return;
+    }
+    var md=leap?lunarLeapDays(ly):lunarMonthDays(ly,lm);
+    if(ld>md){
+      fail("农历 "+ly+" 年"+(leap?"闰":"")+lm+"月只有 "+md+" 天，没有 "+ld+" 日，检查一下。","zwLDay");return;
+    }
+    lunar={year:ly,month:lm,day:ld,leap:leap};
+    solar=lunarToSolar(ly,lm,ld,leap);
+    if(!solar){fail("这个农历日期换算不了，检查一下。","zwLDay");return;}
+    birthText="农历 "+ly+" 年 "+(leap?"闰":"")+lm+" 月 "+ld+" 日 "+hourName+" · "+zwGender;
+  }
+  /* 紫微排盘口径：晚子进次日；闰月十五及以前按本月、十六起按次月 */
+  var zwLunar={year:lunar.year,month:lunar.month,day:lunar.day};
+  if(lunar.leap&&lunar.day>15){
+    zwLunar.month++;
+    if(zwLunar.month>12){zwLunar.month=1;zwLunar.year++;}
+  }
+  if(lateZi){
+    var nextSolar=new Date(Date.UTC(solar.y,solar.m-1,solar.d)+86400000);
+    var nl=solarToLunar(nextSolar.getUTCFullYear(),nextSolar.getUTCMonth()+1,nextSolar.getUTCDate());
+    if(nl){
+      zwLunar={year:nl.year,month:nl.month,day:nl.day};
+      if(nl.leap&&nl.day>15){zwLunar.month++;if(zwLunar.month>12){zwLunar.month=1;zwLunar.year++;}}
+    }
+  }
+  var chart=computeZiwei(zwLunar.year,zwLunar.month,zwLunar.day,hourBranch,zwGender);
+  zwChart=chart;
+  bzRender(computeBazi(solar,hour,zwGender),birthText);
+  zwRender(chart,birthText);
+  zwSetMode(zwMode);
+  later(function(){
+    var r=$(zwMode==="bazi"?"bzResult":"zwResult");
+    if(r&&state==="ziwei"&&r.getClientRects().length)
+      r.scrollIntoView({behavior:"auto",block:"start"});
+  },60);
+  maybeStartTour(zwMode==="bazi"?"baziResult":"ziweiResult",1150);
+};
+</script>
 </body>
 </html>
