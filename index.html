@@ -1308,6 +1308,14 @@ document.addEventListener('DOMContentLoaded',function(){
   #gateGodWrap img.gateGodAnim { animation:godFloat 3.6s ease-in-out infinite; }
   @keyframes godFloat { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(-5px)} }
 </style>
+<style>
+  /* 首页只留星环动态：其余元素隐藏，上下点击区保留 */
+  #gate .gateTop>*,#gate .gateBottom>*,#gateCenter{visibility:hidden !important}
+  #gate .gateTop,#gate .gateBottom{background:transparent !important}
+  #gateGua,#gateZiwei{position:absolute;left:0;right:0;z-index:5;background:transparent;border:0}
+  #gateGua{top:0;height:50%}
+  #gateZiwei{bottom:0;height:50%}
+</style>
 </head>
 <body data-state="gate">
 <div id="scene" aria-label="3D 八卦盘场景：选起卦方式时可直接转动八卦盘进入数字起卦、点铜钱翻转进入铜钱起卦，也可点护守签或按钮；数字起卦转盘时可拨盘、松手减速停到数字；拖动空白处旋转视角，双指缩放"></div>
@@ -6057,7 +6065,7 @@ function sceneReady(){
     function ring(radius,opacity,symbols){
       var outer=new THREE.Group(),spin=new THREE.Group();outer.add(spin);
       var band=new THREE.Mesh(new THREE.RingGeometry(radius*0.90,radius,180),
-        new THREE.MeshBasicMaterial({color:0xd4af37,transparent:true,opacity:opacity*0.14,side:THREE.DoubleSide,depthWrite:false}));
+        new THREE.MeshBasicMaterial({color:0xd4af37,transparent:true,opacity:opacity*0.22,side:THREE.DoubleSide,depthWrite:false}));
       spin.add(band);
       [radius*0.90,radius].forEach(function(r,k){
         var pts=[];for(var i=0;i<=180;i++){var a=i/180*Math.PI*2;pts.push(new THREE.Vector3(Math.cos(a)*r,Math.sin(a)*r,0));}
@@ -6082,9 +6090,9 @@ function sceneReady(){
       return {outer:outer,spin:spin};
     }
     var chars=['乾','兑','离','震','巽','坎','艮','坤','☰','☱','☲','☳','☴','☵','☶','☷'];
-    var r1=ring(2.6,0.85,chars);r1.outer.rotation.set(1.12,0,0.08);r1.outer.position.y=0.55;
-    var r2=ring(2.55,0.95,chars.slice().reverse());r2.outer.rotation.set(0.52,-0.38,-0.62);r2.outer.position.y=0.35;
-    var r3=ring(3.3,0.30,chars);r3.outer.rotation.set(-0.58,0.48,0.68);
+    var r1=ring(1.95,0.95,chars);r1.outer.rotation.set(1.12,0,0.08);r1.outer.position.y=0.55;
+    var r2=ring(2.05,1.0,chars.slice().reverse());r2.outer.rotation.set(0.52,-0.38,-0.62);r2.outer.position.y=0.35;
+    var r3=ring(2.35,0.35,chars);r3.outer.rotation.set(-0.58,0.48,0.68);
     var last=performance.now();
     function frame(now){
       requestAnimationFrame(frame);
