@@ -6092,8 +6092,8 @@ function sceneReady(){
     var chars=['命宫','兄弟','夫妻','子女','财帛','疾厄','迁移','交友','事业','田宅','福德','父母','紫微','天机','太阳','武曲'];
     var chars2=['乾','坤','震','巽','坎','离','艮','兑','☰','☷','☳','☴','☵','☲','☶','☱'];
     var chars3=['天同','廉贞','天府','太阴','贪狼','巨门','天相','天梁','七杀','破军','文昌','文曲','左辅','右弼','禄存','天马'];
-    var r1=ring(2.15,0.95,chars);r1.outer.rotation.set(0.82,0,0.08);r1.outer.position.y=0.15;
-    var r2=ring(2.25,1.0,chars2);r2.outer.rotation.set(0.42,-0.30,-0.55);r2.outer.position.y=-0.15;
+    var r1=ring(2.15,0.95,chars);r1.outer.rotation.set(0.82,0,0.08);r1.outer.position.y=0.55;
+    var r2=ring(2.25,1.0,chars2);r2.outer.rotation.set(0.42,-0.30,-0.55);r2.outer.position.y=0.25;
     var r3=ring(2.5,0.35,chars3);r3.outer.rotation.set(-0.58,0.48,0.68);
     var last=performance.now();
     function frame(now){
@@ -6120,6 +6120,24 @@ function sceneReady(){
 (function(){var g=document.getElementById('gate');if(!g)return;
   var a=document.createElement('img');a.id='calliTop';a.className='gateCalli';a.src='./assets/xuanling-v2-gold.webp?v=20261215';g.appendChild(a);
   var b=document.createElement('img');b.id='calliBottom';b.className='gateCalli';b.src='./assets/ziwei-v2-gold.webp?v=20261215';g.appendChild(b);
+})();
+</script>
+<style>
+  .gateCalli{width:68% !important}
+  #calliTop{top:15% !important}
+  #calliBottom{bottom:15% !important}
+</style>
+<script>
+(function(){
+  function syncBg(){
+    var st=document.body.dataset.state||'gate';
+    var c=st==='gate'?'#2e123e':(st==='ziwei'?'#2e123e':'#3d0a10');
+    document.documentElement.style.background=c;
+    document.body.style.background=c;
+    var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',c);
+  }
+  new MutationObserver(syncBg).observe(document.body,{attributes:true,attributeFilter:['data-state']});
+  syncBg();
 })();
 </script>
 </body>
