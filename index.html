@@ -2868,7 +2868,7 @@ function tourDef(name){
      text:"这里是当前这张盘的总解读，下面分事业、感情、财运等逐项说。术语都带白话，<b>记住结论就行</b>，依据小字想深看再看。",scroll:true},
     {sel:".zwViewSeg",title:"命盘 / 三合列表",
      text:"<b>命盘</b>是十二宫方盘，<b>三合列表</b>把互相照应的宫排在一起看。两种看法同一张盘，哪个顺眼用哪个。",scroll:true},
-    {sel:"#zwDetail",title:"点任意一宫看细说",
+    {sel:"#zwDTitle",sel2:"#zwPlain",title:"点任意一宫看细说",
      text:"点上面命盘里任意一宫，这里就换成那一宫的大白话，金线连着的是三合四正。再点「看星曜明细」能看四化、大限。",scroll:true}
   ]};
   if(name==="baziResult")return{theme:"ziwei",pref:"tourBaziResultV2",finish:"看懂了",steps:[
@@ -2946,6 +2946,12 @@ function positionTour(first){
   if(!tourState)return;
   var el=tourEl(tourState.steps[tourState.idx]);if(!el)return;
   var r=el.getBoundingClientRect(),vw=window.innerWidth,vh=window.innerHeight,pad=7;
+  var st2=tourState.steps[tourState.idx];
+  if(st2.sel2){var el2=document.querySelector(st2.sel2);
+    if(el2&&el2.getClientRects().length){var r2=el2.getBoundingClientRect();
+      r={left:Math.min(r.left,r2.left),right:Math.max(r.right,r2.right),
+         top:Math.min(r.top,r2.top),bottom:Math.max(r.bottom,r2.bottom)};
+      r.width=r.right-r.left;r.height=r.bottom-r.top;}}
   var spot=$("tourSpot"),card=$("tourCard"),arrow=$("tourArrow");
   spot.style.left=Math.max(4,r.left-pad)+"px";
   spot.style.top=Math.max(4,r.top-pad)+"px";
@@ -2954,10 +2960,16 @@ function positionTour(first){
   var cw=card.offsetWidth,ch=card.offsetHeight,gap=46;
   var left=Math.max(14,Math.min(r.left+r.width/2-cw/2,vw-cw-14));
   var top,arrowY,pointUp;
-  if(vh-r.bottom>=ch+gap+16){top=r.bottom+gap;arrowY=r.bottom+23;pointUp=true;}
-  else if(r.top>=ch+gap+16){top=r.top-gap-ch;arrowY=r.top-23;pointUp=false;}
-  else{top=Math.max(14,vh-ch-16);arrowY=top-23;pointUp=true;}
-  top=Math.max(14,Math.min(top,vh-ch-16)); /* 说明卡按钮永远留在屏内 */
+  var probe=document.createElement("div");
+  probe.style.cssText="position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)";
+  document.body.appendChild(probe);
+  var pcs=getComputedStyle(probe);
+  var sat=parseFloat(pcs.paddingTop)||0,sab=parseFloat(pcs.paddingBottom)||0;
+  probe.remove();
+  if(vh-sab-r.bottom>=ch+gap+16){top=r.bottom+gap;arrowY=r.bottom+23;pointUp=true;}
+  else if(r.top-sat>=ch+gap+14){top=r.top-gap-ch;arrowY=r.top-23;pointUp=false;}
+  else{top=Math.max(sat+14,vh-sab-ch-16);arrowY=top-23;pointUp=true;}
+  top=Math.max(sat+14,Math.min(top,vh-sab-ch-16)); /* 说明卡按钮永远留在屏内 */
   arrowY=Math.max(24,Math.min(arrowY,vh-24));
   card.style.left=left+"px";card.style.top=top+"px";
   arrow.style.left=Math.max(28,Math.min(r.left+r.width/2,vw-28))+"px";
@@ -4921,8 +4933,9 @@ function zwGo(){
   zwRender(chart,birthText);
   zwSetMode(zwMode);
   later(function(){
-    var r=$("zwResult");
-    if(r&&state==="ziwei")r.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
+    var r=$(zwMode==="bazi"?"bzResult":"zwResult");
+    if(r&&state==="ziwei"&&r.getClientRects().length)
+      r.scrollIntoView({behavior:"auto",block:"start"}); /* 瞬时落位，平滑滚动会被布局变化打断 */
   },60);
   maybeStartTour(zwMode==="bazi"?"baziResult":"ziweiResult",1150);
 }
@@ -5043,9 +5056,11 @@ function bzRender(bz,birthText){
   var lacking=BZ_WX_ORDER.filter(function(w){return bz.wxCount[w]===0;});
   $("bzWxNote").textContent=(lacking.length?"五行缺"+lacking.join("、")+"，日常可有意补一补（颜色、方位、习惯）。":
     "五行俱全，流通不错。")+"强弱按天干地支本气粗算，只作参考。";
-  var now=new Date();
+  var bzAge=new Date().getFullYear()-(bz.birthYear||new Date().getFullYear())+1;
   $("bzDayun").innerHTML=bz.dayun.map(function(dy){
-    return "<span>"+dy.from+"–"+dy.to+"岁 "+dy.gz+"</span>";
+    var cur=bzAge>=dy.from&&bzAge<=dy.to;
+    return cur?'<span class="now" aria-current="true">'+dy.from+"–"+dy.to+"岁 "+dy.gz+" · 当前</span>"
+              :"<span>"+dy.from+"–"+dy.to+"岁 "+dy.gz+"</span>";
   }).join("");
   $("bzDayunNote").textContent="约 "+bz.startAge+" 岁起运，"+(bz.forward?"顺排":"逆排")+
     "，十年一步。起运岁数按节气距离近似。";
@@ -5950,7 +5965,10 @@ $("resultScroll").addEventListener("click",function(e){
     renderSituation();
     var out=$("sitOut"),sc=$("resultScroll");
     requestAnimationFrame(function(){
-      sc.scrollTop=Math.max(0,out.offsetTop-52);
+      var bar=sc.querySelector(".anchorRow");
+      var gap=(bar?bar.offsetHeight:0)+8;
+      var delta=out.getBoundingClientRect().top-sc.getBoundingClientRect().top;
+      sc.scrollTop=Math.max(0,sc.scrollTop+delta-gap);
     });
     toast(sitHas(situation)?"已结合你的情况重新解读":"已按问题和卦象解读，写一句自身情况会更贴合");
     return;
@@ -5965,7 +5983,12 @@ $("resultScroll").addEventListener("click",function(e){
   var btn=e.target.closest?e.target.closest("[data-anchor]"):null;
   if(!btn)return;
   var target=$(btn.getAttribute("data-anchor"));
-  if(target)this.scrollTop=Math.max(0,target.offsetTop-52);
+  if(target){
+    var bar=this.querySelector(".anchorRow");
+    var gap=(bar?bar.offsetHeight:0)+8;
+    var delta=target.getBoundingClientRect().top-this.getBoundingClientRect().top;
+    this.scrollTop=Math.max(0,this.scrollTop+delta-gap);
+  }
 });
 $("shareModal").addEventListener("click",function(e){
   if(e.target===this)this.classList.remove("show");});
@@ -6237,6 +6260,14 @@ function sceneReady(){
   html.standalone #gate{height:var(--app-h,100dvh) !important}
   html.standalone #gate .gateBottom{padding-bottom:calc(36px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))) !important}
   #gate{background:linear-gradient(180deg,#dd5550 0%,#c93a3e 30%,#a92832 52%,#7c1f36 72%,#4c1a44 88%,#2e123e 100%) !important}
+</style>
+<style>
+  /* Codex 全面检查06：排盘落点停在安全区下 16px */
+  #zwResult,#bzResult{scroll-margin-top:calc(16px + env(safe-area-inset-top,0px))}
+  /* Codex 全面检查01：首页容器收敛到实际视口，点击分界=可见中点；
+     渐变末端 98% 到底紫留同色容差，露出区与根底 #2e123e 一致 */
+  #gate{position:fixed !important;inset:0 !important;height:auto !important;top:0 !important;bottom:0 !important;
+    background:linear-gradient(180deg,#dd5550 0%,#c93a3e 30%,#a92832 52%,#7c1f36 72%,#4c1a44 88%,#2e123e 98%,#2e123e 100%) !important}
 </style>
 </body>
 </html>
