@@ -6177,5 +6177,24 @@ function sceneReady(){
   #calliTop{top:23% !important}
   #calliBottom{bottom:19% !important}
 </style>
+<style>
+  #calliTop{top:26% !important}
+  #calliBottom{bottom:22% !important}
+  #scene{background:linear-gradient(180deg,#dd5550 0%,#d84a4a 70%,#d84a4a 100%) !important}
+</style>
+<script>
+(function(){
+  function syncBg2(){
+    var st=document.body.dataset.state||'gate';
+    var c=(st==='gate'||st==='ziwei')?'#2e123e':'#d84a4a';
+    document.documentElement.style.background=c;document.body.style.background=c;
+  }
+  new MutationObserver(syncBg2).observe(document.body,{attributes:true,attributeFilter:['data-state']});
+  syncBg2();
+})();
+</script>
+<style>
+  #modePill{left:auto !important;right:12px !important;transform:none !important;max-width:62vw}
+</style>
 </body>
 </html>
