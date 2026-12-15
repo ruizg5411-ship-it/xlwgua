@@ -6223,5 +6223,12 @@ function sceneReady(){
   syncTheme();
 })();
 </script>
+<style>
+  /* 算卦场景底边与露出区同色：3D 地面实际渲染色比 CSS 末端色亮一截，
+     在场景底部加一层渐隐到末端色，底边与露出区严丝合缝 */
+  #scene::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;
+    background:linear-gradient(180deg,rgba(216,74,74,0) 0%,rgba(216,74,74,.55) 55%,#d84a4a 88%,#d84a4a 100%);
+    pointer-events:none;z-index:2}
+</style>
 </body>
 </html>
