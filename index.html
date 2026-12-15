@@ -6231,5 +6231,12 @@ function sceneReady(){
     pointer-events:none;z-index:2}
 </style>
 <style>.gateDivider{display:none !important}</style>
+<style>
+  /* Codex 6.3 诊断结论：取消屏高+80px 补偿（390x793 被撑成 924px、星环被裁），
+     首页高度统一为真实屏高；渐变不再提前收尾，整页走到末端紫 */
+  html.standalone #gate{height:var(--app-h,100dvh) !important}
+  html.standalone #gate .gateBottom{padding-bottom:calc(36px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))) !important}
+  #gate{background:linear-gradient(180deg,#dd5550 0%,#c93a3e 30%,#a92832 52%,#7c1f36 72%,#4c1a44 88%,#2e123e 100%) !important}
+</style>
 </body>
 </html>
