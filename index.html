@@ -5571,7 +5571,7 @@ function chartShareGod(g,cx,cy,cat,maxH){
   var scale=maxH/im.naturalHeight,w=im.naturalWidth*scale;
   g.drawImage(im,cx-w/2,cy-maxH/2,w,maxH);
 }
-function buildZwShare(){
+function buildZwShareOld(){
   var chart=zwChart,c=document.createElement("canvas");
   c.width=900;c.height=1400;var g=c.getContext("2d");
   chartShareCard(g,chartShare.solid,"#1d0a2e",
@@ -5654,7 +5654,7 @@ function buildZwShare(){
   }
   return c;
 }
-function buildBzShare(){
+function buildBzShareOld(){
   var bz=bzChart,c=document.createElement("canvas");
   c.width=900;c.height=1400;var g=c.getContext("2d");
   chartShareCard(g,chartShare.solid,"#f3e3c4",
@@ -5734,6 +5734,44 @@ function buildBzShare(){
     g.fillStyle="rgba(122,59,20,.75)";g.font="21px 'Songti SC','STSong',serif";
     g.fillText("未带出生资料 · 解读是参考，日子自己过",450,1272);
   }
+  return c;
+}
+var CHART_POSTER=new Image();CHART_POSTER.src="assets/share-caishen-red.webp";
+function chartPosterBase(){
+  var c=document.createElement("canvas");c.width=900;c.height=1200;
+  var g=c.getContext("2d");
+  g.fillStyle="#8c1f2a";g.fillRect(0,0,900,1200);
+  if(CHART_POSTER.complete&&CHART_POSTER.naturalWidth)g.drawImage(CHART_POSTER,0,0,900,1200);
+  g.textAlign="center";g.textBaseline="middle";
+  g.fillStyle="rgba(255,255,255,.95)";g.beginPath();g.roundRect(736,30,134,134,14);g.fill();
+  drawQRPlaceholder(g,748,42,110);
+  g.fillStyle="#f0d48a";g.font="19px Xingshu,'Songti SC',serif";
+  g.fillText("扫码排盘",803,182);
+  return [c,g];
+}
+function chartVText(g,txt,x,y,size,color){
+  g.fillStyle=color;g.font=size+"px Xingshu,'Songti SC','STSong',serif";
+  txt.split("").forEach(function(ch,i){g.fillText(ch,x,y+i*(size*1.18));});
+}
+function buildZwShare(){
+  var r=chartPosterBase(),c=r[0],g=r[1],chart=zwChart;
+  var ming=chart.cells[chart.ming],mingStars=zwStarsOf(chart,ming);
+  chartVText(g,"紫微斗数",300,74,46,"#ffeec4");
+  chartVText(g,"命宫"+(mingStars.stars.join("·")||"无主星"),228,62,30,"#f0d48a");
+  chartVText(g,"心有所问 · 卦有所答",172,62,21,"rgba(255,238,196,.85)");
+  var one=(chart.readingOne||"").replace(/[，。；、]/g,"，"),per=13,cols=[];
+  for(var k=0;k<one.length&&cols.length<2;k+=per)cols.push(one.slice(k,k+per));
+  cols.forEach(function(col,ci){chartVText(g,col,118-ci*46,62,24,"#fff3da");});
+  return c;
+}
+function buildBzShare(){
+  var r=chartPosterBase(),c=r[0],g=r[1],bz=bzChart;
+  chartVText(g,"八字命盘",300,74,46,"#ffeec4");
+  chartVText(g,"日主"+ZW_STEMS.charAt(bz.dayStem)+bz.dayWx+"·喜用"+(bz.strength==="中和"?"五行流通":bz.favor),228,62,30,"#f0d48a");
+  chartVText(g,"心有所问 · 卦有所答",172,62,21,"rgba(255,238,196,.85)");
+  var one=(bz.readingOne||"").replace(/[，。；、]/g,"，"),per=13,cols=[];
+  for(var k=0;k<one.length&&cols.length<2;k+=per)cols.push(one.slice(k,k+per));
+  cols.forEach(function(col,ci){chartVText(g,col,118-ci*46,62,24,"#fff3da");});
   return c;
 }
 function renderChartShare(){
