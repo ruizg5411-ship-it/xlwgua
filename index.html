@@ -6248,7 +6248,8 @@ $("resultScroll").addEventListener("click",function(e){
     situation=readSit("rSit");
     /* 同步回起卦页，下次再问时情况还在，可改 */
     $("sitOwn").value=situation.own;
-    var out0=$("sitOut");if(out0)out0.innerHTML='<p class="sitIntro">老君正在结合你的情况解卦…</p>';
+    var out0=$("sitOut");if(out0)out0.innerHTML='<p class="sitIntro" id="laojunWait">老君捋着胡子看卦象，稍等，正在给你解卦<span id="waitDots">…</span></p>';
+    var wd=0,wt=setInterval(function(){var d=$("waitDots");if(!d){clearInterval(wt);return;}wd=(wd+1)%4;d.textContent="……".slice(0,wd)||"·";},400);
     aiMidReading();
     var out=$("sitOut"),sc=$("resultScroll");
     requestAnimationFrame(function(){
