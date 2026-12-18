@@ -1096,7 +1096,7 @@
     .zwTitle { font-size: 21px; }
     .zwTop .zwSpacer { width: 64px; }
   }
-</style>
+</style><style>#acctPhone::placeholder{color:#b8b8b8}</style>
 <style>
   /* iPhone Safari 底部黑边修复：画布与背景铺满动态视口 */
   html { background: #dd5550; height: 100dvh; }
@@ -6993,7 +6993,7 @@ $("btnMatchShare").addEventListener("click",function(){
   <img src="assets/ganwen-gold.png" alt="敢问道友姓名" style="width:104%;margin:0 -2% -18px">
   <div style="background:rgba(255,248,225,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:20px;padding:22px 20px 18px;box-shadow:0 18px 50px rgba(20,2,8,.45)">
    <p id="acctState" style="display:none"></p>
-   <input id="acctPhone" type="text" maxlength="12" placeholder="你的名称" style="width:100%;box-sizing:border-box;padding:13px;margin-bottom:14px;border:0;border-bottom:1px solid rgba(216,185,106,.55);border-radius:0;background:transparent;color:#7a4a20;text-align:center;font-size:16px;outline:none">
+   <input id="acctPhone" type="text" maxlength="12" placeholder="好运加载中" style="width:100%;box-sizing:border-box;padding:13px;margin-bottom:14px;border:0;border-bottom:1px solid rgba(216,185,106,.55);border-radius:0;background:transparent;color:#7a4a20;text-align:center;font-size:16px;outline:none">
    <button id="acctGo" type="button" style="width:100%;padding:14px;border:0;border-radius:999px;background:rgba(243,212,138,.55);color:#8a5a18;font-weight:500;font-size:16px;letter-spacing:.24em">马上开启</button>
   </div>
   <button id="acctClose" type="button" aria-label="关闭" style="margin-top:16px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,233,184,.7);background:rgba(40,4,8,.45);color:#ffe9b8;font-size:17px">✕</button>
@@ -7015,7 +7015,7 @@ $("btnMatchShare").addEventListener("click",function(){
   else{st.textContent='先留个称呼，才能进去';}};
  document.getElementById('acctGo').onclick=function(){
   var ph=document.getElementById('acctPhone').value.trim();
-  if(!ph){st.textContent='先写个名称';return;}
+  if(!ph)ph='好运加载中';
   localStorage.setItem('q11_account',ph);refresh();m.style.display='none';if(window.__acctGate)window.__acctGate.remove();};
   var lg=document.getElementById('gateGodWrap');
  if(lg){lg.style.cursor='pointer';lg.addEventListener('click',function(e){
@@ -7023,9 +7023,9 @@ $("btnMatchShare").addEventListener("click",function(){
  if(!localStorage.getItem('q11_account')){
   fetch('https://ipapi.co/json/').then(function(r){return r.json();}).then(function(d){
    var city=d.city||'远方';var names=['小友'];
-   var n='好运加载中';
+   var n='';
    document.getElementById('acctPhone').value=n;
-  }).catch(function(){document.getElementById('acctPhone').value='好运加载中';});
+  }).catch(function(){});
  }
 })();
 </script>
