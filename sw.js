@@ -1,5 +1,6 @@
-const CACHE_NAME = 'q11-dual-20261216o'
+const CACHE_NAME = 'q11-dual-20261217b-736-ee35f73dd4'
 const CORE_ASSETS = [
+  './assets/three-9ff3d7a095dfd460.js',
   './',
   './index.html',
   './manifest.webmanifest',
