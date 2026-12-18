@@ -7015,9 +7015,11 @@ $("btnMatchShare").addEventListener("click",function(){
   var ph=document.getElementById('acctPhone').value.trim();
   if(!ph)ph='好运加载中';
   localStorage.setItem('q11_account',ph);refresh();m.style.display='none';if(window.__acctGate)window.__acctGate.remove();};
-  var lg=document.getElementById('gateGodWrap');
- if(lg){lg.style.cursor='pointer';lg.addEventListener('click',function(e){
-   e.stopPropagation();e.preventDefault();refresh();document.getElementById('acctPhone').value=localStorage.getItem('q11_account')||'';m.style.display='flex';},true);}
+ var hot=document.createElement('button');hot.type='button';hot.setAttribute('aria-label','账号');
+ hot.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:150px;height:190px;z-index:997;background:transparent;border:0';
+ hot.onclick=function(){if(!localStorage.getItem('q11_account')&&!window.Q11_TEST)return;
+  refresh();document.getElementById('acctPhone').value=localStorage.getItem('q11_account')||'';m.style.display='flex';};
+ document.body.appendChild(hot);
  if(!localStorage.getItem('q11_account')){
   fetch('https://ipapi.co/json/').then(function(r){return r.json();}).then(function(d){
    var city=d.city||'远方';var names=['小友'];
