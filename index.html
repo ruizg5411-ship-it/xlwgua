@@ -6990,7 +6990,7 @@ $("btnMatchShare").addEventListener("click",function(){
 </script>
 <div id="acctModal" style="display:none;position:fixed;inset:0;z-index:1000;background:rgba(46,18,62,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);align-items:center;justify-content:center">
  <div style="width:min(84vw,320px);text-align:center">
-  <img src="assets/ganwen-gold.png" alt="敢问道友姓名" style="width:100%;margin-bottom:10px">
+  <img src="assets/ganwen-gold.png" alt="敢问道友姓名" style="width:104%;margin:0 -2% -18px">
   <div style="background:rgba(255,248,225,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:20px;padding:22px 20px 18px;box-shadow:0 18px 50px rgba(20,2,8,.45)">
    <p id="acctState" style="display:none"></p>
    <input id="acctPhone" type="text" maxlength="12" placeholder="你的名称" style="width:100%;box-sizing:border-box;padding:13px;margin-bottom:14px;border:0;border-bottom:1px solid rgba(216,185,106,.55);border-radius:0;background:transparent;color:#7a4a20;text-align:center;font-size:16px;outline:none">
@@ -7022,10 +7022,10 @@ $("btnMatchShare").addEventListener("click",function(){
    if(localStorage.getItem('q11_account')){e.stopPropagation();refresh();m.style.display='flex';}},true);}
  if(!localStorage.getItem('q11_account')){
   fetch('https://ipapi.co/json/').then(function(r){return r.json();}).then(function(d){
-   var city=d.city||'远方';var names=['小友','居士','先生','姑娘'];
+   var city=d.city||'远方';var names=['小友'];
    var n=city+names[Math.abs((d.ip||'').split('').reduce(function(a,c){return a+c.charCodeAt(0);},0))%names.length];
    document.getElementById('acctPhone').value=n;
-  }).catch(function(){document.getElementById('acctPhone').value='有缘人';});
+  }).catch(function(){var pool=['清风','明月','山外','云深','听雨','临渊','抱朴','守拙'];document.getElementById('acctPhone').value=pool[Math.floor(Math.random()*pool.length)]+'小友';});
  }
 })();
 </script>
