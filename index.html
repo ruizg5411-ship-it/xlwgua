@@ -3975,7 +3975,7 @@ function aiReading(tier,ben,bian,prim,done){
      if(!j||!j.ok||!j.text){if(done)done(null);return;}
      if(done){done(j.text);return;}
      var el=$("conclusion");if(el)el.textContent=j.text;
-     var tag=$("aiTag");if(tag)tag.textContent="老君结合你的问题解卦";
+     var tag=$("aiTag");if(tag)tag.textContent=(myResult.godName||"老君")+"结合你的问题解卦";
      myResult.concl=j.text;myResult.total=j.text;
    }).catch(function(){if(timer)clearTimeout(timer);if(done&&result===myResult)done(null);});
 }
@@ -4097,7 +4097,7 @@ function finishGua(){
    '<p class="q">'+category+" · "+escapeHTML(result.question)+"</p>"+
    '<div class="conclRow"><div class="godBox">'+godImg(category)+
      '<div class="godName">'+god.name+'</div></div>'+
-     '<div class="bubble"><p id="conclusion">'+total+'</p><p id="aiTag" style="font-size:11px;opacity:.65;margin:2px 0 0">老君正在解卦…</p>'+
+     '<div class="bubble"><p id="conclusion">'+total+'</p><p id="aiTag" style="font-size:11px;opacity:.65;margin:2px 0 0">'+god.name+'正在给你解卦…</p>'+
      "</div></div>"+
    '<div class="guaFig" style="margin:6px 0">'+guaFigureHTML(lines,moving,ben.full,"本 卦")+
      (bian?'<div class="guaArrow">→</div>'+guaFigureHTML(changed,[],bian.full,"变 卦"):"")+"</div>"+
