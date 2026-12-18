@@ -3487,17 +3487,19 @@ function godOf(cat){
     say:{good:"红线牵得正顺，心里话说出来，线就更牢啦。",flat:"红线不怕慢，就怕扯。慢慢来，线自会顺。",bad:"线头打了结，先别硬拽，解开误会再说。"}};
   if(cat==="求财")return{name:"财神",img:"assets/inline-5.webp",
     say:{good:"财气正旺，进账要接住，落袋才算数。",flat:"财不进急门，守得住、积得起，就是福。",bad:"先捂紧钱袋子，破财的口子堵上再说。"}};
+  if(cat==="日常")return{name:"荷花仙",img:"assets/god-hehua.webp",
+    say:{good:"顺着来就行，别想太多。",flat:"不急，先把眼前这步走稳。",bad:"先缓一缓，看看情况再说。"}};
   if(cat==="事业")return{name:"姜子牙",img:"assets/inline-6.webp",
     say:{good:"时机到了，稳稳出手，这一步走得对。",flat:"不急，谋定而后动，先把局看清楚。",bad:"暂避锋芒不是退，是等风来。守住本心。"}};
   return{name:"太上老君",img:"assets/inline-7.webp",
     say:{good:"顺势而为，道法自然，这一步走得对。",flat:"不急，静观其变，时机到了自会明朗。",bad:"暂且收锋养晦，等气机转圜再行。"}};
 }
 var GOD_IMAGES={};
-["事业","感情","求财","其他"].forEach(function(cat){GOD_IMAGES[cat]=new Image();});
+["事业","感情","求财","日常","其他"].forEach(function(cat){GOD_IMAGES[cat]=new Image();});
 var godImagesStarted=false;
 function ensureGodImages(){
   if(godImagesStarted)return;godImagesStarted=true;
-  ["事业","感情","求财","其他"].forEach(function(cat){
+  ["事业","感情","求财","日常","其他"].forEach(function(cat){
     if(!GOD_IMAGES[cat].src)GOD_IMAGES[cat].src=godOf(cat).img;
   });
 }
@@ -3956,7 +3958,7 @@ function aiReading(tier,ben,bian,prim,done){
   var dongIdx=prim?prim.idx:(moving.length?moving[0]:0);
   var dongBen=prim&&prim.inBian&&bian?bian:ben;
   var payload={question:result.question,category:category,tier:tier,
-    situation:((situation&&situation.own)||"").slice(0,500),
+    situation:((situation&&situation.own)||"").slice(0,500),anchor:(result.concl||"").slice(0,60),
     hexagram:{ben:ben.full,benCi:ben.guaci,
       dongYao:yaoLabel(dongIdx,(prim&&prim.inBian?result.changed:lines)[dongIdx]),
       yaoCi:(YAO_CI[dongBen.full]||[])[dongIdx]||ben.guaci,
