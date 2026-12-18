@@ -6988,5 +6988,32 @@ $("btnMatchShare").addEventListener("click",function(){
   });
 });
 </script>
+<button id="acctBtn" type="button" aria-label="账号" style="position:fixed;top:14px;right:14px;z-index:999;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,217,138,.8);background:rgba(62,6,24,.72);color:#ffe9b8;font-size:19px">👤</button>
+<div id="acctModal" style="display:none;position:fixed;inset:0;z-index:1000;background:rgba(20,2,8,.72);align-items:center;justify-content:center">
+ <div style="width:min(88vw,340px);background:#fff6dd;color:#4a0c12;border-radius:18px;padding:22px">
+  <h3 style="margin:0 0 6px;font-size:18px">账号</h3>
+  <p id="acctState" style="margin:0 0 14px;font-size:13px;opacity:.75"></p>
+  <input id="acctPhone" type="tel" maxlength="11" placeholder="手机号" style="width:100%;box-sizing:border-box;padding:12px;margin-bottom:10px;border:1px solid #d8b96a;border-radius:10px">
+  <input id="acctPass" type="password" placeholder="密码（6位以上）" style="width:100%;box-sizing:border-box;padding:12px;margin-bottom:14px;border:1px solid #d8b96a;border-radius:10px">
+  <button id="acctGo" type="button" style="width:100%;padding:13px;border:0;border-radius:999px;background:linear-gradient(180deg,#f3d48a,#dfae4e);font-weight:700">创建 / 登录</button>
+  <button id="acctOut" type="button" style="width:100%;padding:11px;margin-top:9px;border:1px solid #d8b96a;border-radius:999px;background:transparent">退出登录</button>
+  <button id="acctClose" type="button" style="width:100%;padding:9px;margin-top:4px;border:0;background:transparent;opacity:.7">关闭</button>
+ </div>
+</div>
+<script>
+(function(){
+ var m=document.getElementById('acctModal'),st=document.getElementById('acctState');
+ function refresh(){var u=localStorage.getItem('q11_account');
+  st.textContent=window.Q11_TEST?'测试账号 · 权限全开':(u?'已登录 '+u.slice(0,3)+'****'+u.slice(-4)+' · 权限全开':'未登录 · 现在全部免费开放');}
+ document.getElementById('acctBtn').onclick=function(){refresh();m.style.display='flex';};
+ document.getElementById('acctClose').onclick=function(){m.style.display='none';};
+ document.getElementById('acctGo').onclick=function(){
+  var ph=document.getElementById('acctPhone').value.trim(),pw=document.getElementById('acctPass').value;
+  if(!/^1\d{10}$/.test(ph)){st.textContent='手机号填对一下';return;}
+  if(pw.length<6){st.textContent='密码至少6位';return;}
+  localStorage.setItem('q11_account',ph);refresh();};
+ document.getElementById('acctOut').onclick=function(){localStorage.removeItem('q11_account');refresh();};
+})();
+</script>
 </body>
 </html>
