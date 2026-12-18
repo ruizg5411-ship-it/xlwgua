@@ -1312,7 +1312,7 @@ document.addEventListener('DOMContentLoaded',function initDipper(){try{
 </style>
 <script>
 document.addEventListener('DOMContentLoaded',function(){try{
-  var img=document.querySelector('#gateGodWrap img.gateGodAnim'); if(!img) return;
+  var img=document.querySelector('#gateGodWrap img.gateGodAnim'); if(img){var pre=new Image();pre.onload=function(){img.src='assets/inline-2.webp';};pre.src='assets/inline-2.webp';} if(!img) return;
   img.removeAttribute('srcset'); img.src='./assets/god-sharp.webp?v=20261215';
   /* 不再叠分层，避免重影；只留一张高清图 */
 }catch(e){}});
@@ -1406,7 +1406,7 @@ document.addEventListener('DOMContentLoaded',function(){
     <div id="gateGodWrap">
       <picture>
         <source media="(prefers-reduced-motion: reduce)" srcset="assets/inline-1.png">
-        <source type="image/webp" srcset="assets/inline-2.webp">
+        <source type="image/webp" srcset="assets/gate-god-still.webp">
         <img class="gateGodAnim" src="assets/inline-3.png" alt=""
           width="220" height="266" fetchpriority="high" decoding="async" draggable="false">
       </picture>
