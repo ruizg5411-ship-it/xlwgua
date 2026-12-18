@@ -3986,7 +3986,7 @@ function aiMidReading(){
   function attempt(){tries++;aiReading('mid',result.ben,result.bian,prim,function(text){
     if(!text&&tries<2){attempt();return;}
     var out=$("sitOut");if(!out)return;
-    var b2=$("laojunBubble");if(b2)b2.textContent=text?"解好了，你往下看。":"这次没接上，我先按卦象给你拆。";
+    var b2=$("laojunBubble");if(b2)b2.textContent=text?"解好了，你往下看。你也可以讲下你自己的情况，我再结合你自己解一卦。":"这次没接上，我先按卦象给你拆。你也可以讲下你自己的情况，我再结合你自己解一卦。";
     if(text){out.innerHTML='<div class="sitSec"><p style="white-space:pre-line">'+escapeHTML(text)+'</p><p class="sitFoot">老君结合你的情况解卦</p></div>';}
     else renderSituation();
   });}
@@ -4103,7 +4103,7 @@ function finishGua(){
    '<div class="guaFig" style="margin:6px 0">'+guaFigureHTML(lines,moving,ben.full,"本 卦")+
      (bian?'<div class="guaArrow">→</div>'+guaFigureHTML(changed,[],bian.full,"变 卦"):"")+"</div>"+
    '<p class="guaPlain">「'+ben.full+'」卦辞：'+ben.guaci+"</p>"+
-   '<button type="button" class="detailToggle" id="detailToggle" aria-expanded="false">详细解卦 ▾</button>'+
+   '<button type="button" class="detailToggle" id="detailToggle" aria-expanded="false">老君解卦 <span style="font-size:12px;opacity:.75">详细解卦</span> ▾</button>'+
    '<div class="detailWrap" id="detailWrap">'+
    '<div class="sitCard" id="sitCard"><div class="conclRow"><div class="godBox">'+godImg("其他")+
      '<div class="godName">太上老君</div></div>'+
@@ -6264,7 +6264,7 @@ $("resultScroll").addEventListener("click",function(e){
   if(tg){
     var wrap=$("detailWrap"),open=wrap.classList.toggle("open");
     tg.setAttribute("aria-expanded",open?"true":"false");
-    tg.textContent=open?"收起详细 ▴":"详细解卦 ▾";
+    tg.innerHTML=open?"收起详细 ▴":'老君解卦 <span style="font-size:12px;opacity:.75">详细解卦</span> ▾';
     if(open){var so=$("sitOut");if(so&&!so.innerHTML.trim()){
       so.innerHTML='<p class="sitIntro">老君捋着胡子看卦象，稍等，正在给你解卦…</p>';aiMidReading();}}
     return;
