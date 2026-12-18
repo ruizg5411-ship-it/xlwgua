@@ -3981,11 +3981,13 @@ function aiReading(tier,ben,bian,prim,done){
 }
 function aiMidReading(){
   if(!result)return;
+  var bub=$("laojunBubble");if(bub)bub.textContent="稍等，我捋着胡子看卦象，正在给你解卦…";
   var prim=primaryYao();
   var tries=0;
   function attempt(){tries++;aiReading('mid',result.ben,result.bian,prim,function(text){
     if(!text&&tries<2){attempt();return;}
     var out=$("sitOut");if(!out)return;
+    var b2=$("laojunBubble");if(b2)b2.textContent=text?"解好了，你往下看。":"这次没接上，我先按卦象给你拆。";
     if(text){out.innerHTML='<div class="sitSec"><p style="white-space:pre-line">'+escapeHTML(text)+'</p><p class="sitFoot">老君结合你的情况解卦</p></div>';}
     else renderSituation();
   });}
@@ -4106,7 +4108,7 @@ function finishGua(){
    '<div class="detailWrap" id="detailWrap">'+
    '<div class="sitCard" id="sitCard"><div class="conclRow"><div class="godBox">'+godImg("其他")+
      '<div class="godName">太上老君</div></div>'+
-     '<div class="bubble"><p>把你的情况跟我说一句，我结合卦象给你细说。</p></div></div>'+
+      '<div class="bubble"><p id="laojunBubble">把你的情况跟我说一句，我结合卦象给你细说。</p></div></div>'+
      '<p class="sitIntro">'+(sitHas(situation)
        ?"已按你写的那句自身情况，把卦象对到你的处境上拆好了。情况有变化，在下面改一句再点一次，就会重新拆。"
        :"在下面写一句你的自身情况，我把卦象对到你身上拆：选项利弊、时机、具体怎么做。不写也能直接点。")+"</p>"+
