@@ -3959,7 +3959,7 @@ function aiSimpleReading(ben,bian,prim){
   var dongIdx=prim?prim.idx:(moving.length?moving[0]:0);
   var dongBen=prim&&prim.inBian&&bian?bian:ben;
   var payload={question:result.question,category:category,tier:"simple",
-    situation:(situation||"").slice(0,500),
+    situation:((situation&&situation.own)||"").slice(0,500),
     hexagram:{ben:ben.full,benCi:ben.guaci,
       dongYao:yaoLabel(dongIdx,(prim&&prim.inBian?result.changed:lines)[dongIdx]),
       yaoCi:(YAO_CI[dongBen.full]||[])[dongIdx]||ben.guaci,
@@ -4120,7 +4120,7 @@ function finishGua(){
        :tone===0?"最忌摇摆不定，定下方向就坚持一阵再看。"
        :"最忌硬碰硬，先守住，等转机出现再发力。")+"</p></div></div>";
   if(sitHas(situation))renderSituation();
-  aiSimpleReading(ben,bian,prim);
+  try{aiSimpleReading(ben,bian,prim);}catch(e){}
   savedResultScroll=0;
   $("resultPanel").classList.remove("collapsed");
   $("panelToggle").textContent="收起解读";
