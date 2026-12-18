@@ -4397,8 +4397,8 @@ function buildTalisman(includeQuestion){
     txt.split("").forEach(function(ch,i){g.fillText(ch,x,y+i*(size*1.18));});
   }
   /* 右上角：二维码 + 卦象图标（黄框位置） */
-  g.fillStyle="rgba(255,255,255,.95)";g.beginPath();g.roundRect(736,30,134,134,14);g.fill();
-  drawQRPlaceholder(g,748,42,110);
+  g.fillStyle="rgba(255,255,255,.95)";g.beginPath();g.roundRect(728,48,124,124,14);g.fill();
+  drawQRPlaceholder(g,736,56,108);
   g.fillStyle="#274435";g.font="19px Xingshu,'Songti SC',serif";
   g.fillText("扫码问卦",803,182);
   /* 卦象图标：六爻 */
@@ -5887,17 +5887,19 @@ function buildBzShareOld(){
   }
   return c;
 }
-var CHART_POSTER=new Image();CHART_POSTER.src="assets/share-caishen-red.webp";
-function chartPosterBase(){
+var CHART_POSTER=new Image();CHART_POSTER.src="assets/share-ziwei-laojun.webp";
+var BAZI_POSTER=new Image();BAZI_POSTER.src="assets/share-bazi-green.webp";
+function chartPosterBase(kind){
   var c=document.createElement("canvas");c.width=900;c.height=1200;
   var g=c.getContext("2d");
-  g.fillStyle="#8c1f2a";g.fillRect(0,0,900,1200);
-  if(CHART_POSTER.complete&&CHART_POSTER.naturalWidth)g.drawImage(CHART_POSTER,0,0,900,1200);
+  g.fillStyle=kind==="bazi"?"#f3e7c8":"#8c1f2a";g.fillRect(0,0,900,1200);
+  var poster=kind==="bazi"?BAZI_POSTER:CHART_POSTER;
+  if(poster.complete&&poster.naturalWidth)g.drawImage(poster,0,0,900,1200);
   g.textAlign="center";g.textBaseline="middle";
-  g.fillStyle="rgba(255,255,255,.95)";g.beginPath();g.roundRect(736,30,134,134,14);g.fill();
-  drawQRPlaceholder(g,748,42,110);
+  g.fillStyle="rgba(255,255,255,.95)";g.beginPath();g.roundRect(728,48,124,124,14);g.fill();
+  drawQRPlaceholder(g,736,56,108);
   g.fillStyle="#f0d48a";g.font="19px Xingshu,'Songti SC',serif";
-  g.fillText("扫码排盘",803,182);
+  g.fillText("扫码排盘",790,196);
   return [c,g];
 }
 function chartVText(g,txt,x,y,size,color){
@@ -5907,8 +5909,8 @@ function chartVText(g,txt,x,y,size,color){
 function buildZwShare(){
   var r=chartPosterBase(),c=r[0],g=r[1],chart=zwChart;
   var ming=chart.cells[chart.ming],mingStars=zwStarsOf(chart,ming);
-  chartVText(g,"紫微斗数",300,74,46,"#ffeec4");
-  chartVText(g,"命宫"+(mingStars.stars.join("·")||"无主星"),228,62,30,"#f0d48a");
+  chartVText(g,"紫微斗数",320,48,32,"#ffeec4");
+  chartVText(g,"命宫"+(mingStars.stars.join("")||"无主星"),264,48,32,"#ffeec4");
   chartVText(g,"心有所问 · 卦有所答",172,62,21,"rgba(255,238,196,.85)");
   var one=(chart.readingOne||"").replace(/[，。；、]/g,"，"),per=13,cols=[];
   for(var k=0;k<one.length&&cols.length<2;k+=per)cols.push(one.slice(k,k+per));
@@ -5930,9 +5932,9 @@ function buildZwShare(){
   return c;
 }
 function buildBzShare(){
-  var r=chartPosterBase(),c=r[0],g=r[1],bz=bzChart;
-  chartVText(g,"八字命盘",300,74,46,"#ffeec4");
-  chartVText(g,"日主"+ZW_STEMS.charAt(bz.dayStem)+bz.dayWx+"·喜用"+(bz.strength==="中和"?"五行流通":bz.favor),228,62,30,"#f0d48a");
+  var r=chartPosterBase("bazi"),c=r[0],g=r[1],bz=bzChart;
+  chartVText(g,"八字命盘",320,48,32,"#5a3214");
+  chartVText(g,"日主"+ZW_STEMS.charAt(bz.dayStem)+bz.dayWx+"喜用"+(bz.strength==="中和"?"五行流通":bz.favor),264,48,32,"#5a3214");
   chartVText(g,"心有所问 · 卦有所答",172,62,21,"rgba(255,238,196,.85)");
   var one=(bz.readingOne||"").replace(/[，。；、]/g,"，"),per=13,cols=[];
   for(var k=0;k<one.length&&cols.length<2;k+=per)cols.push(one.slice(k,k+per));
