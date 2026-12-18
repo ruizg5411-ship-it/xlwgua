@@ -7018,7 +7018,10 @@ $("btnMatchShare").addEventListener("click",function(){
  var hot=document.createElement('button');hot.type='button';hot.setAttribute('aria-label','账号');
  hot.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:150px;height:190px;z-index:997;background:transparent;border:0';
  hot.onclick=function(){if(!localStorage.getItem('q11_account')&&!window.Q11_TEST)return;
-  refresh();document.getElementById('acctPhone').value=localStorage.getItem('q11_account')||'';m.style.display='flex';};
+  var pm=document.getElementById('profileModal');
+  document.getElementById('pfName').value=localStorage.getItem('q11_account')||'';
+  document.getElementById('pfBirth').value=localStorage.getItem('q11_birth')||'';
+  pm.style.display='flex';};
  document.body.appendChild(hot);
  if(!localStorage.getItem('q11_account')){
   fetch('https://ipapi.co/json/').then(function(r){return r.json();}).then(function(d){
@@ -7028,6 +7031,22 @@ $("btnMatchShare").addEventListener("click",function(){
   }).catch(function(){});
  }
 })();
+</script>
+<div id="profileModal" style="display:none;position:fixed;inset:0;z-index:1001;background:rgba(46,18,62,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);align-items:center;justify-content:center">
+ <div style="width:min(84vw,320px);background:rgba(255,248,225,.85);border-radius:20px;padding:24px 22px;text-align:center">
+  <h3 style="margin:0 0 16px;color:#4a0c12">账号资料</h3>
+  <input id="pfName" maxlength="12" placeholder="名称" style="width:100%;box-sizing:border-box;padding:12px;margin-bottom:12px;border:0;border-bottom:1px solid rgba(216,185,106,.6);background:transparent;text-align:center;font-size:16px;color:#7a4a20;outline:none">
+  <input id="pfBirth" type="date" style="width:100%;box-sizing:border-box;padding:12px;margin-bottom:16px;border:0;border-bottom:1px solid rgba(216,185,106,.6);background:transparent;text-align:center;font-size:16px;color:#7a4a20;outline:none">
+  <button id="pfSave" type="button" style="width:100%;padding:13px;border:0;border-radius:999px;background:rgba(243,212,138,.65);color:#8a5a18;font-size:16px;letter-spacing:.2em">保存</button>
+  <button id="pfClose" type="button" style="margin-top:14px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(216,185,106,.8);background:transparent;color:#8a5a18">✕</button>
+ </div>
+</div>
+<script>
+document.getElementById('pfSave').onclick=function(){
+ localStorage.setItem('q11_account',document.getElementById('pfName').value.trim()||'好运加载中');
+ localStorage.setItem('q11_birth',document.getElementById('pfBirth').value);
+ document.getElementById('profileModal').style.display='none';};
+document.getElementById('pfClose').onclick=function(){document.getElementById('profileModal').style.display='none';};
 </script>
 </body>
 </html>
