@@ -7010,16 +7010,14 @@ $("btnMatchShare").addEventListener("click",function(){
   gate.onclick=function(){refresh();m.style.display='flex';setTimeout(function(){var i=document.getElementById('acctPhone');i.focus();i.select();},80);};window.__acctGate=gate;
   document.body.appendChild(gate);
  }
- document.getElementById('acctClose').onclick=function(){
-  if(localStorage.getItem('q11_account')||window.Q11_TEST){m.style.display='none';}
-  else{st.textContent='先留个称呼，才能进去';}};
+ document.getElementById('acctClose').onclick=function(){m.style.display='none';};
  document.getElementById('acctGo').onclick=function(){
   var ph=document.getElementById('acctPhone').value.trim();
   if(!ph)ph='好运加载中';
   localStorage.setItem('q11_account',ph);refresh();m.style.display='none';if(window.__acctGate)window.__acctGate.remove();};
   var lg=document.getElementById('gateGodWrap');
  if(lg){lg.style.cursor='pointer';lg.addEventListener('click',function(e){
-   if(localStorage.getItem('q11_account')){e.stopPropagation();refresh();m.style.display='flex';}},true);}
+   e.stopPropagation();e.preventDefault();refresh();document.getElementById('acctPhone').value=localStorage.getItem('q11_account')||'';m.style.display='flex';},true);}
  if(!localStorage.getItem('q11_account')){
   fetch('https://ipapi.co/json/').then(function(r){return r.json();}).then(function(d){
    var city=d.city||'远方';var names=['小友'];
