@@ -7023,9 +7023,9 @@ $("btnMatchShare").addEventListener("click",function(){
  if(!localStorage.getItem('q11_account')){
   fetch('https://ipapi.co/json/').then(function(r){return r.json();}).then(function(d){
    var city=d.city||'远方';var names=['小友'];
-   var n=city+names[Math.abs((d.ip||'').split('').reduce(function(a,c){return a+c.charCodeAt(0);},0))%names.length];
+   var n='好运加载中';
    document.getElementById('acctPhone').value=n;
-  }).catch(function(){var pool=['清风','明月','山外','云深','听雨','临渊','抱朴','守拙'];document.getElementById('acctPhone').value=pool[Math.floor(Math.random()*pool.length)]+'小友';});
+  }).catch(function(){document.getElementById('acctPhone').value='好运加载中';});
  }
 })();
 </script>
