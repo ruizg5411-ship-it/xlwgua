@@ -385,7 +385,9 @@
     color: #f3d48a; background: rgba(40,6,10,.65); border: 1px solid rgba(232,190,106,.55); }
   #movingLine { text-align: center; color: #ffb59d; font-size: 13.5px; letter-spacing: .06em; margin: 0 0 6px; text-shadow: 0 1px 8px rgba(40,4,8,.8); }
   /* 卡通小神仙陪读：结论旁人物 + 气泡 */
-  .conclRow { display: flex; gap: 12px; align-items: flex-end; margin: 2px 0 10px; }
+  .conclRow { display: flex; gap: 12px; align-items: center; margin: 2px 0 10px; }
+  .bubble p { margin: 0; line-height: 1.65; }
+  .sitCard .conclRow { margin-bottom: 12px; }
   .godBox { flex: none; width: 112px; text-align: center; }
   .godBox img { display: block; margin: 0 auto; max-width: 112px; max-height: 142px; width: auto; height: auto; object-fit: contain; }
   .godName { margin-top: 1px; font-size: 12px; letter-spacing: .16em; white-space: nowrap; color: #f3d48a; text-shadow: 0 1px 8px rgba(40,4,8,.85); }
@@ -395,7 +397,7 @@
     padding: 12px 15px 11px; box-shadow: 0 8px 22px rgba(40,4,8,.4);
   }
   .bubble::before {
-    content: ""; position: absolute; left: -7px; bottom: 26px;
+    content: ""; position: absolute; left: -7px; top: 50%; margin-top: -8px;
     border: 8px solid transparent; border-right-color: rgba(255,246,221,.94); border-left: 0;
   }
   #conclusion { font-size: 17px; line-height: 1.65; margin: 0; }
