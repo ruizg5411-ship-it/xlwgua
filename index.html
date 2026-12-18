@@ -7007,7 +7007,7 @@ $("btnMatchShare").addEventListener("click",function(){
   if(!localStorage.getItem('q11_account')&&!window.Q11_TEST){
   var gate=document.createElement('div');
   gate.style.cssText='position:fixed;inset:0;z-index:998;background:transparent';
-  gate.onclick=function(){refresh();m.style.display='flex';};window.__acctGate=gate;
+  gate.onclick=function(){refresh();m.style.display='flex';setTimeout(function(){var i=document.getElementById('acctPhone');i.focus();i.select();},80);};window.__acctGate=gate;
   document.body.appendChild(gate);
  }
  document.getElementById('acctClose').onclick=function(){
