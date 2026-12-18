@@ -6989,14 +6989,13 @@ $("btnMatchShare").addEventListener("click",function(){
 });
 </script>
 <div id="acctModal" style="display:none;position:fixed;inset:0;z-index:1000;background:rgba(46,18,62,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);align-items:center;justify-content:center">
- <div style="width:min(88vw,340px);background:rgba(255,246,221,.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:#4a0c12;border:1px solid rgba(255,217,138,.9);border-radius:20px;padding:28px 24px;text-align:center;box-shadow:0 18px 50px rgba(20,2,8,.45)">
+ <div style="width:min(88vw,340px);background:rgba(255,248,225,.5);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:#4a0c12;border:1px solid rgba(212,175,55,.95);outline:1px solid rgba(212,175,55,.45);outline-offset:-7px;border-radius:8px;padding:28px 24px;text-align:center;box-shadow:0 18px 50px rgba(20,2,8,.45)">
   <h3 style="margin:0 0 6px;font-size:20px">敢问道友，怎么称呼？</h3>
-  <p id="acctState" style="margin:0 0 14px;font-size:13px;opacity:.75"></p>
+  <p id="acctState" style="display:none"></p>
   <input id="acctPhone" type="text" maxlength="12" placeholder="你的名称" style="width:100%;box-sizing:border-box;padding:12px;margin-bottom:10px;border:1px solid #d8b96a;border-radius:10px;background:rgba(255,255,255,.75);color:#4a0c12;text-align:center;font-size:16px">
   
-  <button id="acctGo" type="button" style="width:100%;padding:13px;border:0;border-radius:999px;background:linear-gradient(180deg,rgba(243,212,138,.9),rgba(223,174,78,.9));color:#4a0c12;font-weight:700;font-size:16px">就叫这个名字，进入</button>
-  <button id="acctOut" type="button" style="width:100%;padding:11px;margin-top:9px;border:1px solid rgba(216,185,106,.8);border-radius:999px;background:rgba(255,255,255,.35);color:#4a0c12">退出登录</button>
-  <button id="acctClose" type="button" style="width:100%;padding:9px;margin-top:4px;border:0;background:transparent;color:#4a0c12;opacity:.7">关闭</button>
+  <button id="acctGo" type="button" style="width:100%;padding:13px;border:0;border-radius:999px;background:linear-gradient(180deg,rgba(243,212,138,.9),rgba(223,174,78,.9));color:#4a0c12;font-weight:700;font-size:16px">登 入</button>
+    <button id="acctClose" type="button" style="width:100%;padding:9px;margin-top:4px;border:0;background:transparent;color:#4a0c12;opacity:.7">关闭</button>
  </div>
 </div>
 <script>
@@ -7017,8 +7016,7 @@ $("btnMatchShare").addEventListener("click",function(){
   var ph=document.getElementById('acctPhone').value.trim();
   if(!ph){st.textContent='先写个名称';return;}
   localStorage.setItem('q11_account',ph);refresh();m.style.display='none';if(window.__acctGate)window.__acctGate.remove();};
- document.getElementById('acctOut').onclick=function(){localStorage.removeItem('q11_account');refresh();};
- var lg=document.getElementById('gateGodWrap');
+  var lg=document.getElementById('gateGodWrap');
  if(lg){lg.style.cursor='pointer';lg.addEventListener('click',function(e){
    if(localStorage.getItem('q11_account')){e.stopPropagation();refresh();m.style.display='flex';}},true);}
  if(!localStorage.getItem('q11_account')){
