@@ -7017,12 +7017,12 @@ $("btnMatchShare").addEventListener("click",function(){
   localStorage.setItem('q11_account',ph);refresh();m.style.display='none';if(window.__acctGate)window.__acctGate.remove();};
  var hot=document.createElement('button');hot.type='button';hot.setAttribute('aria-label','账号');
  hot.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:150px;height:190px;z-index:997;background:transparent;border:0';
- hot.onclick=function(){if(!localStorage.getItem('q11_account')&&!window.Q11_TEST)return;
+ hot.onclick=function(){var g=document.getElementById('gate');if(!g||g.offsetParent===null&&getComputedStyle(g).display==='none')return;if(g.getBoundingClientRect().height===0)return;if(!localStorage.getItem('q11_account')&&!window.Q11_TEST)return;
   var pm=document.getElementById('profileModal');
   document.getElementById('pfName').value=localStorage.getItem('q11_account')||'';
   document.getElementById('pfBirth').value=localStorage.getItem('q11_birth')||'';
   pm.style.display='flex';};
- document.body.appendChild(hot);
+ document.body.appendChild(hot);setInterval(function(){var g=document.getElementById('gate');hot.style.display=(g&&getComputedStyle(g).display!=='none')?'block':'none';},300);
  if(!localStorage.getItem('q11_account')){
   fetch('https://ipapi.co/json/').then(function(r){return r.json();}).then(function(d){
    var city=d.city||'远方';var names=['小友'];
@@ -7036,7 +7036,7 @@ $("btnMatchShare").addEventListener("click",function(){
  <div style="width:min(84vw,320px);background:rgba(255,248,225,.85);border-radius:20px;padding:24px 22px;text-align:center">
   <h3 style="margin:0 0 16px;color:#4a0c12">账号资料</h3>
   <div style="text-align:center;font-size:13px;color:#8a5a18;margin-bottom:2px">名称</div><input id="pfName" maxlength="12" placeholder="名称" style="width:100%;box-sizing:border-box;padding:12px;margin-bottom:12px;border:0;border-bottom:1px solid rgba(216,185,106,.6);background:transparent;text-align:center;font-size:16px;color:#7a4a20;outline:none">
-  <div style="text-align:center;font-size:13px;color:#8a5a18;margin-bottom:2px">出生日期（排紫微八字时自动带入）</div><input id="pfBirth" type="date" style="width:100%;box-sizing:border-box;padding:12px;margin-bottom:16px;border:0;border-bottom:1px solid rgba(216,185,106,.6);background:transparent;text-align:center;font-size:16px;color:#7a4a20;outline:none">
+  <div style="text-align:center;font-size:13px;color:#8a5a18;margin-bottom:2px">出生日期（排紫微八字时自动带入）</div><div style="margin:6px 0"><button type="button" id="pfCalSolar" style="padding:4px 14px;border-radius:999px;border:1px solid #c9973f;background:#f3d48a;color:#7a4a20">公历</button> <button type="button" id="pfCalLunar" style="padding:4px 14px;border-radius:999px;border:1px solid #c9973f;background:transparent;color:#7a4a20">农历</button> <span id="pfCalMark" style="color:#8a5a18;font-size:13px"></span></div><input id="pfBirth" type="date" style="width:100%;box-sizing:border-box;padding:12px;margin-bottom:16px;border:0;border-bottom:1px solid rgba(216,185,106,.6);background:transparent;text-align:center;font-size:16px;color:#7a4a20;outline:none">
   <button id="pfSave" type="button" style="width:100%;padding:13px;border:0;border-radius:999px;background:rgba(243,212,138,.65);color:#8a5a18;font-size:16px;letter-spacing:.2em">保存</button>
   <button id="pfClose" type="button" style="margin-top:14px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(216,185,106,.8);background:transparent;color:#8a5a18">✕</button>
  </div>
@@ -7044,8 +7044,13 @@ $("btnMatchShare").addEventListener("click",function(){
 <script>
 document.getElementById('pfSave').onclick=function(){
  localStorage.setItem('q11_account',document.getElementById('pfName').value.trim()||'好运加载中');
- localStorage.setItem('q11_birth',document.getElementById('pfBirth').value);
+ localStorage.setItem('q11_birth',document.getElementById('pfBirth').value);localStorage.setItem('q11_birth_cal',pfCal);
  document.getElementById('profileModal').style.display='none';};
+var pfCal=localStorage.getItem('q11_birth_cal')||'solar';
+function pfCalUI(){document.getElementById('pfCalSolar').style.background=pfCal==='solar'?'#f3d48a':'transparent';document.getElementById('pfCalLunar').style.background=pfCal==='lunar'?'#f3d48a':'transparent';var v=document.getElementById('pfBirth').value;document.getElementById('pfCalMark').textContent=v?(pfCal==='lunar'?'农历 ':'公历 ')+v:'';}
+document.getElementById('pfCalSolar').onclick=function(){pfCal='solar';pfCalUI();};
+document.getElementById('pfCalLunar').onclick=function(){pfCal='lunar';pfCalUI();};
+document.getElementById('pfBirth').onchange=pfCalUI;pfCalUI();
 document.getElementById('pfClose').onclick=function(){document.getElementById('profileModal').style.display='none';};
 </script>
 </body>
