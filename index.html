@@ -3989,7 +3989,7 @@ function aiMidReading(){
   function attempt(){tries++;aiReading('mid',result.ben,result.bian,prim,function(text){
     if(!text&&tries<2){attempt();return;}
     var out=$("sitOut");if(!out)return;
-    var b2=$("laojunBubble");if(b2)b2.textContent="解好了，你往下看。"+(result&&result.ben?"这卦讲的是「"+result.ben.keyword+"」，你心里其实已经有数了吧？":"")+"你也可以讲下你自己的情况，我再结合你自己解一卦。";
+    var b2=$("laojunBubble");if(b2)b2.textContent=(localStorage.getItem("q11_account")?localStorage.getItem("q11_account")+"，":"")+"解好了，你往下看。"+(result&&result.ben?"这卦讲的是「"+result.ben.keyword+"」，你心里其实已经有数了吧？":"")+"你也可以讲下你自己的情况，我再结合你自己解一卦。";
     if(text){out.innerHTML='<div class="sitSec"><p style="white-space:pre-line">'+escapeHTML(text)+'</p><p class="sitFoot">老君结合你的情况解卦</p></div>';}
     else renderSituation();
   });}
@@ -6993,9 +6993,9 @@ $("btnMatchShare").addEventListener("click",function(){
  <div style="width:min(88vw,340px);background:#fff6dd;color:#4a0c12;border-radius:18px;padding:22px">
   <h3 style="margin:0 0 6px;font-size:18px">账号</h3>
   <p id="acctState" style="margin:0 0 14px;font-size:13px;opacity:.75"></p>
-  <input id="acctPhone" type="tel" maxlength="11" placeholder="手机号" style="width:100%;box-sizing:border-box;padding:12px;margin-bottom:10px;border:1px solid #d8b96a;border-radius:10px">
-  <input id="acctPass" type="password" placeholder="密码（6位以上）" style="width:100%;box-sizing:border-box;padding:12px;margin-bottom:14px;border:1px solid #d8b96a;border-radius:10px">
-  <button id="acctGo" type="button" style="width:100%;padding:13px;border:0;border-radius:999px;background:linear-gradient(180deg,#f3d48a,#dfae4e);font-weight:700">创建 / 登录</button>
+  <input id="acctPhone" type="text" maxlength="12" placeholder="你的名称" style="width:100%;box-sizing:border-box;padding:12px;margin-bottom:10px;border:1px solid #d8b96a;border-radius:10px">
+  
+  <button id="acctGo" type="button" style="width:100%;padding:13px;border:0;border-radius:999px;background:linear-gradient(180deg,#f3d48a,#dfae4e);font-weight:700">就叫这个名字，进入</button>
   <button id="acctOut" type="button" style="width:100%;padding:11px;margin-top:9px;border:1px solid #d8b96a;border-radius:999px;background:transparent">退出登录</button>
   <button id="acctClose" type="button" style="width:100%;padding:9px;margin-top:4px;border:0;background:transparent;opacity:.7">关闭</button>
  </div>
@@ -7004,15 +7004,21 @@ $("btnMatchShare").addEventListener("click",function(){
 (function(){
  var m=document.getElementById('acctModal'),st=document.getElementById('acctState');
  function refresh(){var u=localStorage.getItem('q11_account');
-  st.textContent=window.Q11_TEST?'测试账号 · 权限全开':(u?'已登录 '+u.slice(0,3)+'****'+u.slice(-4)+' · 权限全开':'未登录 · 现在全部免费开放');}
+  st.textContent=window.Q11_TEST?'测试账号 · 权限全开':(u?u+'，欢迎回来 · 权限全开':'写个名称就能进 · 现在全部免费开放');}
  document.getElementById('acctBtn').onclick=function(){refresh();m.style.display='flex';};
  document.getElementById('acctClose').onclick=function(){m.style.display='none';};
  document.getElementById('acctGo').onclick=function(){
-  var ph=document.getElementById('acctPhone').value.trim(),pw=document.getElementById('acctPass').value;
-  if(!/^1\d{10}$/.test(ph)){st.textContent='手机号填对一下';return;}
-  if(pw.length<6){st.textContent='密码至少6位';return;}
-  localStorage.setItem('q11_account',ph);refresh();};
+  var ph=document.getElementById('acctPhone').value.trim();
+  if(!ph){st.textContent='先写个名称';return;}
+  localStorage.setItem('q11_account',ph);refresh();m.style.display='none';};
  document.getElementById('acctOut').onclick=function(){localStorage.removeItem('q11_account');refresh();};
+ if(!localStorage.getItem('q11_account')){
+  fetch('https://ipapi.co/json/').then(function(r){return r.json();}).then(function(d){
+   var city=d.city||'远方';var names=['小友','居士','先生','姑娘'];
+   var n=city+names[Math.abs((d.ip||'').split('').reduce(function(a,c){return a+c.charCodeAt(0);},0))%names.length];
+   document.getElementById('acctPhone').value=n;
+  }).catch(function(){document.getElementById('acctPhone').value='有缘人';});
+ }
 })();
 </script>
 </body>
