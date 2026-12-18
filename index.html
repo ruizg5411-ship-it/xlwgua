@@ -1639,6 +1639,7 @@ document.addEventListener('DOMContentLoaded',function(){
       <button class="catBtn" type="button" data-cat="事业" aria-pressed="false">事业</button>
       <button class="catBtn" type="button" data-cat="感情" aria-pressed="false">感情</button>
       <button class="catBtn" type="button" data-cat="求财" aria-pressed="false">求财</button>
+      <button class="catBtn" type="button" data-cat="日常" aria-pressed="false">日常</button>
     </div>
     <div id="askWrite">
       <div class="askRow">
@@ -1855,7 +1856,7 @@ function readRule(moving,ben,bian){
 }
 
 /* ================= 状态 ================= */
-var PRESETS={"事业":"我的事业发展如何？","感情":"我和对方的感情走向如何？","求财":"我近期的财运如何？"};
+var PRESETS={"事业":"我的事业发展如何？","感情":"我和对方的感情走向如何？","求财":"我近期的财运如何？","日常":"这件事我该怎么做？"};
 var state="gate", category="事业", locked=false, busy=false, busyToken=0;
 var prefs={guideCoin:false,guideNumber:false,tourGuaV2:false,tourZiweiV2:false,tourZiweiV2ResultV2:false,tourBaziResultV2:false,category:"事业",lastMode:null};
 try{var savedPrefs=JSON.parse(localStorage.getItem("gua-prefs")||"null");
@@ -3413,7 +3414,11 @@ var CAT_ADVICE={
  "求财":{focus:"投入、回款与风险敞口",
    good:"能进，但见好就收。钱落袋才算数。",
    flat:"守住钱，慢慢积。小额可以，别押重注。",
-   bad:"先捂紧钱袋。不借钱、不担保，防破财。"}
+   bad:"先捂紧钱袋。不借钱、不担保，防破财。"},
+ "日常":{focus:"这件事本身的节奏与分寸",
+   good:"顺着来就行，别想太多。",
+   flat:"不急，先把眼前这步走稳。",
+   bad:"先缓一缓，别硬上，看看情况再说。"}
 };
 function buildResultScene(ben,bian){
   clearGroup(resultGroup);
@@ -3458,12 +3463,17 @@ var CAT_ACTIONS={
  "求财":{
   good:["能进就进，但见好就收，钱落袋","合作先把账和分成写清，再谈交情","该收的款主动催一次"],
   flat:["守住钱慢慢积，小额试可以，别押重注","先算清每月支出，再谈新投入","留意身边小机会，积少成多"],
-  bad:["防破财：不借钱、不替人担保","看不懂的合同不签","守住现金，等转机再出手"]}
+  bad:["防破财：不借钱、不替人担保","看不懂的合同不签","守住现金，等转机再出手"]},
+ "日常":{
+  good:["顺着节奏把这件事做了","别拖，趁状态好一次到位","做完就放下，不反复纠结"],
+  flat:["先小步试一下，看反应再决定","把时间留宽裕一点，不赶","拿不准就问一句相关的人"],
+  bad:["先缓一缓，改天再说","别在累的时候做决定","先休息，状态回来再处理"]}
 };
 var CAT_CAUTION={
  "事业":"忌与直属上级或关键合作方正面冲突，忌在信息不全时拍板。",
  "感情":"忌翻旧账、忌拿分手试探，忌听第三方传话就下判断。",
- "求财":"忌贪快钱、忌借贷加杠杆，忌把鸡蛋放在一个篮子里。"
+ "求财":"忌贪快钱、忌借贷加杠杆，忌把鸡蛋放在一个篮子里。",
+ "日常":"忌冲动、忌在状态差时硬撑，忌为小事耗大精力。"
 };
 var YAO_TIME=[
  "动在初爻：事情刚起头，宜先蓄势准备，急不得，根基打稳了后面才顺。",
@@ -3942,6 +3952,30 @@ function renderSituation(){
   if(btn)btn.textContent="结合情况再解读";
 }
 
+var AI_READING_URL="https://inherent-limpet-d3fgvoix6d53c796-1305609458.ap-shanghai.app.tcloudbase.com/ai-reading";
+function aiSimpleReading(ben,bian,prim){
+  if(!window.fetch||!result)return;
+  var myResult=result;
+  var dongIdx=prim?prim.idx:(moving.length?moving[0]:0);
+  var dongBen=prim&&prim.inBian&&bian?bian:ben;
+  var payload={question:result.question,category:category,tier:"simple",
+    situation:(situation||"").slice(0,500),
+    hexagram:{ben:ben.full,benCi:ben.guaci,
+      dongYao:yaoLabel(dongIdx,(prim&&prim.inBian?result.changed:lines)[dongIdx]),
+      yaoCi:(YAO_CI[dongBen.full]||[])[dongIdx]||ben.guaci,
+      bian:(bian||ben).full,bianCi:(bian||ben).guaci}};
+  var ctrl=window.AbortController?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort();},8000):null;
+  fetch(AI_READING_URL,{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(payload),signal:ctrl?ctrl.signal:undefined})
+   .then(function(r){return r.json();})
+   .then(function(j){
+     if(timer)clearTimeout(timer);
+     if(!j||!j.ok||!j.text||result!==myResult)return;
+     var el=$("conclusion");if(el)el.textContent=j.text;
+     myResult.concl=j.text;myResult.total=j.text;
+   }).catch(function(){if(timer)clearTimeout(timer);});
+}
 function finishGua(){
   situation=readSit("sit");
   var ben=guaOf(lines);
@@ -4086,6 +4120,7 @@ function finishGua(){
        :tone===0?"最忌摇摆不定，定下方向就坚持一阵再看。"
        :"最忌硬碰硬，先守住，等转机出现再发力。")+"</p></div></div>";
   if(sitHas(situation))renderSituation();
+  aiSimpleReading(ben,bian,prim);
   savedResultScroll=0;
   $("resultPanel").classList.remove("collapsed");
   $("panelToggle").textContent="收起解读";
