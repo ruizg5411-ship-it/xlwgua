@@ -648,12 +648,12 @@
     letter-spacing: .22em; text-indent: .22em; color: #ffeec4;
     text-shadow: 0 2px 18px rgba(20,2,30,.75), 0 0 34px rgba(255,200,110,.35);
   }
-  .gateSub{font-size:12px} .gateSub {
+  .gateSub {
     position: relative; z-index: 2; display: block; margin-top: 9px;
     font-size: 14px; letter-spacing: .3em; text-indent: .3em; color: rgba(255,238,196,.88);
     text-shadow: 0 1px 10px rgba(30,2,10,.8);
   }
-  .gateBottom .gateSub{font-size:12px} .gateSub { margin-top: 0; margin-bottom: 9px; }
+  .gateBottom .gateSub { margin-top: 0; margin-bottom: 9px; }
   /* 上半铜钱：扁平淡金面 + 方孔描边，无渐变高光、无投影，与八卦线条同一路数 */
   .gateCoin {
     position: absolute; border-radius: 50%; pointer-events: none;
@@ -1148,7 +1148,7 @@
   #gate .gateBagua { top:66%; width:min(44vw,176px); }
   #gate .gateCoin:nth-of-type(1) { left:4% !important; top:46% !important; }
   #gate .gateBottom .gateDeco { opacity:.5; }
-  #gate .gateTitle, #gate .gateSub{font-size:12px} .gateSub { text-shadow:0 2px 14px rgba(20,2,30,.9),0 0 26px rgba(20,2,30,.55); }
+  #gate .gateTitle, #gate .gateSub { text-shadow:0 2px 14px rgba(20,2,30,.9),0 0 26px rgba(20,2,30,.55); }
 </style>
 <style>
   /* 北斗七星动效：星点轮流闪烁、连线流光、整组缓漂 */
@@ -1323,7 +1323,7 @@ document.addEventListener('DOMContentLoaded',function initDipper(){try{
 <script>
 document.addEventListener('DOMContentLoaded',function(){try{
   var img=document.querySelector('#gateGodWrap img.gateGodAnim'); if(img){var pre=new Image();pre.onload=function(){img.src='assets/inline-2.webp';};pre.src='assets/inline-2.webp';} if(!img) return;
-  img.removeAttribute('srcset'); img.src='./assets/god-sharp.webp?v=20261215';
+  img.removeAttribute('srcset'); img.src='assets/god-sharp.webp';
   /* 不再叠分层，避免重影；只留一张高清图 */
 }catch(e){}});
 </script>
@@ -1350,18 +1350,46 @@ document.addEventListener('DOMContentLoaded',function(){
   #gate .gateTop>*,#gate .gateBottom>*,#gateCenter{visibility:hidden !important}
   #gate .gateTop,#gate .gateBottom{background:transparent !important}
   #gateGua,#gateZiwei{position:absolute;left:0;right:0;z-index:5;background:transparent;border:0}
-  #gateGua{top:0;height:50%}@media(min-width:900px){.gateSub{font-size:14px}.gateBagua,.gateCoin,.gateDeco{display:none}#gateGua{left:0;right:50%;height:100%}#gateZiwei{left:50%;right:0;top:0;height:100%}}
+  #gateGua{top:0;height:50%}
   #gateZiwei{bottom:0;height:50%}
 </style>
 <style>@font-face{font-family:Xingshu;src:url("assets/ma-shan-zheng.woff2") format("woff2");font-display:swap}</style>
-<style>html,body{background:#2e123e!important}#pfCalMark{display:none!important}#shareImg{border-radius:20px}</style></head>
+<style>
+#gate .screen744 .entry:focus-visible,#gate .screen744 .account:focus-visible{outline:2px solid #fff0cf;outline-offset:2px}
+@media(max-width:899px) and (max-height:500px) and (orientation:landscape){
+ body[data-state=ask] #scene canvas {transform:translateY(-14%) scale(.68);mask-image:radial-gradient(ellipse 50% 50% at center,#000 70%,transparent)}
+ body[data-state=ask] #askPanel{padding:7px 10px}
+}
+@media(max-width:899px) and (min-aspect-ratio:4/5) and (min-height:501px){
+ body[data-state=ask] #scene canvas{transform:translateY(-8%) scale(.84);mask-image:radial-gradient(ellipse 50% 50% at center,#000 72%,transparent)}
+}
+body[data-state=ask] .cornerBtn,#ziwei .zwBack{min-height:44px}
+#acctModal,#profileModal{overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
+#acctModal>div,#profileModal>div{margin-block:auto}
+@media(max-width:375px){
+ #askPanel .askRow #btnStart{padding-inline:10px}
+ #askPanel .choiceBtns button{padding-inline:6px;letter-spacing:0;font-size:14px}
+ #askPanel .askRow #question{padding-inline:8px}
+}
+@media(max-width:899px) and (max-height:500px){
+ body[data-state=ask] #askPanel{max-height:calc(100dvh - 82px);bottom:8px}
+ body[data-state=ask] #askHint{display:none}
+ body[data-state=ask] #askPanel .catRow{margin-bottom:6px}
+}
+@media(min-width:900px) and (max-height:560px){
+ body[data-state=ask] #askPanel{top:calc(50% + 32px);max-height:calc(100dvh - 94px);padding-block:12px}
+ body[data-state=ask] #askPanel:before{display:none}
+ body[data-state=ask] #askPanel .catRow{margin:10px 0}
+}
+@media(prefers-reduced-motion:reduce){#gate .screen744 *{transition:none!important;animation:none!important}}
+</style><script>var _hmt=_hmt||[];(function(){var hm=document.createElement("script");hm.src="https://hm.baidu.com/hm.js?fef5de7d2577ee52b978017a675c30c9";document.head.appendChild(hm)})();window.Q11_AI="https://inherent-limpet-d3fgvoix6d53c796-1305609458.ap-shanghai.app.tcloudbase.com/ai-reading";</script><style>html,body{background:#2e123e!important}</style><style>#pfCalMark{display:none!important}#shareImg{border-radius:20px;overflow:hidden}</style></head>
 <body data-state="gate">
 <div id="scene" aria-label="3D 八卦盘场景：选起卦方式时可直接转动八卦盘进入数字起卦、点铜钱翻转进入铜钱起卦，也可点护守签或按钮；数字起卦转盘时可拨盘、松手减速停到数字；拖动空白处旋转视角，双指缩放"></div>
 <div class="sr-only" id="srStatus" role="status" aria-live="polite"></div>
 
 
 <section id="gate" aria-label="选择：玄灵问卦或紫微斗数">
-  <button class="gateHalf gateTop" id="gateGua" type="button" aria-label="进入玄灵问卦">
+  <button class="gateHalf gateTop" id="gateGua" type="button" aria-label="玄灵问卦，铜钱卦或数字卦">
     <svg class="gateBagua" viewBox="0 0 200 200" aria-hidden="true">
       <circle class="ring" cx="100" cy="100" r="58"/>
       <circle class="ring" cx="100" cy="100" r="92"/>
@@ -1393,7 +1421,7 @@ document.addEventListener('DOMContentLoaded',function(){
     <span class="gateTitle">玄灵问卦</span>
     <span class="gateSub">铜钱数字 · 一事一卦</span>
   </button>
-  <button class="gateHalf gateBottom" id="gateZiwei" type="button" aria-label="进入紫微斗数">
+  <button class="gateHalf gateBottom" id="gateZiwei" type="button" aria-label="紫微斗数，紫微命盘或八字排盘">
     <svg class="gateDeco" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <polyline points="122,92 70,96 78,144 128,136 122,92 168,80 214,64 268,34" fill="none"
         stroke="rgba(255,225,170,.4)" stroke-width="1.2" stroke-dasharray="3 5"/>
@@ -1415,8 +1443,8 @@ document.addEventListener('DOMContentLoaded',function(){
     <div class="gateGlow"></div>
     <div id="gateGodWrap">
       <picture>
-        <source media="(prefers-reduced-motion: reduce)" srcset="assets/inline-1.png">
-        <source type="image/webp" srcset="assets/gate-god-still.webp">
+        <source media="(prefers-reduced-motion: reduce)" srcset="assets/inline-3.png">
+        
         <img class="gateGodAnim" src="assets/inline-3.png" alt=""
           width="220" height="266" fetchpriority="high" decoding="async" draggable="false">
       </picture>
@@ -1656,7 +1684,7 @@ document.addEventListener('DOMContentLoaded',function(){
     </div>
     <div id="askWrite">
       <div class="askRow">
-        <input id="question" type="text" maxlength="60" autocomplete="off" aria-label="所求之事" placeholder="例如：我的事业发展如何？">
+        <input id="question" type="text" maxlength="60" autocomplete="off" aria-label="所求之事" placeholder="我的事业发展如何？">
         <button class="primaryBtn" id="btnStart" type="button">选起卦方式</button>
       </div>
     </div>
@@ -2713,7 +2741,7 @@ var raycaster=null;
 function pick(x,y){
   if(fallback)return null;
   if(!raycaster)raycaster=new THREE.Raycaster();
-  var nd=new THREE.Vector2((x/window.innerWidth)*2-1,-(y/window.innerHeight)*2+1);
+  var b=renderer.domElement.getBoundingClientRect();var nd=new THREE.Vector2(((x-b.left)/b.width)*2-1,-((y-b.top)/b.height)*2+1);
   raycaster.setFromCamera(nd,camera);
   var targets=coins.concat([disc,rimRing]);
   pedestal.children.forEach(function(m){targets.push(m);});
@@ -2736,7 +2764,7 @@ function pick(x,y){
 function discScreenCenter(){
   var v=new THREE.Vector3(0,0.62,0);
   v.project(camera);
-  return{x:(v.x*0.5+0.5)*window.innerWidth,y:(-v.y*0.5+0.5)*window.innerHeight};
+  var b=renderer.domElement.getBoundingClientRect();return{x:b.left+(v.x*0.5+0.5)*b.width,y:b.top+(-v.y*0.5+0.5)*b.height};
 }
 function discScreenAngle(x,y){
   var c=discScreenCenter();
@@ -3964,33 +3992,7 @@ function renderSituation(){
   if(btn)btn.textContent="结合情况再解读";
 }
 
-var AI_READING_URL="https://inherent-limpet-d3fgvoix6d53c796-1305609458.ap-shanghai.app.tcloudbase.com/ai-reading";
-function aiReading(tier,ben,bian,prim,done){
-  if(!window.fetch||!result)return;
-  var myResult=result;
-  var dongIdx=prim?prim.idx:(moving.length?moving[0]:0);
-  var dongBen=prim&&prim.inBian&&bian?bian:ben;
-  var payload={question:result.question,category:category,tier:tier,
-    situation:((situation&&situation.own)||"").slice(0,500),anchor:(result.concl||"").slice(0,60),
-    hexagram:{ben:ben.full,benCi:ben.guaci,
-      dongYao:yaoLabel(dongIdx,(prim&&prim.inBian?result.changed:lines)[dongIdx]),
-      yaoCi:(YAO_CI[dongBen.full]||[])[dongIdx]||ben.guaci,
-      bian:(bian||ben).full,bianCi:(bian||ben).guaci}};
-  var ctrl=window.AbortController?new AbortController():null;
-  var timer=ctrl?setTimeout(function(){ctrl.abort();},8000):null;
-  fetch(AI_READING_URL,{method:"POST",headers:{"Content-Type":"application/json"},
-    body:JSON.stringify(payload),signal:ctrl?ctrl.signal:undefined})
-   .then(function(r){return r.json();})
-   .then(function(j){
-     if(timer)clearTimeout(timer);
-     if(result!==myResult)return;
-     if(!j||!j.ok||!j.text){if(done)done(null);return;}
-     if(done){done(j.text);return;}
-     var el=$("conclusion");if(el)el.textContent=j.text;
-     var tag=$("aiTag");if(tag)tag.textContent=(myResult.godName||"老君")+"结合你的问题解卦";
-     myResult.concl=j.text;myResult.total=j.text;
-   }).catch(function(){if(timer)clearTimeout(timer);if(done&&result===myResult)done(null);});
-}
+function aiReading(tier,ben,bian,prim,done){if(done)done(null)}
 function aiMidReading(){
   if(!result)return;
   var bub=$("laojunBubble");if(bub)bub.textContent="稍等，我捋着胡子看卦象，正在给你解卦…";
@@ -5065,7 +5067,7 @@ function zwSyncSelectors(){
     "点任意一宫，看一句大白话 · 金线是三合四正":"三合分组看星曜 · 点一行看一句大白话";
 }
 /* 十四主星人格卡：命宫主星=人格星，图在 assets/stars/ */
-var STAR_PERSONA={
+const previewStars={"taiyin": "assets/stars/taiyin.webp", "jumen": "assets/stars/jumen.webp", "tianji": "assets/stars/tianji.webp", "pojun": "assets/stars/pojun.webp", "tianxiang": "assets/stars/tianxiang.webp", "tianliang": "assets/stars/tianliang.webp", "taiyang": "assets/stars/taiyang.webp", "tianfu": "assets/stars/tianfu.webp", "tanlang": "assets/stars/tanlang.webp", "tiantong": "assets/stars/tiantong.webp", "wuqu": "assets/stars/wuqu.webp", "ziwei": "assets/stars/ziwei.webp", "qisha": "assets/stars/qisha.webp", "lianzhen": "assets/stars/lianzhen.webp"};var STAR_PERSONA={
   "紫微":{img:"ziwei",tag:"天生的掌舵者，走到哪都想把局面稳住"},
   "天机":{img:"tianji",tag:"脑子转得快，点子一个接一个"},
   "太阳":{img:"taiyang",tag:"热心肠的发光体，照亮别人也照亮自己"},
@@ -5084,7 +5086,7 @@ var STAR_PERSONA={
 var STAR_IMAGES={};
 function starImgObj(star){
   var p=STAR_PERSONA[star]; if(!p)return null;
-  if(!STAR_IMAGES[star]){var im=new Image();im.src="assets/stars/"+p.img+".webp";STAR_IMAGES[star]=im;}
+  if(!STAR_IMAGES[star]){var im=new Image();im.src=previewStars[p.img];STAR_IMAGES[star]=im;}
   return STAR_IMAGES[star];
 }
 function ensureStarImages(stars,cb){
@@ -5106,7 +5108,7 @@ function starCardHTML(stars){
       '<div class="scTag">随缘而安，环境对了就发光</div></div></div>';
   return '<div class="starCard'+(list.length>1?" double":"")+'">'+list.map(function(st){
     var p=STAR_PERSONA[st];
-    return '<div class="scItem"><img src="assets/stars/'+p.img+'.webp" alt="'+st+'人格卡">'+
+    return '<div class="scItem"><img src="'+previewStars[p.img]+'" alt="'+st+'人格卡">'+
       '<div class="scName">'+st+'</div><div class="scTag">'+p.tag+'</div></div>';
   }).join("")+"</div>";
 }
@@ -6029,6 +6031,7 @@ function downloadChartShare(){
 
 function zwSetMode(mode){
   zwMode=mode;
+  document.querySelector('#ziwei .zwTitle').textContent=mode==='bazi'?'八字排盘':'紫微斗数';
   $("zwModeZiwei").classList.toggle("on",mode==="ziwei");
   $("zwModeBazi").classList.toggle("on",mode==="bazi");
   $("zwModeZiwei").setAttribute("aria-pressed",mode==="ziwei"?"true":"false");
@@ -6155,7 +6158,7 @@ function setCategory(cat){
     catBtns[i].setAttribute("aria-pressed",on?"true":"false");
   }
   /* 只切分类：手写问题原样保留；空白时用灰色示例占位，起卦时才用示例问句 */
-  $("question").placeholder="例如："+PRESETS[cat];
+  $("question").placeholder=PRESETS[cat];
 }
 function updateChoiceQuestion(){
   var q=$("question").value.trim();
@@ -6251,7 +6254,7 @@ $("btnSharePoster").addEventListener("click",function(){
   this.textContent="换人物："+SHARE_POSTER_NAMES[sharePosterIdx];
   SHARE_POSTER=new Image();
   SHARE_POSTER.onload=function(){renderShare();};
-  SHARE_POSTER.src="assets/share-"+SHARE_POSTERS[sharePosterIdx]+".webp";
+  SHARE_POSTER.src=["assets/share-caishen.webp","assets/share-yuelao.webp","assets/share-green.webp"][sharePosterIdx];
   if(SHARE_POSTER.complete)renderShare();
 });
 $("btnShareQuestion").addEventListener("click",function(){
@@ -6364,7 +6367,7 @@ function sceneReady(){
 }
 (function loadThree(){
   var sc=document.createElement("script");
-  sc.src="./assets/three-9ff3d7a095dfd460.js";sc.async=true;
+  sc.src="assets/three-9ff3d7a095dfd460.js";sc.async=true;
   sc.onload=function(){initThree();sceneReady();};
   sc.onerror=function(){
     fallback=true;document.body.classList.add("fallback");
@@ -6374,70 +6377,12 @@ function sceneReady(){
   document.head.appendChild(sc);
 })();
 </script>
-<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){});});}</script>
+
 <style>
   #cover3d{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
   #gate .gateTop,#gate .gateBottom{position:relative;z-index:2}
 </style>
-<script>
-(function(){
-  function init(){
-    var gate=document.getElementById('gate');
-    if(!gate||typeof THREE==='undefined'){setTimeout(init,300);return;}
-    var canvas=document.createElement('canvas');canvas.id='cover3d';gate.insertBefore(canvas,gate.firstChild);
-    var renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:true});
-    renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
-    var scene=new THREE.Scene();
-    var camera=new THREE.PerspectiveCamera(38,0.5,0.1,100);camera.position.z=7.8;
-    function ring(radius,opacity,symbols){
-      var outer=new THREE.Group(),spin=new THREE.Group();outer.add(spin);
-      var band=new THREE.Mesh(new THREE.RingGeometry(radius*0.90,radius,180),
-        new THREE.MeshBasicMaterial({color:0xd4af37,transparent:true,opacity:opacity*0.22,side:THREE.DoubleSide,depthWrite:false}));
-      spin.add(band);
-      [radius*0.90,radius].forEach(function(r,k){
-        var pts=[];for(var i=0;i<=180;i++){var a=i/180*Math.PI*2;pts.push(new THREE.Vector3(Math.cos(a)*r,Math.sin(a)*r,0));}
-        var line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),
-          new THREE.LineBasicMaterial({color:0xf0d48a,transparent:true,opacity:opacity*(k?0.95:0.65)}));
-        spin.add(line);
-      });
-      var sp=[];for(var i=0;i<72;i++){var a=i/72*Math.PI*2,r1=radius*(i%6===0?0.62:0.90);
-        sp.push(new THREE.Vector3(Math.cos(a)*r1,Math.sin(a)*r1,0),new THREE.Vector3(Math.cos(a)*radius*0.90,Math.sin(a)*radius*0.90,0));}
-      spin.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(sp),
-        new THREE.LineBasicMaterial({color:0xe8c877,transparent:true,opacity:opacity*0.55})));
-      symbols.forEach(function(ch,i){
-        var c=document.createElement('canvas');c.width=c.height=128;var g=c.getContext('2d');
-        g.fillStyle='#f0d48a';g.font='700 64px serif';g.textAlign='center';g.textBaseline='middle';g.fillText(ch,64,68);
-        var m=new THREE.Mesh(new THREE.PlaneGeometry(0.44,0.44),
-          new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,opacity:opacity,depthWrite:false,side:THREE.DoubleSide}));
-        var a=i/symbols.length*Math.PI*2;
-        m.position.set(Math.cos(a)*radius*0.95,Math.sin(a)*radius*0.95,0.01);m.rotation.z=a-Math.PI/2;
-        spin.add(m);
-      });
-      scene.add(outer);
-      return {outer:outer,spin:spin};
-    }
-    var chars=['命宫','兄弟','夫妻','子女','财帛','疾厄','迁移','交友','事业','田宅','福德','父母','紫微','天机','太阳','武曲'];
-    var chars2=['乾','坤','震','巽','坎','离','艮','兑','☰','☷','☳','☴','☵','☲','☶','☱'];
-    var chars3=['天同','廉贞','天府','太阴','贪狼','巨门','天相','天梁','七杀','破军','文昌','文曲','左辅','右弼','禄存','天马'];
-    var r1=ring(2.15,0.95,chars);r1.outer.rotation.set(0.82,0,0.08);r1.outer.position.y=0.85;
-    var r2=ring(2.25,1.0,chars2);r2.outer.rotation.set(0.42,-0.30,-0.55);r2.outer.position.y=-0.35;
-    var r3=ring(2.5,0.35,chars3);r3.outer.rotation.set(-0.58,0.48,0.68);r3.outer.position.y=-1.35;
-    var last=performance.now();
-    function frame(now){
-      requestAnimationFrame(frame);
-      var dt=Math.min(0.05,(now-last)/1000);last=now;
-      if(getComputedStyle(gate).display==='none')return;
-      var w=gate.clientWidth,h=gate.clientHeight;
-      if(canvas.width!==w*renderer.getPixelRatio()){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
-      r1.spin.rotation.z-=0.008*dt;r2.spin.rotation.z+=0.013*dt;r3.spin.rotation.z+=0.006*dt;
-      r1.outer.rotation.y+=0.0025*dt;r2.outer.rotation.x+=0.0018*dt;r3.outer.rotation.y-=0.002*dt;
-      renderer.render(scene,camera);
-    }
-    requestAnimationFrame(frame);
-  }
-  init();
-})();
-</script>
+
 <style>
   .gateCalli{position:absolute;left:50%;transform:translateX(-50%);width:86%;z-index:3;pointer-events:none;filter:drop-shadow(0 2px 10px rgba(20,2,30,.55))}
   #calliTop{top:12%}
@@ -6445,8 +6390,8 @@ function sceneReady(){
 </style>
 <script>
 (function(){var g=document.getElementById('gate');if(!g)return;
-  var a=document.createElement('img');a.id='calliTop';a.className='gateCalli';a.src='./assets/xuanling-v2-gold.webp?v=20261215';g.appendChild(a);
-  var b=document.createElement('img');b.id='calliBottom';b.className='gateCalli';b.src='./assets/ziwei-v2-gold.webp?v=20261215';g.appendChild(b);
+  var a=document.createElement('img');a.id='calliTop';a.className='gateCalli';a.src='assets/xuanling-v2-gold.webp';g.appendChild(a);
+  var b=document.createElement('img');b.id='calliBottom';b.className='gateCalli';b.src='assets/ziwei-v2-gold.webp';g.appendChild(b);
 })();
 </script>
 <style>
@@ -6487,14 +6432,7 @@ function sceneReady(){
 </style>
 <script>
 (function(){
-  if('serviceWorker' in navigator){
-    navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update();});
-    var reloaded=false;
-    navigator.serviceWorker.addEventListener('controllerchange',function(){
-      if(reloaded)return;reloaded=true;
-      if(!sessionStorage.getItem('swReloaded')){sessionStorage.setItem('swReloaded','1');location.reload();}
-    });
-  }
+
 })();
 </script>
 <style>
@@ -6940,7 +6878,7 @@ function matchCompute(){
       var list=(stars||[]).filter(function(st){return STAR_PERSONA[st];}).slice(0,2);
       if(!list.length)return '<div class="msItem"><img src="assets/god-sharp.webp" alt="空宫"><div class="msLab">'+lab+' · 空宫</div></div>';
       return list.map(function(st){
-        return '<div class="msItem"><img src="assets/stars/'+STAR_PERSONA[st].img+'.webp" alt="'+st+'"><div class="msLab">'+lab+' · '+st+'</div></div>';
+        return '<div class="msItem"><img src="'+previewStars[STAR_PERSONA[st].img]+'" alt="'+st+'"><div class="msLab">'+lab+' · '+st+'</div></div>';
       }).join("");
     }
     $("matchStarImgs").innerHTML='<div class="matchStarImgs">'+msItem(s1,"你")+
@@ -7013,12 +6951,15 @@ $("btnMatchShare").addEventListener("click",function(){
 (function(){
  var m=document.getElementById('acctModal'),st=document.getElementById('acctState');
  function refresh(){var u=localStorage.getItem('q11_account');
-  st.textContent=window.Q11_TEST?'测试账号 · 权限全开':(u?u+'，欢迎回来 · 权限全开':'写个名称就能进 · 现在全部免费开放');}
+  st.textContent=window.Q11_TEST?'测试账号 · 权限全开':(u?u+'，欢迎回来 · 权限全开':'本地预览 · 可留空直接进入');}
   if(!localStorage.getItem('q11_account')&&!window.Q11_TEST){
   var gate=document.createElement('div');
   gate.style.cssText='position:fixed;inset:0;z-index:998;background:transparent';
   gate.onclick=function(){refresh();m.style.display='flex';setTimeout(function(){var i=document.getElementById('acctPhone');i.focus();i.select();},80);};window.__acctGate=gate;
   document.body.appendChild(gate);
+ document.getElementById('gate').addEventListener('click',function(e){
+ if(gate.isConnected){e.preventDefault();e.stopImmediatePropagation();gate.click();}
+ },true);
  }
  document.getElementById('acctClose').onclick=function(){m.style.display='none';};
  document.getElementById('acctGo').onclick=function(){
@@ -7032,13 +6973,9 @@ $("btnMatchShare").addEventListener("click",function(){
   document.getElementById('pfName').value=localStorage.getItem('q11_account')||'';
   document.getElementById('pfBirth').value=localStorage.getItem('q11_birth')||'';
   pm.style.display='flex';};
- document.body.appendChild(hot);setInterval(function(){var g=document.getElementById('gate');hot.style.display=(g&&getComputedStyle(g).display!=='none')?'block':'none';},300);
+ document.body.appendChild(hot);
  if(!localStorage.getItem('q11_account')){
-  fetch('https://ipapi.co/json/').then(function(r){return r.json();}).then(function(d){
-   var city=d.city||'远方';var names=['小友'];
-   var n='';
-   document.getElementById('acctPhone').value=n;
-  }).catch(function(){});
+
  }
 })();
 </script>
@@ -7063,5 +7000,176 @@ document.getElementById('pfCalLunar').onclick=function(){pfCal='lunar';pfCalUI()
 document.getElementById('pfBirth').onchange=pfCalUI;pfCalUI();
 document.getElementById('pfClose').onclick=function(){document.getElementById('profileModal').style.display='none';};
 </script>
-</body>
+<style id="ui744">#gate .screen744{&{--ink:#f7d98d;--chalk:#fff0cf;--orb:clamp(250px,min(29vw,42vh),380px);--logo:clamp(206px,21vw,302px);isolation:isolate; min-height:100dvh;display:grid;place-items:center;position:relative;overflow:hidden;
+background:radial-gradient(ellipse 63% 92% at 76% 53%,#65296388,transparent 74%),radial-gradient(ellipse 81% 105% at 20% 37%,#ec554475,transparent 71%),linear-gradient(108deg,#b12b31 3%,#9e1f31 27%,#681a37 51%,#401538 70%,#251036 100%)}
+&:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 74% 86% at 50% 43%,transparent 40%,#14041154);pointer-events:none}
+.grain,.dust{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.grain{opacity:.018;mix-blend-mode:screen}
+.stage{position:relative;width:min(91vw,1280px);display:grid;grid-template-columns:1fr var(--orb) 1fr;justify-items:center;align-items:center;column-gap:clamp(12px,2.4vw,36px)}
+button{appearance:none;border:0;padding:0;background:none;font-family:"Songti SC",serif;color:var(--chalk);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative}
+.entry{border-radius:18px}
+.title{width:var(--logo);height:calc(var(--logo) * .272);object-fit:contain;filter:drop-shadow(0 3px 8px #30031b57)}
+.hint{font-size:14px;line-height:22px;letter-spacing:.14em;padding-left:.14em;display:flex;align-items:center;gap:12px;font-weight:400;margin:16px 0 0}
+.hint i{width:3px;height:3px;background:var(--ink);transform:rotate(45deg)}
+.entry:is(:hover,:focus-visible) .title{filter:drop-shadow(0 0 15px #ffce664a) brightness(1.1)}
+button:focus-visible{outline:2px solid var(--chalk);outline-offset:4px}
+.account{width:var(--orb);height:var(--orb);border-radius:50%;background:radial-gradient(closest-side,#ffd6924a 0%,#ffa6421c 48%,transparent 85%);cursor:pointer}
+.orbit{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.avatar{width:35%;filter:drop-shadow(0 7px 13px #32031760);cursor:pointer;margin-top:-1%}
+.little{margin-top:4%;font:400 13px/21px 'PingFang SC',sans-serif;color:#ffebc7;letter-spacing:.14em;padding-left:.14em;cursor:pointer}
+.account:is(:hover,:focus-visible) .little{color:#fff4d1}
+.axis{position:absolute;left:50%;top:50%;height:100dvh;transform:translate(-50%,-50%);width:1px;pointer-events:none;display:flex;justify-content:space-between;flex-direction:column}
+.axis span{height:calc((100% - var(--orb)) / 2 - 18px);position:relative;background:linear-gradient(transparent,#eec28563)}
+.axis span+span{transform:rotate(180deg)}
+.axis span:after{content:"";position:absolute;width:6px;height:6px;bottom:0;left:-2.5px;background:var(--ink);transform:rotate(45deg);box-shadow:0 0 12px #ffca68}
+@media(max-height:620px){&{--orb:clamp(250px,28vw,255px);--logo:215px}}
+}
+body[data-state=gate] #gate{display:block!important;overflow-y:auto;touch-action:pan-y}
+#gate :is(#cover3d,#gateCenter,#calliTop,#calliBottom,#ziweiEn){display:none!important}
+#gate :is(#gateGua,#gateZiwei){position:relative;inset:auto;background:transparent;width:min(100%,calc(var(--logo) + 72px));height:auto;padding:32px 0}
+#gate .screen744 .account {display:flex!important}
+#gate .screen744 .avatar{height:calc(var(--orb)*.435);object-fit:contain;filter:drop-shadow(0 5px 5px #35071940)}
+#gate .screen744 .orbit{opacity:.84}
+#gate .screen744 .hint{color:#fff4d1}
+@media(max-width:899px){
+#gate .screen744{--orb:clamp(155px,min(55vw,26dvh),270px);--logo:clamp(164px,min(56vw,27dvh),260px);background:radial-gradient(ellipse 120% 60% at 22% 4%,#e04b40a0,transparent 80%),linear-gradient(170deg,#b32a31,#941d34 32%,#661b39 49%,#481a42 66%,#291039 100%);min-height:100dvh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#gate .screen744 .stage{width:100%;grid-template-columns:100%;grid-template-rows:1fr var(--orb) 1fr;row-gap:clamp(8px,4dvh,42px);justify-items:center}
+#gate :is(#gateGua,#gateZiwei){width:min(90%,calc(var(--logo) + 84px));padding:clamp(12px,3.6dvh,36px) 0}
+#gate .screen744 .hint{font-size:12px;line-height:18px;letter-spacing:.1em;padding-left:.1em;gap:9px;margin-top:clamp(7px,1.3dvh,13px)}
+#gate .screen744 .axis{transform:translate(-50%,-50%) rotate(90deg);height:100vw}
+#gate .screen744 .axis span{height:calc((100% - var(--orb)) / 2 - 11px)}
+#gate .screen744 .little{margin-top:1.3%;font-size:12px;line-height:18px;letter-spacing:.05em}
+#gate .screen744 .avatar{width:32%;height:calc(var(--orb)*.39)}
+#gate .screen744 .account{margin:0}
+}
+body[data-state=ask] #scene{background:radial-gradient(ellipse at 50% 36%,#d54c40,#ae2933 53%,#61132c 100%)!important}
+body[data-state=ask] .cornerBtn,#ziwei .zwBack{height:40px;color:#ffebc4;background:transparent;border:1px solid #ffdf9e77;backdrop-filter:none;border-radius:24px}
+#askPanel{padding:14px;background:#670f24f0;border:1px solid #ffdf9e48;border-radius:21px;box-shadow:none;backdrop-filter:none;width:min(94vw,590px)}
+#askPanel .catBtn,#zwFormCard .zwSeg button{border:0;background:transparent;color:#ffedcc;border-radius:10px;height:44px;font:500 15px "PingFang SC",sans-serif;letter-spacing:.06em}
+#askPanel .catRow,#zwFormCard .zwSeg{border-radius:13px;padding:3px;background:#200b243d;gap:3px}
+#askPanel .catBtn.on,#zwFormCard .zwSeg button.on{color:#ffdd93;background:#ffffff23;box-shadow:inset 0 0 0 1px #ffe2a26b}
+#askPanel #question,#zwFormCard .zwField :is(input,select){height:46px;border-radius:12px;background:#27092452;border:1px solid #ffdc984a;color:#fff3d8;font:400 16px 'PingFang SC',sans-serif;padding-inline:12px;color-scheme:dark}
+#question::placeholder{color:#ffe9c6bf}
+#askPanel .primaryBtn,#zwFormCard #zwGo{background:#ffdfa0;color:#551628;box-shadow:none;border:0;border-radius:12px;font:500 15px "PingFang SC",sans-serif}
+#askPanel #btnStart{height:46px}
+#askPanel .ghostBtn{border-radius:12px}
+#askPanel #askHint{color:#fff1c5;margin-bottom:10px}
+#askPanel :focus-visible,#ziwei :focus-visible{outline:2px solid #ffe6b4;outline-offset:1px}
+#ziwei{max-width:none!important;background:linear-gradient(158deg,#821e39,#471840 49%,#271036)!important}
+#ziwei #zwSky{opacity:.35}
+#ziwei .zwTop{display:grid;grid-template-columns:1fr auto 1fr}
+#ziwei .zwBack{justify-self:start}
+#ziwei #btnTourZiwei{justify-self:end}
+#ziwei .zwTitle{font-size:23px;letter-spacing:.15em;color:#ffdf9e;text-shadow:none}
+#ziwei .zwLead{color:#fff3d8;font-size:15px;margin:18px auto}
+#ziwei .funcNote,#ziwei .zwHint{color:#f1d8d7;line-height:1.7}
+#ziwei .zwModeTabs{gap:12px;margin-bottom:18px;border-bottom:1px solid #ffdc8d40}
+#ziwei .zwModeTabs button{border:0;background:none;box-shadow:none;border-radius:0;height:46px;letter-spacing:.1em;color:#e8cace}
+#ziwei .zwModeTabs button.on{color:#ffdf9e;box-shadow:inset 0 -2px #ffdf9e}
+#ziwei #zwFormCard{background:#240c29a6;backdrop-filter:none;box-shadow:none;border-color:#ffd59045}
+#ziwei .zwField label{color:#ffeccc}
+#ziwei #zwGo{height:48px}
+.stars744{display:none}
+@media(min-width:900px){
+#gate .screen744 .stage{width:min(91vw,1200px)}
+#gate .screen744{--orb:clamp(235px,min(27vw,39dvh),348px);--logo:clamp(206px,20vw,288px)}
+body[data-state=ask] .corner{top:24px}body[data-state=ask] .cornerTL{left:32px}body[data-state=ask] .cornerTR{right:32px}
+#askPanel{bottom:clamp(16px,3vh,36px);width:min(640px,76vw);padding:18px 20px}
+#ziwei .zwWrap{width:min(90vw,1050px);display:grid;grid-template-columns:1fr 1.16fr;column-gap:6vw;align-items:center;padding-top:26px}
+#ziwei .zwWrap>*{grid-column:1/-1}
+#ziwei .zwTop{margin-bottom:clamp(24px,10vh,120px)}
+#ziwei .zwWrap .zwIntro744{grid-column:1}
+#ziwei .zwWrap #zwFormCard{grid-column:2;padding:26px;margin:0}
+#ziwei .zwLead{font-size:18px;line-height:2;margin:18px 0 32px}
+#ziwei .stars744{display:flex;justify-content:center;color:#ffdf9e}
+#ziwei .stars744 svg{width:86px;height:60px}
+#ziwei .zwTitle{font-size:26px}
+#ziwei .zwHint{font-size:13px}
+#ziwei .funcNote{font-size:14px;text-wrap:balance}
+}
+@media(max-width:365px){
+#ziwei .zwBack,body[data-state=ask] .cornerBtn{padding:0 9px;font-size:12px}
+#ziwei .zwTitle{font-size:19px}
+#askPanel{padding:10px}
+#askPanel #btnStart{font-size:13px}
+}
+body[data-state=ask] .cornerBtn{background:#741b2bea;box-shadow:none}
+body[data-state=ask] #scene:after{display:none}
+#ziwei #zwSky{opacity:.19;mask-image:linear-gradient(transparent 0%,#0001 33%,#000 85%)}
+#ziwei #zwFormCard{background:#30102eeb}
+#ziwei #btnTourZiwei,body[data-state=ask] #btnTourGua{box-shadow:none;animation:none}
+#gate .screen744 .account{margin:0}
+#gate .screen744 .dust{opacity:.48}
+#gate .screen744 .orbit{animation:orbit744 180s linear infinite}
+@keyframes orbit744{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#gate .screen744 .orbit{animation:none}}
+@media(min-width:900px){
+body[data-state=ask] #scene{background:radial-gradient(ellipse 58% 78% at 30% 52%,#ed6257 5%,#be323a 63%,transparent 95%),linear-gradient(112deg,#bc3438,#831b37 67%,#4b163c)!important}
+body[data-state=ask] #scene canvas{transform:translate(-20%,0) scale(.64);mask-image:radial-gradient(ellipse 50% 51% at 50% 50%,#000 72%,transparent 100%)}
+body[data-state=ask] #askPanel{left:auto;top:50%;bottom:auto;right:max(4vw,calc(20vw - 220px));width:clamp(345px,35vw,450px);transform:translateY(-50%);padding:clamp(18px,2vw,30px);border-radius:24px;background:#4c1228b8}
+#askPanel:before{content:"";display:block;width:min(70%,240px);aspect-ratio:900/230;background:center/contain no-repeat url(assets/xuanling-v2-gold.webp);margin:2px auto 24px}
+#askPanel .askRow{flex-direction:column;gap:16px}
+#askPanel #question,#askPanel #btnStart{flex:0 0 50px}
+#askPanel .catRow{margin:20px 0 16px}
+#askPanel .choiceBtns{gap:8px}
+#askPanel .choiceBtns button{padding-inline:6px;letter-spacing:.04em;font-size:14px}
+#askPanel #choiceQuestion{margin:14px 0 24px}
+#askPanel .funcNote{margin-top:18px;text-wrap:balance}
+#ziwei .zwTop{margin-bottom:clamp(22px,calc(45vh - 258px),155px)}
+#ziwei .zwIntro744{margin-bottom:12px}
+#ziwei .zwLead{font-size:clamp(15px,1.3vw,18px)}
+#ziwei #zwSky{opacity:.13;mask-image:radial-gradient(ellipse 46% 53% at 40% 42%,transparent 10%,#000 87%)}
+}
+@media(max-width:899px) and (max-height:680px){
+#gate .screen744 .stage{row-gap:10px}
+}
+@media(max-width:899px) and (max-height:400px){
+#gate .screen744{--orb:clamp(116px,calc(100dvh - 196px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),155px)}
+#gate .screen744 .stage{row-gap:5px}
+#gate :is(#gateGua,#gateZiwei){padding-block:6px}
+}
+@media(min-width:900px){
+body[data-state=ask] #scene canvas{mask-image:linear-gradient(to right,transparent,#000 11%,#000 88%,transparent),linear-gradient(to bottom,transparent,#000 13%,#000 87%,transparent);mask-composite:intersect}
+}
+@media(min-width:900px) and (max-width:1020px){
+body[data-state=ask] #scene canvas{transform:translate(-22%,0) scale(.59)}
+}
+@media(max-width:899px){
+#gate .screen744 .entry{flex-shrink:0}
+#gate .screen744 .entry>*{flex-shrink:0}
+
+}
+</style>
+<script>
+(function(){
+let gate=document.querySelector('#gate'),wrap=document.createElement('div');
+wrap.className='screen744';wrap.innerHTML="<svg class=\"grain\" aria-hidden=\"true\"><filter id=\"texture\"><feTurbulence type=\"fractalNoise\" baseFrequency=\".69\" numOctaves=\"3\" stitchTiles=\"stitch\"/></filter><rect width=\"100%\" height=\"100%\" filter=\"url(#texture)\"/></svg><canvas class=\"dust\"></canvas><div class=\"stage\"><div class=\"axis\"><span></span><span></span></div>\n<button class=\"entry left\"><img src=\"assets/xuanling-v2-gold.webp\" class=title alt=\"玄灵问卦\"><span class=hint>铜钱卦<i aria-hidden=\"true\"></i>数字卦</span></button>\n<button class=account><svg class=orbit viewBox=\"-190 -190 380 380\" fill=\"none\" stroke=\"#f3d48a\" aria-hidden=\"true\"></svg><img class=avatar src=\"assets/god-sharp.webp\" alt=\"老君\"><span class=little>账号资料</span></button>\n<button class=\"entry right\"><img src=\"assets/ziwei-v2-gold.webp\" class=title alt=\"紫微斗数\"><span class=hint>紫微命盘<i aria-hidden=\"true\"></i>八字排盘</span></button>\n</div>";
+gate.append(wrap);
+for(let [select,original] of [['.left','#gateGua'],['.right','#gateZiwei'],['.account','button[aria-label="账号"]']]){
+let child=wrap.querySelector(select),dest=document.querySelector(original);
+if(!dest)throw new Error(original);
+dest.className=child.className;dest.removeAttribute('style');dest.replaceChildren(...child.childNodes);child.replaceWith(dest);
+if(select==='.account'){dest.setAttribute("aria-label","账号资料");dest.style.setProperty("display","flex","important")}
+}
+let portrait=wrap.querySelector('.avatar');
+let moving=new Image();moving.onload=()=>{if(!matchMedia("(prefers-reduced-motion:reduce)").matches)portrait.src=moving.src};moving.src="assets/inline-2.webp";
+
+const arc=(r,a,b,c=1)=>'<circle r="'+r+'" opacity="'+a+'" stroke-width="'+c+'" '+(b?'stroke-dasharray="'+b+'"':'')+'/>';
+let lines=arc(185,.31)+arc(179,.48,'1 8.37',3)+arc(168,.55)+arc(143,.38)+arc(137,.3)+arc(132,.19,'1 7');
+let words=['乾','☰','兑','☱','离','☲','震','☳','坤','☷','艮','☶','坎','☵','巽','☴'];
+for(let i=0;i<16;i++)lines+='<g transform="rotate('+22.5*i+')"><text fill="#ffe1a1" opacity=".7" stroke="none" font-size="14" text-anchor="middle" font-family="Songti SC" y="-150.5">'+words[i]+'</text><path transform="rotate(11.25)" d="M0 -158l2 2 -2 2 -2 -2z" fill="#f7d98d" opacity=".6"/></g>';
+for(let i=0;i<8;i++)lines+='<g transform="rotate('+45*i+')"><path d="M0 -190 Q1 -181 7 -179 Q1 -178 0 -168 Q-1 -178 -7 -179 Q-1 -181 0 -190Z" stroke="none" fill="#ffe3a0"/></g>';
+document.querySelector('.orbit').innerHTML=lines;
+let c=document.querySelector('.dust'),ctx=c.getContext("2d");c.width=innerWidth*2;c.height=innerHeight*2;let seed=305,rng=()=>((seed=seed*16807%2147483647)/2147483647);ctx.scale(2,2);for(let i=0;i<(innerWidth<900?96:240);i++){let x=rng()*innerWidth,y=rng()*innerHeight;if(Math.abs(y-innerHeight/2)<190&&Math.abs(x-innerWidth/2)<innerWidth*.45)continue;ctx.fillStyle='rgba(255,219,150,'+(.08+rng()*.42)+')';ctx.beginPath();ctx.arc(x,y,.3+rng()**4*1.18,0,Math.PI*2);ctx.fill()}
+
+let cover=document.querySelector('#cover3d');if(cover)cover.hidden=true;
+const top=document.querySelector(".zwTop"),box=document.createElement("div");box.className="zwIntro744";top.after(box);
+let decor=document.createElement("span");
+decor.className="stars744";
+decor.setAttribute("aria-hidden","true");
+decor.innerHTML="<svg viewBox=\"50 12 240 150\" width=\"56\" height=\"40\"><polyline points=\"122,92 70,96 78,144 128,136 122,92 168,80 214,64 268,34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><g fill=\"#ffdf99\"><circle cx=\"70\" cy=\"96\" r=\"9\"/><circle cx=\"78\" cy=\"144\" r=\"8\"/><circle cx=\"128\" cy=\"136\" r=\"7\"/><circle cx=\"122\" cy=\"92\" r=\"7\"/><circle cx=\"168\" cy=\"80\" r=\"8\"/><circle cx=\"214\" cy=\"64\" r=\"7\"/><circle cx=\"268\" cy=\"34\" r=\"9\"/></g></svg>";
+box.append(decor);
+for(let item of ['.zwLead','.zwModeTabs','.zwWrap>.funcNote'])box.append(document.querySelector(item));
+})();
+</script></body>
 </html>
