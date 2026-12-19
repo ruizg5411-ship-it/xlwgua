@@ -648,12 +648,12 @@
     letter-spacing: .22em; text-indent: .22em; color: #ffeec4;
     text-shadow: 0 2px 18px rgba(20,2,30,.75), 0 0 34px rgba(255,200,110,.35);
   }
-  .gateSub {
+  .gateSub{font-size:12px} .gateSub {
     position: relative; z-index: 2; display: block; margin-top: 9px;
     font-size: 14px; letter-spacing: .3em; text-indent: .3em; color: rgba(255,238,196,.88);
     text-shadow: 0 1px 10px rgba(30,2,10,.8);
   }
-  .gateBottom .gateSub { margin-top: 0; margin-bottom: 9px; }
+  .gateBottom .gateSub{font-size:12px} .gateSub { margin-top: 0; margin-bottom: 9px; }
   /* 上半铜钱：扁平淡金面 + 方孔描边，无渐变高光、无投影，与八卦线条同一路数 */
   .gateCoin {
     position: absolute; border-radius: 50%; pointer-events: none;
@@ -1148,7 +1148,7 @@
   #gate .gateBagua { top:66%; width:min(44vw,176px); }
   #gate .gateCoin:nth-of-type(1) { left:4% !important; top:46% !important; }
   #gate .gateBottom .gateDeco { opacity:.5; }
-  #gate .gateTitle, #gate .gateSub { text-shadow:0 2px 14px rgba(20,2,30,.9),0 0 26px rgba(20,2,30,.55); }
+  #gate .gateTitle, #gate .gateSub{font-size:12px} .gateSub { text-shadow:0 2px 14px rgba(20,2,30,.9),0 0 26px rgba(20,2,30,.55); }
 </style>
 <style>
   /* 北斗七星动效：星点轮流闪烁、连线流光、整组缓漂 */
@@ -1350,7 +1350,7 @@ document.addEventListener('DOMContentLoaded',function(){
   #gate .gateTop>*,#gate .gateBottom>*,#gateCenter{visibility:hidden !important}
   #gate .gateTop,#gate .gateBottom{background:transparent !important}
   #gateGua,#gateZiwei{position:absolute;left:0;right:0;z-index:5;background:transparent;border:0}
-  #gateGua{top:0;height:50%}@media(min-width:900px){#gateGua{left:0;right:50%;height:100%}#gateZiwei{left:50%;right:0;top:0;height:100%}}
+  #gateGua{top:0;height:50%}@media(min-width:900px){.gateSub{font-size:14px}.gateBagua,.gateCoin,.gateDeco{display:none}#gateGua{left:0;right:50%;height:100%}#gateZiwei{left:50%;right:0;top:0;height:100%}}
   #gateZiwei{bottom:0;height:50%}
 </style>
 <style>@font-face{font-family:Xingshu;src:url("assets/ma-shan-zheng.woff2") format("woff2");font-display:swap}</style>
