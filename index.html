@@ -7305,6 +7305,298 @@ for(let item of ['.zwLead','.zwModeTabs','.zwWrap>.funcNote'])box.append(documen
 <button id="btnMember" type="button" aria-label="我的" title="我的" style="position:fixed;left:calc(50% - 56px);bottom:calc(14px + env(safe-area-inset-bottom));z-index:990;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,217,138,.75);background:#3a1a4e;color:#f7d98d;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5z"/></svg></button>
 <div id="memberModal" style="display:none;position:fixed;inset:0;z-index:1002;background:rgba(20,4,17,.55);align-items:flex-start;padding-top:7vh;justify-content:center;padding:18px;box-sizing:border-box;overflow-y:auto">
  <div style="position:relative;width:min(88vw,360px);text-align:center">
+  <button id="memberBuy" type="button" aria-label="开通会员 9.9元/月" style="display:block;margin:0 auto;padding:0;border:0;background:transparent"><img src="assets/member-badge.webp" alt="9.9元/月 开通会员" style="width:210px;height:210px;display:block"></button>
+  <p id="memberMsg" style="display:none"></p><p id="memberNote" style="margin:8px 0 0;font-size:12.5px;color:#ffd9a0"></p>
+  <img src="assets/ganwen-gold.webp" alt="敢问道友姓名" style="width:104%;margin:0 -2% -18px">
+  <div style="background:rgba(255,248,225,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:20px;padding:22px 20px 18px;box-shadow:0 18px 50px rgba(20,2,8,.45)">
+   <p id="acctState" style="display:none"></p>
+   <input id="acctPhone" type="text" maxlength="12" placeholder="好运加载中" style="width:100%;box-sizing:border-box;padding:13px;margin-bottom:14px;border:0;border-bottom:1px solid rgba(216,185,106,.55);border-radius:0;background:transparent;color:#7a4a20;text-align:center;font-size:16px;outline:none">
+   <button id="acctGo" type="button" style="width:100%;padding:14px;border:0;border-radius:999px;background:rgba(243,212,138,.55);color:#8a5a18;font-weight:500;font-size:16px;letter-spacing:.24em">马上开启</button>
+  </div>
+  <button id="acctClose" type="button" aria-label="关闭" style="margin-top:16px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,233,184,.7);background:rgba(40,4,8,.45);color:#ffe9b8;font-size:17px">✕</button>
+ </div>
+</div>
+<script>
+(function(){
+ var m=document.getElementById('acctModal'),st=document.getElementById('acctState');
+ function refresh(){var u=localStorage.getItem('q11_account');
+  st.textContent=window.Q11_TEST?'测试账号 · 权限全开':(u?u+'，欢迎回来 · 权限全开':'本地预览 · 可留空直接进入');}
+  if(!localStorage.getItem('q11_account')&&!window.Q11_TEST){
+  var gate=document.createElement('div');
+  gate.style.cssText='position:fixed;inset:0;z-index:998;background:transparent';
+  gate.onclick=function(){refresh();m.style.display='flex';setTimeout(function(){var i=document.getElementById('acctPhone');i.focus();i.select();},80);};window.__acctGate=gate;
+  document.body.appendChild(gate);
+ document.getElementById('gate').addEventListener('click',function(e){
+ if(gate.isConnected){e.preventDefault();e.stopImmediatePropagation();gate.click();}
+ },true);
+ }
+ document.getElementById('acctClose').onclick=function(){m.style.display='none';};
+ document.getElementById('acctGo').onclick=function(){
+  var ph=document.getElementById('acctPhone').value.trim();
+  if(!ph)ph='好运加载中';
+  localStorage.setItem('q11_account',ph);refresh();m.style.display='none';if(window.__acctGate)window.__acctGate.remove();};
+ var hot=document.createElement('button');hot.type='button';hot.setAttribute('aria-label','账号');
+ hot.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:150px;height:190px;z-index:997;background:transparent;border:0';
+ hot.onclick=function(){var g=document.getElementById('gate');if(!g||g.offsetParent===null&&getComputedStyle(g).display==='none')return;if(g.getBoundingClientRect().height===0)return;if(!localStorage.getItem('q11_account')&&!window.Q11_TEST)return;
+  var pm=document.getElementById('profileModal');
+  document.getElementById('pfName').value=localStorage.getItem('q11_account')||'';
+  document.getElementById('pfBirth').value=localStorage.getItem('q11_birth')||'';if(window.__pfSyncFromHidden)window.__pfSyncFromHidden();
+  pm.style.display='flex';};
+ document.body.appendChild(hot);
+ if(!localStorage.getItem('q11_account')){
+
+ }
+})();
+</script>
+<div id="profileModal" style="display:none;position:fixed;inset:0;z-index:1001;background:rgba(46,18,62,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);align-items:center;justify-content:center">
+ <div style="width:min(84vw,320px);background:rgba(255,248,225,.85);border-radius:20px;padding:24px 22px;text-align:center">
+  <h3 style="margin:0 0 16px;color:#4a0c12">账号资料</h3>
+  <div style="text-align:center;font-size:13px;color:#8a5a18;margin-bottom:2px">名称</div><input id="pfName" maxlength="12" placeholder="名称" style="width:100%;box-sizing:border-box;padding:12px;margin-bottom:12px;border:0;border-bottom:1px solid rgba(216,185,106,.6);background:transparent;text-align:center;font-size:16px;color:#7a4a20;outline:none">
+  <div style="text-align:center;font-size:13px;color:#8a5a18;margin-bottom:2px">出生日期（排紫微八字时自动带入）</div><div style="margin:6px 0"><button type="button" id="pfCalSolar" style="padding:4px 14px;border-radius:999px;border:1px solid #c9973f;background:#f3d48a;color:#7a4a20">公历</button> <button type="button" id="pfCalLunar" style="padding:4px 14px;border-radius:999px;border:1px solid #c9973f;background:transparent;color:#7a4a20">农历</button> <span id="pfCalMark" style="color:#8a5a18;font-size:13px"></span></div><div style="display:flex;gap:6px;margin-bottom:16px"><select id="pfY" aria-label="出生年" style="flex:1.2;min-width:0;padding:11px 4px;border:1px solid rgba(216,185,106,.7);border-radius:10px;background:transparent;text-align:center;font-size:15px;color:#7a4a20"></select><select id="pfM" aria-label="出生月" style="flex:1;min-width:0;padding:11px 4px;border:1px solid rgba(216,185,106,.7);border-radius:10px;background:transparent;text-align:center;font-size:15px;color:#7a4a20"></select><select id="pfD" aria-label="出生日" style="flex:1;min-width:0;padding:11px 4px;border:1px solid rgba(216,185,106,.7);border-radius:10px;background:transparent;text-align:center;font-size:15px;color:#7a4a20"></select></div><input id="pfBirth" type="hidden">
+  <button id="pfSave" type="button" style="width:100%;padding:13px;border:0;border-radius:999px;background:rgba(243,212,138,.65);color:#8a5a18;font-size:16px;letter-spacing:.2em">保存</button>
+  <button id="pfClose" type="button" style="margin-top:14px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(216,185,106,.8);background:transparent;color:#8a5a18">✕</button>
+ </div>
+</div>
+<script>
+document.getElementById('pfSave').onclick=function(){
+ localStorage.setItem('q11_account',document.getElementById('pfName').value.trim()||'好运加载中');
+ localStorage.setItem('q11_birth',document.getElementById('pfBirth').value);localStorage.setItem('q11_birth_cal',pfCal);
+ document.getElementById('profileModal').style.display='none';};
+var pfCal=localStorage.getItem('q11_birth_cal')||'solar';
+function pfCalUI(){document.getElementById('pfCalSolar').style.background=pfCal==='solar'?'#f3d48a':'transparent';document.getElementById('pfCalLunar').style.background=pfCal==='lunar'?'#f3d48a':'transparent';var v=document.getElementById('pfBirth').value;document.getElementById('pfCalMark').textContent=v?(pfCal==='lunar'?'农历 ':'公历 ')+v:'';}
+document.getElementById('pfCalSolar').onclick=function(){pfCal='solar';pfCalUI();};
+document.getElementById('pfCalLunar').onclick=function(){pfCal='lunar';pfCalUI();};
+document.getElementById('pfBirth').onchange=pfCalUI;pfCalUI();
+
+(function(){var y=document.getElementById('pfY'),m=document.getElementById('pfM'),d=document.getElementById('pfD'),h=document.getElementById('pfBirth');
+var nowY=new Date().getFullYear(),hh='<option value="">年</option>';
+for(var yy=nowY;yy>=1930;yy--)hh+='<option value="'+yy+'">'+yy+'年</option>';y.innerHTML=hh;
+hh='<option value="">月</option>';for(var mm=1;mm<=12;mm++)hh+='<option value="'+mm+'">'+mm+'月</option>';m.innerHTML=hh;
+function days(){var cur=d.value,max=(y.value&&m.value)?new Date(+y.value,+m.value,0).getDate():31,hh='<option value="">日</option>';
+for(var dd=1;dd<=max;dd++)hh+='<option value="'+dd+'">'+dd+'日</option>';d.innerHTML=hh;if(cur&&+cur<=max)d.value=cur;}
+function sync(){days();h.value=(y.value&&m.value&&d.value)?y.value+'-'+String(m.value).padStart(2,'0')+'-'+String(d.value).padStart(2,'0'):'';pfCalUI();}
+[y,m,d].forEach(function(el){el.addEventListener('change',sync);});
+window.__pfSyncFromHidden=function(){var v=localStorage.getItem('q11_birth')||'';h.value=v;if(v){var p=v.split('-');y.value=p[0];m.value=String(+p[1]);days();d.value=String(+p[2]);}sync();};
+days();window.__pfSyncFromHidden();})();
+document.getElementById('pfClose').onclick=function(){document.getElementById('profileModal').style.display='none';};
+</script>
+<style id="ui744">#gate .screen744{&{--ink:#f7d98d;--chalk:#fff0cf;--orb:clamp(250px,min(29vw,42vh),380px);--logo:clamp(206px,21vw,302px);isolation:isolate; min-height:100dvh;display:grid;place-items:center;position:relative;overflow:hidden;
+background:radial-gradient(ellipse 63% 92% at 76% 53%,#65296388,transparent 74%),radial-gradient(ellipse 81% 105% at 20% 37%,#ec554475,transparent 71%),linear-gradient(108deg,#b12b31 3%,#9e1f31 27%,#681a37 51%,#401538 70%,#251036 100%)}
+&:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 74% 86% at 50% 43%,transparent 40%,#14041154);pointer-events:none}
+.grain,.dust{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.grain{opacity:.018;mix-blend-mode:screen}
+.stage{position:relative;width:min(91vw,1280px);display:grid;grid-template-columns:1fr var(--orb) 1fr;justify-items:center;align-items:center;column-gap:clamp(12px,2.4vw,36px)}
+button{appearance:none;border:0;padding:0;background:none;font-family:"Songti SC",serif;color:var(--chalk);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative}
+.entry{border-radius:18px}
+.title{width:var(--logo);height:calc(var(--logo) * .272);object-fit:contain;filter:drop-shadow(0 3px 8px #30031b57)}
+.hint{font-size:14px;line-height:22px;letter-spacing:.14em;padding-left:.14em;display:flex;align-items:center;gap:12px;font-weight:400;margin:16px 0 0}
+.hint i{width:3px;height:3px;background:var(--ink);transform:rotate(45deg)}
+.entry:is(:hover,:focus-visible) .title{filter:drop-shadow(0 0 15px #ffce664a) brightness(1.1)}
+button:focus-visible{outline:2px solid var(--chalk);outline-offset:4px}
+.account{width:var(--orb);height:var(--orb);border-radius:50%;background:radial-gradient(closest-side,#ffd6924a 0%,#ffa6421c 48%,transparent 85%);cursor:pointer}
+.orbit{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.avatar{width:35%;filter:drop-shadow(0 7px 13px #32031760);cursor:pointer;margin-top:-1%}
+.little{margin-top:4%;font:400 13px/21px 'PingFang SC',sans-serif;color:#ffebc7;letter-spacing:.14em;padding-left:.14em;cursor:pointer}
+.account:is(:hover,:focus-visible) .little{color:#fff4d1}
+.axis{position:absolute;left:50%;top:50%;height:100dvh;transform:translate(-50%,-50%);width:1px;pointer-events:none;display:flex;justify-content:space-between;flex-direction:column}
+.axis span{height:calc((100% - var(--orb)) / 2 - 18px);position:relative;background:linear-gradient(transparent,#eec28563)}
+.axis span+span{transform:rotate(180deg)}
+.axis span:after{content:"";position:absolute;width:6px;height:6px;bottom:0;left:-2.5px;background:var(--ink);transform:rotate(45deg);box-shadow:0 0 12px #ffca68}
+@media(max-height:620px){&{--orb:clamp(250px,28vw,255px);--logo:215px}}
+}
+body[data-state=gate] #gate{display:block!important;overflow-y:auto;touch-action:pan-y}
+#gate :is(#cover3d,#gateCenter,#calliTop,#calliBottom,#ziweiEn){display:none!important}
+#gate :is(#gateGua,#gateZiwei){position:relative;inset:auto;background:transparent;width:min(100%,calc(var(--logo) + 72px));height:auto;padding:32px 0}
+#gate .screen744 .account {display:flex!important}
+#gate .screen744 .avatar{height:calc(var(--orb)*.435);object-fit:contain;filter:drop-shadow(0 5px 5px #35071940)}
+#gate .screen744 .orbit{opacity:.84}
+#gate .screen744 .hint{color:#fff4d1}
+@media(max-width:899px){
+#gate .screen744{--orb:clamp(155px,min(55vw,26dvh),270px);--logo:clamp(164px,min(56vw,27dvh),260px);background:radial-gradient(ellipse 120% 60% at 22% 4%,#e04b40a0,transparent 80%),linear-gradient(170deg,#b32a31,#941d34 32%,#661b39 49%,#481a42 66%,#291039 100%);min-height:100dvh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#gate .screen744 .stage{width:100%;grid-template-columns:100%;grid-template-rows:1fr var(--orb) 1fr;row-gap:clamp(8px,4dvh,42px);justify-items:center}
+#gate :is(#gateGua,#gateZiwei){width:min(90%,calc(var(--logo) + 84px));padding:clamp(12px,3.6dvh,36px) 0}
+#gate .screen744 .hint{font-size:12px;line-height:18px;letter-spacing:.1em;padding-left:.1em;gap:9px;margin-top:clamp(7px,1.3dvh,13px)}
+#gate .screen744 .axis{transform:translate(-50%,-50%) rotate(90deg);height:100vw}
+#gate .screen744 .axis span{height:calc((100% - var(--orb)) / 2 - 11px)}
+#gate .screen744 .little{margin-top:1.3%;font-size:12px;line-height:18px;letter-spacing:.05em}
+#gate .screen744 .avatar{width:32%;height:calc(var(--orb)*.39)}
+#gate .screen744 .account{margin:0}
+}
+body[data-state=ask] #scene{background:radial-gradient(ellipse at 50% 36%,#d54c40,#ae2933 53%,#61132c 100%)!important}
+body[data-state=ask] .cornerBtn,#ziwei .zwBack{height:40px;color:#ffebc4;background:transparent;border:1px solid #ffdf9e77;backdrop-filter:none;border-radius:24px}
+#askPanel{padding:14px;background:#670f24f0;border:1px solid #ffdf9e48;border-radius:21px;box-shadow:none;backdrop-filter:none;width:min(94vw,590px)}
+#askPanel .catBtn,#zwFormCard .zwSeg button{border:0;background:transparent;color:#ffedcc;border-radius:10px;height:44px;font:500 15px "PingFang SC",sans-serif;letter-spacing:.06em}
+#askPanel .catRow,#zwFormCard .zwSeg{border-radius:13px;padding:3px;background:#200b243d;gap:3px}
+#askPanel .catBtn.on,#zwFormCard .zwSeg button.on{color:#ffdd93;background:#ffffff23;box-shadow:inset 0 0 0 1px #ffe2a26b}
+#askPanel #question,#zwFormCard .zwField :is(input,select){height:46px;border-radius:12px;background:#27092452;border:1px solid #ffdc984a;color:#fff3d8;font:400 16px 'PingFang SC',sans-serif;padding-inline:12px;color-scheme:dark}
+#question::placeholder{color:#ffe9c6bf}
+#askPanel .primaryBtn,#zwFormCard #zwGo{background:#ffdfa0;color:#551628;box-shadow:none;border:0;border-radius:12px;font:500 15px "PingFang SC",sans-serif}
+#askPanel #btnStart{height:46px}
+#askPanel .ghostBtn{border-radius:12px}
+#askPanel #askHint{color:#fff1c5;margin-bottom:10px}
+#askPanel :focus-visible,#ziwei :focus-visible{outline:2px solid #ffe6b4;outline-offset:1px}
+#ziwei{max-width:none!important;background:linear-gradient(158deg,#821e39,#471840 49%,#271036)!important}
+#ziwei #zwSky{opacity:.35}
+#ziwei .zwTop{display:grid;grid-template-columns:1fr auto 1fr}
+#ziwei .zwBack{justify-self:start}
+#ziwei #btnTourZiwei{justify-self:end}
+#ziwei .zwTitle{font-size:23px;letter-spacing:.15em;color:#ffdf9e;text-shadow:none}
+#ziwei .zwLead{color:#fff3d8;font-size:15px;margin:18px auto}
+#ziwei .funcNote,#ziwei .zwHint{color:#f1d8d7;line-height:1.7}
+#ziwei .zwModeTabs{gap:12px;margin-bottom:18px;border-bottom:1px solid #ffdc8d40}
+#ziwei .zwModeTabs button{border:0;background:none;box-shadow:none;border-radius:0;height:46px;letter-spacing:.1em;color:#e8cace}
+#ziwei .zwModeTabs button.on{color:#ffdf9e;box-shadow:inset 0 -2px #ffdf9e}
+#ziwei #zwFormCard{background:#240c29a6;backdrop-filter:none;box-shadow:none;border-color:#ffd59045}
+#ziwei .zwField label{color:#ffeccc}
+#ziwei #zwGo{height:48px}
+.stars744{display:none}
+@media(min-width:900px){
+#gate .screen744 .stage{width:min(91vw,1200px)}
+#gate .screen744{--orb:clamp(235px,min(27vw,39dvh),348px);--logo:clamp(206px,20vw,288px)}
+body[data-state=ask] .corner{top:24px}body[data-state=ask] .cornerTL{left:32px}body[data-state=ask] .cornerTR{right:32px}
+#askPanel{bottom:clamp(16px,3vh,36px);width:min(640px,76vw);padding:18px 20px}
+#ziwei .zwWrap{width:min(90vw,1050px);display:grid;grid-template-columns:1fr 1.16fr;column-gap:6vw;align-items:center;padding-top:26px}
+#ziwei .zwWrap>*{grid-column:1/-1}
+#ziwei .zwTop{margin-bottom:clamp(24px,10vh,120px)}
+#ziwei .zwWrap .zwIntro744{grid-column:1}
+#ziwei .zwWrap #zwFormCard{grid-column:2;padding:26px;margin:0}
+#ziwei .zwLead{font-size:18px;line-height:2;margin:18px 0 32px}
+#ziwei .stars744{display:flex;justify-content:center;color:#ffdf9e}
+#ziwei .stars744 svg{width:86px;height:60px}
+#ziwei .zwTitle{font-size:26px}
+#ziwei .zwHint{font-size:13px}
+#ziwei .funcNote{font-size:14px;text-wrap:balance}
+}
+@media(max-width:365px){
+#ziwei .zwBack,body[data-state=ask] .cornerBtn{padding:0 9px;font-size:12px}
+#ziwei .zwTitle{font-size:19px}
+#askPanel{padding:10px}
+#askPanel #btnStart{font-size:13px}
+}
+body[data-state=ask] .cornerBtn{background:#741b2bea;box-shadow:none}
+body[data-state=ask] #scene:after{display:none}
+#ziwei #zwSky{opacity:.19;mask-image:linear-gradient(transparent 0%,#0001 33%,#000 85%)}
+#ziwei #zwFormCard{background:#30102eeb}
+#ziwei #btnTourZiwei,body[data-state=ask] #btnTourGua{box-shadow:none;animation:none}
+#gate .screen744 .account{margin:0}
+#gate .screen744 .dust{opacity:.48}
+#gate .screen744 .orbit{animation:orbit744 180s linear infinite}
+@keyframes orbit744{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#gate .screen744 .orbit{animation:none}}
+@media(min-width:900px){
+body[data-state=ask] #scene{background:radial-gradient(ellipse 58% 78% at 30% 52%,#ed6257 5%,#be323a 63%,transparent 95%),linear-gradient(112deg,#bc3438,#831b37 67%,#4b163c)!important}
+body[data-state=ask] #scene canvas{transform:translate(-20%,0) scale(.64);mask-image:radial-gradient(ellipse 50% 51% at 50% 50%,#000 72%,transparent 100%)}
+body[data-state=ask] #askPanel{left:auto;top:50%;bottom:auto;right:max(4vw,calc(20vw - 220px));width:clamp(345px,35vw,450px);transform:translateY(-50%);padding:clamp(18px,2vw,30px);border-radius:24px;background:#4c1228b8}
+#askPanel:before{content:"";display:block;width:min(70%,240px);aspect-ratio:900/230;background:center/contain no-repeat url(assets/xuanling-v2-gold.webp);margin:2px auto 24px}
+#askPanel .askRow{flex-direction:column;gap:16px}
+#askPanel #question,#askPanel #btnStart{flex:0 0 50px}
+#askPanel .catRow{margin:20px 0 16px}
+#askPanel .choiceBtns{gap:8px}
+#askPanel .choiceBtns button{padding-inline:6px;letter-spacing:.04em;font-size:14px}
+#askPanel #choiceQuestion{margin:14px 0 24px}
+#askPanel .funcNote{margin-top:18px;text-wrap:balance}
+#ziwei .zwTop{margin-bottom:clamp(22px,calc(45vh - 258px),155px)}
+#ziwei .zwIntro744{margin-bottom:12px}
+#ziwei .zwLead{font-size:clamp(15px,1.3vw,18px)}
+#ziwei #zwSky{opacity:.13;mask-image:radial-gradient(ellipse 46% 53% at 40% 42%,transparent 10%,#000 87%)}
+}
+@media(max-width:899px) and (max-height:680px){
+#gate .screen744 .stage{row-gap:10px}
+}
+@media(max-width:899px) and (max-height:400px){
+#gate .screen744{--orb:clamp(116px,calc(100dvh - 196px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),155px)}
+#gate .screen744 .stage{row-gap:5px}
+#gate :is(#gateGua,#gateZiwei){padding-block:6px}
+}
+@media(min-width:900px){
+body[data-state=ask] #scene canvas{mask-image:linear-gradient(to right,transparent,#000 11%,#000 88%,transparent),linear-gradient(to bottom,transparent,#000 13%,#000 87%,transparent);mask-composite:intersect}
+}
+@media(min-width:900px) and (max-width:1020px){
+body[data-state=ask] #scene canvas{transform:translate(-22%,0) scale(.59)}
+}
+@media(max-width:899px){
+#gate .screen744 .entry{flex-shrink:0}
+#gate .screen744 .entry>*{flex-shrink:0}
+
+}
+</style>
+<script>
+(function(){
+let gate=document.querySelector('#gate'),wrap=document.createElement('div');
+wrap.className='screen744';wrap.innerHTML="<svg class=\"grain\" aria-hidden=\"true\"><filter id=\"texture\"><feTurbulence type=\"fractalNoise\" baseFrequency=\".69\" numOctaves=\"3\" stitchTiles=\"stitch\"/></filter><rect width=\"100%\" height=\"100%\" filter=\"url(#texture)\"/></svg><canvas class=\"dust\"></canvas><div class=\"stage\"><div class=\"axis\"><span></span><span></span></div>\n<button class=\"entry left\"><img src=\"assets/xuanling-v2-gold.webp\" class=title alt=\"玄灵问卦\"><span class=hint>铜钱卦<i aria-hidden=\"true\"></i>数字卦</span></button>\n<button class=account><svg class=orbit viewBox=\"-190 -190 380 380\" fill=\"none\" stroke=\"#f3d48a\" aria-hidden=\"true\"></svg><img class=avatar src=\"assets/god-sharp.webp\" alt=\"老君\"><span class=little>账号资料</span></button>\n<button class=\"entry right\"><img src=\"assets/ziwei-v2-gold.webp\" class=title alt=\"紫微斗数\"><span class=hint>紫微命盘<i aria-hidden=\"true\"></i>八字排盘</span></button>\n</div>";
+gate.append(wrap);
+for(let [select,original] of [['.left','#gateGua'],['.right','#gateZiwei'],['.account','button[aria-label="账号"]']]){
+let child=wrap.querySelector(select),dest=document.querySelector(original);
+if(!dest)throw new Error(original);
+dest.className=child.className;dest.removeAttribute('style');dest.replaceChildren(...child.childNodes);child.replaceWith(dest);
+if(select==='.account'){dest.setAttribute("aria-label","账号资料");dest.style.setProperty("display","flex","important")}
+}
+let portrait=wrap.querySelector('.avatar');
+let moving=new Image();moving.onload=()=>{if(!matchMedia("(prefers-reduced-motion:reduce)").matches)portrait.src=moving.src};moving.src="assets/inline-2.webp";
+
+const arc=(r,a,b,c=1)=>'<circle r="'+r+'" opacity="'+a+'" stroke-width="'+c+'" '+(b?'stroke-dasharray="'+b+'"':'')+'/>';
+let lines=arc(185,.31)+arc(179,.48,'1 8.37',3)+arc(168,.55)+arc(143,.38)+arc(137,.3)+arc(132,.19,'1 7');
+let words=['乾','☰','兑','☱','离','☲','震','☳','坤','☷','艮','☶','坎','☵','巽','☴'];
+for(let i=0;i<16;i++)lines+='<g transform="rotate('+22.5*i+')"><text fill="#ffe1a1" opacity=".7" stroke="none" font-size="14" text-anchor="middle" font-family="Songti SC" y="-150.5">'+words[i]+'</text><path transform="rotate(11.25)" d="M0 -158l2 2 -2 2 -2 -2z" fill="#f7d98d" opacity=".6"/></g>';
+for(let i=0;i<8;i++)lines+='<g transform="rotate('+45*i+')"><path d="M0 -190 Q1 -181 7 -179 Q1 -178 0 -168 Q-1 -178 -7 -179 Q-1 -181 0 -190Z" stroke="none" fill="#ffe3a0"/></g>';
+document.querySelector('.orbit').innerHTML=lines;
+let c=document.querySelector('.dust'),ctx=c.getContext("2d");c.width=innerWidth*2;c.height=innerHeight*2;let seed=305,rng=()=>((seed=seed*16807%2147483647)/2147483647);ctx.scale(2,2);for(let i=0;i<(innerWidth<900?96:240);i++){let x=rng()*innerWidth,y=rng()*innerHeight;if(Math.abs(y-innerHeight/2)<190&&Math.abs(x-innerWidth/2)<innerWidth*.45)continue;ctx.fillStyle='rgba(255,219,150,'+(.08+rng()*.42)+')';ctx.beginPath();ctx.arc(x,y,.3+rng()**4*1.18,0,Math.PI*2);ctx.fill()}
+
+let cover=document.querySelector('#cover3d');if(cover)cover.hidden=true;
+const top=document.querySelector(".zwTop"),box=document.createElement("div");box.className="zwIntro744";top.after(box);
+let decor=document.createElement("span");
+decor.className="stars744";
+decor.setAttribute("aria-hidden","true");
+decor.innerHTML="<svg viewBox=\"50 12 240 150\" width=\"56\" height=\"40\"><polyline points=\"122,92 70,96 78,144 128,136 122,92 168,80 214,64 268,34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><g fill=\"#ffdf99\"><circle cx=\"70\" cy=\"96\" r=\"9\"/><circle cx=\"78\" cy=\"144\" r=\"8\"/><circle cx=\"128\" cy=\"136\" r=\"7\"/><circle cx=\"122\" cy=\"92\" r=\"7\"/><circle cx=\"168\" cy=\"80\" r=\"8\"/><circle cx=\"214\" cy=\"64\" r=\"7\"/><circle cx=\"268\" cy=\"34\" r=\"9\"/></g></svg>";
+box.append(decor);
+for(let item of ['.zwLead','.zwModeTabs','.zwWrap>.funcNote'])box.append(document.querySelector(item));
+})();
+</script>
+<button id="btnFeedback" type="button" aria-label="提建议" title="提建议" style="position:fixed;left:calc(50% + 12px);bottom:calc(14px + env(safe-area-inset-bottom));z-index:990;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,217,138,.75);background:#3a1a4e;color:#f7d98d;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></button>
+<div id="feedbackModal" style="display:none;position:fixed;inset:0;z-index:1002;background:rgba(20,4,17,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);align-items:center;justify-content:center;padding:18px;box-sizing:border-box">
+ <div style="position:relative;width:min(88vw,360px);background:rgba(255,248,225,.94);border-radius:20px;padding:22px;text-align:center;box-sizing:border-box">
+  <h3 style="margin:0 0 6px;color:#4a0c12">提建议</h3>
+  <p style="margin:0 0 12px;font-size:13px;color:#8a5a18">哪里不好用、想要什么功能，写下来发到站长邮箱。</p>
+  <textarea id="feedbackText" rows="9" maxlength="1000" placeholder="比如：合盘入口不好找，希望……" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid rgba(216,185,106,.8);border-radius:12px;background:transparent;font-size:15px;color:#5c3a10;outline:none;resize:none"></textarea>
+  <button id="feedbackSend" type="button" style="width:100%;margin-top:12px;padding:13px;border:0;border-radius:999px;background:#eac26a;color:#4a0c2e;font-size:16px;font-weight:700;letter-spacing:.18em">发到站长邮箱</button>
+  <button id="feedbackCopy" type="button" style="width:100%;margin-top:8px;padding:11px;border:1px solid rgba(216,185,106,.8);border-radius:999px;background:transparent;color:#8a5a18;font-size:14px">复制建议</button>
+  <p id="feedbackNote" style="margin:10px 0 0;font-size:12.5px;color:#8a5a18"></p>
+  <button id="feedbackClose" type="button" aria-label="关闭" style="position:absolute;bottom:-56px;left:50%;transform:translateX(-50%);width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,248,225,.94);color:#8a5a18;font-size:16px">✕</button>
+ </div>
+</div>
+<script>
+(function(){
+ var m=document.getElementById('feedbackModal');
+ document.getElementById('btnFeedback').onclick=function(){m.style.display='flex';setTimeout(function(){document.getElementById('feedbackText').focus();},60);};
+ document.getElementById('feedbackClose').onclick=function(){m.style.display='none';};
+ m.addEventListener('click',function(e){if(e.target===m)m.style.display='none';});
+ function body(){
+   var t=document.getElementById('feedbackText').value.trim();
+   var name='';try{name=localStorage.getItem('q11_account')||'';}catch(e){}
+   return t+'\n\n—— 来自玄灵问卦'+(name?' · '+name:'')+'\n页面：'+location.href;
+ }
+ document.getElementById('feedbackSend').onclick=function(){
+   var t=document.getElementById('feedbackText').value.trim();
+   if(!t){document.getElementById('feedbackNote').textContent='先写一句建议。';return;}
+   var addr=['ruizg5411','gmail.com'].join('@');
+   location.href='mailto:'+addr+'?subject='+encodeURIComponent('玄灵问卦 · 用户建议')+'&body='+encodeURIComponent(body());
+   document.getElementById('feedbackNote').textContent='已打开你的邮件，点发送就到站长邮箱了。没打开就点「复制建议」发给我。';
+ };
+ document.getElementById('feedbackCopy').onclick=function(){
+   var t=document.getElementById('feedbackText').value.trim();
+   if(!t){document.getElementById('feedbackNote').textContent='先写一句建议。';return;}
+   if(navigator.clipboard)navigator.clipboard.writeText(body());
+   document.getElementById('feedbackNote').textContent='已复制，可以粘贴发给站长。';
+ };
+ var bs=document.getElementById('btnTopShare'),bs2=document.getElementById('btnTopShare2');
+ if(bs)bs.onclick=function(){openChartShare('ziwei');};
+ if(bs2)bs2.onclick=function(){openChartShare('bazi');};
+})();
+</script>
+
+<button id="btnMember" type="button" aria-label="我的" title="我的" style="position:fixed;left:calc(50% - 56px);bottom:calc(14px + env(safe-area-inset-bottom));z-index:990;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,217,138,.75);background:#3a1a4e;color:#f7d98d;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5z"/></svg></button>
+<div id="memberModal" style="display:none;position:fixed;inset:0;z-index:1002;background:rgba(20,4,17,.55);align-items:flex-start;padding-top:7vh;justify-content:center;padding:18px;box-sizing:border-box;overflow-y:auto">
+ <div style="position:relative;width:min(88vw,360px);text-align:center">
   <div style="background:rgba(255,248,225,.94);border-radius:50%;padding:14px;width:196px;height:196px;margin:0 auto;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center">
    <p id="memberMsg" style="display:none"></p>
    <p style="margin:6px 0 4px;font-size:36px;line-height:1;font-weight:700;color:#4a0c12;font-family:ui-rounded,'SF Pro Rounded','Hiragino Maru Gothic ProN','PingFang SC',sans-serif;letter-spacing:.01em">9.9<span style="font-size:16px;font-weight:400"> 元/月</span></p>
