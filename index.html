@@ -7513,9 +7513,14 @@ function makeTree(){
 function buildRibbons(){
  if(!tree)return;
  ribbons.forEach(function(r){tree.remove(r);});ribbons=[];
- var geo=new THREE.PlaneGeometry(0.17,0.52);
- var mat=new THREE.MeshBasicMaterial({color:0xd43a2a,side:THREE.DoubleSide});
- var mat2=new THREE.MeshBasicMaterial({color:0xe85447,side:THREE.DoubleSide});
+ var geo=new THREE.PlaneGeometry(0.17,0.52,1,6);
+ var rc=document.createElement('canvas');rc.width=64;rc.height=192;var rx=rc.getContext('2d');
+ rx.fillStyle='#c0392b';rx.fillRect(0,0,64,192);rx.strokeStyle='#f7d98d';rx.lineWidth=4;rx.strokeRect(4,4,56,184);
+ rx.fillStyle='#ffe9b8';rx.font='bold 34px Songti SC,serif';rx.textAlign='center';rx.fillText('福',32,62);
+ rx.beginPath();rx.arc(32,14,5,0,7);rx.fillStyle='#f7d98d';rx.fill();
+ var rtex=new THREE.CanvasTexture(rc);
+ var mat=new THREE.MeshBasicMaterial({map:rtex,side:THREE.DoubleSide});
+ var mat2=new THREE.MeshBasicMaterial({map:rtex,color:0xffb0a0,side:THREE.DoubleSide});
  var list=wishes.length?wishes:[{text:'愿家人平安',name:'道友'},{text:'今年顺顺利利',name:'好运加载中'},{text:'心想事成',name:'来福'}];
  (list.length<36?list.concat(Array.from({length:36-list.length},function(){return{text:'',name:''};})):list).slice(-80).forEach(function(w,i){
   var seed=i*137.5,ang=seed*Math.PI/180,r=1.15+((i*53)%100)/100*1.15,y=0.15+((i*71)%100)/100*1.55;
@@ -7525,7 +7530,8 @@ function buildRibbons(){
  });
 }
 function loop(){raf=requestAnimationFrame(loop);if(tree&&!dragging)tree.rotation.y+=vel;
- ribbons.forEach(function(r,i){r.rotation.x=Math.sin(Date.now()/700+i)*0.18;});
+ ribbons.forEach(function(r,i){r.rotation.x=Math.sin(Date.now()/700+i)*0.18;
+  var p=r.geometry.attributes.position;for(var j=0;j<p.count;j++){var y=p.getY(j);p.setZ(j,Math.sin(Date.now()/500+i+y*6)*(0.26-y)*0.12);}p.needsUpdate=true;});
  if(renderer)renderer.render(scene,camera);}
 window.q11WishTree=function(){
  page.style.display='block';
