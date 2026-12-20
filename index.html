@@ -1264,7 +1264,7 @@ document.addEventListener('DOMContentLoaded',function initDipper(){try{
   if(!window.THREE){setTimeout(initDipper,300);return;}
   var host=document.querySelector('#gate .gateBottom'); if(!host) return;
   var canvas=document.createElement('canvas'); canvas.id='dipper3d'; host.appendChild(canvas);
-  var try{renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:false,powerPreference:'low-power'});}catch(e){renderer=null;var w=document.querySelector('#wishPage .wSub');if(w)w.textContent='这台设备暂时显示不了3D树，祈福照常可用';return;}
+  var renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:true});
   renderer.setPixelRatio(Math.min(devicePixelRatio||1,2)); renderer.setClearColor(0x000000,0);
   var scene=new THREE.Scene();
   var camera=new THREE.OrthographicCamera(-1,1,1,-1,0.1,10); camera.position.z=5;
@@ -6147,7 +6147,7 @@ function zwSkyInit(){
   if(zwSky.ready||typeof THREE==="undefined")return;
   var canvas=$("zwSky");
   try{
-    zwSky.try{renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:false,powerPreference:'low-power'});}catch(e){renderer=null;var w=document.querySelector('#wishPage .wSub');if(w)w.textContent='这台设备暂时显示不了3D树，祈福照常可用';return;}
+    zwSky.renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:true});
   }catch(e){return;}
   zwSky.renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
   zwSky.scene=new THREE.Scene();
@@ -7522,13 +7522,13 @@ body[data-state=ask] #scene canvas{transform:translate(-22%,0) scale(.59)}
 <script>
 (function(){
 let gate=document.querySelector('#gate'),wrap=document.createElement('div');
-wrap.className='screen744';wrap.innerHTML="<svg class=\"grain\" aria-hidden=\"true\"><filter id=\"texture\"><feTurbulence type=\"fractalNoise\" baseFrequency=\".69\" numOctaves=\"3\" stitchTiles=\"stitch\"/></filter><rect width=\"100%\" height=\"100%\" filter=\"url(#texture)\"/></svg><canvas class=\"dust\"></canvas><div class=\"stage\"><div class=\"axis\"><span></span><span></span></div>\n<button class=\"entry left\"><img src=\"assets/xuanling-v2-gold.webp\" class=title alt=\"玄灵问卦\"><span class=hint>铜钱卦<i aria-hidden=\"true\"></i>数字卦</span></button>\n<button class=account><svg class=orbit viewBox=\"-190 -190 380 380\" fill=\"none\" stroke=\"#f3d48a\" aria-hidden=\"true\"></svg><img class=avatar src=\"assets/god-sharp.webp\" alt=\"老君\"><span class=little>账号资料</span></button>\n<button class=\"entry right\"><img src=\"assets/ziwei-v2-gold.webp\" class=title alt=\"紫微斗数\"><span class=hint>紫微命盘<i aria-hidden=\"true\"></i>八字排盘</span></button>\n</div>";
+wrap.className='screen744';wrap.innerHTML="<svg class=\"grain\" aria-hidden=\"true\"><filter id=\"texture\"><feTurbulence type=\"fractalNoise\" baseFrequency=\".69\" numOctaves=\"3\" stitchTiles=\"stitch\"/></filter><rect width=\"100%\" height=\"100%\" filter=\"url(#texture)\"/></svg><canvas class=\"dust\"></canvas><div class=\"stage\"><div class=\"axis\"><span></span><span></span></div>\n<button class=\"entry left\"><img src=\"assets/xuanling-v2-gold.webp\" class=title alt=\"玄灵问卦\"><span class=hint>铜钱卦<i aria-hidden=\"true\"></i>数字卦</span></button>\n<button class=account><svg class=orbit viewBox=\"-190 -190 380 380\" fill=\"none\" stroke=\"#f3d48a\" aria-hidden=\"true\"></svg><img class=avatar src=\"assets/god-sharp.webp\" alt=\"老君\"><span class=little>许愿树</span></button>\n<button class=\"entry right\"><img src=\"assets/ziwei-v2-gold.webp\" class=title alt=\"紫微斗数\"><span class=hint>紫微命盘<i aria-hidden=\"true\"></i>八字排盘</span></button>\n</div>";
 gate.append(wrap);
 for(let [select,original] of [['.left','#gateGua'],['.right','#gateZiwei'],['.account','button[aria-label="账号"]']]){
 let child=wrap.querySelector(select),dest=document.querySelector(original);
 if(!dest)throw new Error(original);
 dest.className=child.className;dest.removeAttribute('style');dest.replaceChildren(...child.childNodes);child.replaceWith(dest);
-if(select==='.account'){dest.setAttribute("aria-label","账号资料");dest.style.setProperty("display","flex","important")}
+if(select==='.account'){dest.setAttribute("aria-label","许愿树");dest.style.setProperty("display","flex","important")}
 }
 let portrait=wrap.querySelector('.avatar');
 let moving=new Image();moving.onload=()=>{if(!matchMedia("(prefers-reduced-motion:reduce)").matches)portrait.src=moving.src};moving.src="assets/inline-2.webp";
@@ -7617,7 +7617,6 @@ document.getElementById('pfClose').onclick=function(){document.getElementById('p
   <p style="margin:0 0 12px;font-size:13px;color:#8a5a18">哪里不好用、想要什么功能，写下来发到站长邮箱。</p>
   <textarea id="feedbackText" rows="9" maxlength="1000" placeholder="比如：合盘入口不好找，希望……" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid rgba(216,185,106,.8);border-radius:12px;background:transparent;font-size:15px;color:#5c3a10;outline:none;resize:none"></textarea>
   <button id="feedbackSend" type="button" style="width:100%;margin-top:12px;padding:13px;border:0;border-radius:999px;background:#eac26a;color:#4a0c2e;font-size:16px;font-weight:700;letter-spacing:.18em">发到站长邮箱</button>
-  <button id="feedbackCopy" type="button" style="width:100%;margin-top:8px;padding:11px;border:1px solid rgba(216,185,106,.8);border-radius:999px;background:transparent;color:#8a5a18;font-size:14px">复制建议</button>
   <p id="feedbackNote" style="margin:10px 0 0;font-size:12.5px;color:#8a5a18"></p>
   <button id="feedbackClose" type="button" aria-label="关闭" style="position:absolute;bottom:-56px;left:50%;transform:translateX(-50%);width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,248,225,.94);color:#8a5a18;font-size:16px">✕</button>
  </div>
@@ -7638,7 +7637,7 @@ document.getElementById('pfClose').onclick=function(){document.getElementById('p
    if(!t){document.getElementById('feedbackNote').textContent='先写一句建议。';return;}
    var addr=['ruizg5411','gmail.com'].join('@');
    location.href='mailto:'+addr+'?subject='+encodeURIComponent('玄灵问卦 · 用户建议')+'&body='+encodeURIComponent(body());
-   document.getElementById('feedbackNote').textContent='已打开你的邮件，点发送就到站长邮箱了。没打开就点「复制建议」发给我。';
+   document.getElementById('feedbackNote').textContent='已打开你的邮件，点发送就到站长邮箱了。';
  };
  document.getElementById('feedbackCopy').onclick=function(){
    var t=document.getElementById('feedbackText').value.trim();
