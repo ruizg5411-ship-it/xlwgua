@@ -1264,7 +1264,7 @@ document.addEventListener('DOMContentLoaded',function initDipper(){try{
   if(!window.THREE){setTimeout(initDipper,300);return;}
   var host=document.querySelector('#gate .gateBottom'); if(!host) return;
   var canvas=document.createElement('canvas'); canvas.id='dipper3d'; host.appendChild(canvas);
-  var renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:true});
+  var try{renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:false,powerPreference:'low-power'});}catch(e){renderer=null;var w=document.querySelector('#wishPage .wSub');if(w)w.textContent='这台设备暂时显示不了3D树，祈福照常可用';return;}
   renderer.setPixelRatio(Math.min(devicePixelRatio||1,2)); renderer.setClearColor(0x000000,0);
   var scene=new THREE.Scene();
   var camera=new THREE.OrthographicCamera(-1,1,1,-1,0.1,10); camera.position.z=5;
@@ -6147,7 +6147,7 @@ function zwSkyInit(){
   if(zwSky.ready||typeof THREE==="undefined")return;
   var canvas=$("zwSky");
   try{
-    zwSky.renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:true});
+    zwSky.try{renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:false,powerPreference:'low-power'});}catch(e){renderer=null;var w=document.querySelector('#wishPage .wSub');if(w)w.textContent='这台设备暂时显示不了3D树，祈福照常可用';return;}
   }catch(e){return;}
   zwSky.renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
   zwSky.scene=new THREE.Scene();
@@ -7791,7 +7791,7 @@ function makeTree(){
  scene=new THREE.Scene();
  camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,0.1,100);
  camera.position.set(0,0.95,11.6);camera.lookAt(0,0.55,0);
- renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:true});
+ try{renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:false,powerPreference:'low-power'});}catch(e){renderer=null;var w=document.querySelector('#wishPage .wSub');if(w)w.textContent='这台设备暂时显示不了3D树，祈福照常可用';return;}
  renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));
  scene.add(new THREE.AmbientLight(0xffffff,0.85));
  var sun=new THREE.DirectionalLight(0xffe6b0,1.5);sun.position.set(4,7,6);scene.add(sun);
