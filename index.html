@@ -7640,7 +7640,7 @@ document.getElementById('pfClose').onclick=function(){document.getElementById('p
 <button id="btnMember" type="button" aria-label="我的" title="我的" style="position:fixed;left:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:1001;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,217,138,.75);background:#3a1a4e;color:#f7d98d;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5z"/></svg></button>
 <div id="memberModal" style="display:none;position:fixed;inset:0;z-index:1002;background:rgba(20,4,17,.52);align-items:center;justify-content:center;padding:18px;box-sizing:border-box;overflow-y:auto">
  <div style="position:relative;width:min(88vw,360px);text-align:center;transform:translateY(-4vh)">
-  <button id="memberBuy" type="button" aria-label="开通会员 9.9元/月" style="display:block;margin:0 auto;padding:0;border:0;background:transparent"><img src="assets/member-badge.webp" alt="9.9元/月 开通会员" style="width:110px;height:110px;display:block"></button>
+  <button id="memberBuy" type="button" style="display:none!important" aria-label="开通会员 9.9元/月" style="display:block;margin:0 auto;padding:0;border:0;background:transparent"><img src="assets/member-badge.webp" alt="9.9元/月 开通会员" style="width:110px;height:110px;display:block"></button>
   <p id="memberMsg" style="display:none"></p><p id="memberNote" style="margin:8px 0 0;font-size:12.5px;color:#ffd9a0"></p>
   <img src="assets/ganwen-gold.webp" alt="敢问道友姓名" style="display:block;position:relative;z-index:2;width:104%;margin:10px -2% -18px">
   <div style="background:rgba(255,248,225,.94);border-radius:20px;padding:22px 20px 18px;box-sizing:border-box">
@@ -7653,6 +7653,7 @@ document.getElementById('pfClose').onclick=function(){document.getElementById('p
    </div>
    <button id="mmSave" type="button" style="width:100%;margin-top:14px;padding:14px;border:0;border-radius:999px;background:rgba(243,212,138,.55);color:#8a5a18;font-weight:500;font-size:16px;letter-spacing:.24em">保存</button>
   </div>
+  <div id="coinBox" style="display:flex;align-items:center;justify-content:center;gap:8px;margin:16px auto 0;color:#ffe9b8;font-size:15px;letter-spacing:.1em"><span style="width:26px;height:26px;border-radius:50%;background:#eac26a;display:inline-flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 2px #b9822e"><span style="width:10px;height:10px;background:#7a4a20"></span></span>可用铜钱 <b id="coinNum" style="font-size:19px;color:#f7d98d">0</b> 枚</div>
   <button id="btnInviteShare" type="button" style="display:block;margin:14px auto 0;padding:12px 26px;border:0;border-radius:999px;background:#c0392b;color:#ffe9b8;font-size:15px;letter-spacing:.12em">无限分享 · 拉1人多1次</button>
   <button id="memberClose" type="button" aria-label="关闭" style="margin-top:16px;width:42px;height:42px;border-radius:50%;border:0;background:#fff8e1;color:#8a5a18;font-size:16px">✕</button>
  </div>
@@ -7663,12 +7664,13 @@ document.getElementById('pfClose').onclick=function(){document.getElementById('p
  function usage(){try{var u=JSON.parse(localStorage.getItem('q11_usage')||'{}');if(u.date!==today())u={date:today(),gua:0,persons:[],match:u.match||0};return u;}catch(e){return{date:today(),gua:0,persons:[],match:0};}}
  function save(u){try{localStorage.setItem('q11_usage',JSON.stringify(u));}catch(e){}}
  window.q11Bonus=function(){try{return +localStorage.getItem('q11_bonus')||0;}catch(e){return 0;}};
- function useBonus(){try{var b=q11Bonus();if(b>0){localStorage.setItem('q11_bonus',b-1);return true;}}catch(e){}return false;}
+ function useBonus(){try{var b=q11Bonus();if(b>0){if(!confirm('次数已用完。你有 '+b+' 枚铜钱，用 1 枚铜钱解锁这一次吗？'))return false;localStorage.setItem('q11_bonus',b-1);syncCoin();return true;}}catch(e){}return false;}
  window.q11UseBonus=useBonus;
  window.q11IsMember=function(){try{return window.Q11_TEST||(+localStorage.getItem('q11_member_until')||0)>Date.now();}catch(e){return false;}};
  var m=document.getElementById('memberModal');
- window.q11ShowMember=function(msg){document.getElementById('memberMsg').textContent=msg||'会员全部功能无限用。';m.style.display='flex';};
- document.getElementById('btnMember').onclick=function(){q11ShowMember(q11IsMember()?'你已是会员，全部功能无限用。':'会员全部功能无限用。');};
+ window.syncCoin=function(){var n=document.getElementById('coinNum');if(n)n.textContent=q11Bonus();};
+ window.q11ShowMember=function(msg){document.getElementById('memberMsg').textContent=msg||'';document.getElementById('memberNote').textContent=msg||'';syncCoin();m.style.display='flex';};
+ document.getElementById('btnMember').onclick=function(){q11ShowMember('');};
  document.getElementById('memberClose').onclick=function(){m.style.display='none';};
  m.addEventListener('click',function(e){if(e.target===m)m.style.display='none';});
  document.getElementById('memberBuy').onclick=function(){
@@ -7701,7 +7703,7 @@ document.getElementById('pfClose').onclick=function(){document.getElementById('p
  if(_enterMode){window.enterMode=function(mode){
    if((mode==='coin'||mode==='number')&&!q11IsMember()){
      var u=usage();
-     if(u.gua>=3&&!useBonus()){q11ShowMember('今天 3 卦已用完。无限分享拉朋友进来，每拉进 1 人多 1 次；或开会员无限问。');return;}
+     if(u.gua>=3&&!useBonus()){q11ShowMember('今天 3 卦已用完。无限分享拉朋友进来，每拉进 1 人得 1 枚铜钱。');return;}
    }
    return _enterMode.apply(this,arguments);
  };}
@@ -7711,7 +7713,7 @@ document.getElementById('pfClose').onclick=function(){document.getElementById('p
    if(!q11IsMember()){
      var key=document.getElementById('zwDate').value||[document.getElementById('zwLYear').value,document.getElementById('zwLMonth').value,document.getElementById('zwLDay').value].join('-');
      var u=usage();
-     if(key&&u.persons.indexOf(key)<0&&u.persons.length>=2&&!useBonus()){q11ShowMember('今天已看 2 个人的盘。无限分享拉朋友进来，每拉进 1 人多 1 次；或开会员不限人数。');return;}
+     if(key&&u.persons.indexOf(key)<0&&u.persons.length>=2&&!useBonus()){q11ShowMember('今天已看 2 个人的盘。无限分享拉朋友进来，每拉进 1 人得 1 枚铜钱。');return;}
      var r=_zwGo.apply(this,arguments);
      if(key&&window.zwChart){u=usage();if(u.persons.indexOf(key)<0){u.persons.push(key);save(u);}}
      return r;
@@ -7722,7 +7724,7 @@ document.getElementById('pfClose').onclick=function(){document.getElementById('p
  window.q11MatchGate=function(){
    if(q11IsMember())return true;
    var u=usage();
-   if(u.match>=1&&!useBonus()){q11ShowMember('合盘免费 1 次已用完。无限分享拉朋友进来，每拉进 1 人多 1 次；或开会员合盘不限。');return false;}
+   if(u.match>=1&&!useBonus()){q11ShowMember('合盘免费 1 次已用完。无限分享拉朋友进来，每拉进 1 人得 1 枚铜钱。');return false;}
    u.match++;save(u);return true;
  };
 })();
