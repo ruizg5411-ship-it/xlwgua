@@ -7038,12 +7038,8 @@ $("btnMatchShare").addEventListener("click",function(){
  if(gate.isConnected){e.preventDefault();e.stopImmediatePropagation();gate.click();}
  },true);
  }
- document.getElementById('acctClose').onclick=function(){m.style.display='none';};
- document.getElementById('acctGo').onclick=function(){
-  var ph=document.getElementById('acctPhone').value.trim();
-  if(!ph)ph='好运加载中';
-  localStorage.setItem('q11_account',ph);refresh();m.style.display='none';if(window.__acctGate)window.__acctGate.remove();};
- var hot=document.createElement('button');hot.type='button';hot.setAttribute('aria-label','账号');
+ 
+  var hot=document.createElement('button');hot.type='button';hot.setAttribute('aria-label','账号');
  hot.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:150px;height:190px;z-index:997;background:transparent;border:0';
  hot.onclick=function(){var g=document.getElementById('gate');if(!g||g.offsetParent===null&&getComputedStyle(g).display==='none')return;if(g.getBoundingClientRect().height===0)return;if(!localStorage.getItem('q11_account')&&!window.Q11_TEST)return;
   var pm=document.getElementById('profileModal');
@@ -7260,64 +7256,6 @@ box.append(decor);
 for(let item of ['.zwLead','.zwModeTabs','.zwWrap>.funcNote'])box.append(document.querySelector(item));
 })();
 </script>
-<button id="btnFeedback" type="button" aria-label="提建议" title="提建议" style="position:fixed;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:1001;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,217,138,.75);background:#3a1a4e;color:#f7d98d;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></button>
-<div id="feedbackModal" style="display:none;position:fixed;inset:0;z-index:1002;background:rgba(20,4,17,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);align-items:center;justify-content:center;padding:18px;box-sizing:border-box">
- <div style="position:relative;width:min(88vw,360px);background:rgba(255,248,225,.94);border-radius:20px;padding:22px;text-align:center;box-sizing:border-box">
-  <h3 style="margin:0 0 6px;color:#4a0c12">提建议</h3>
-  <p style="margin:0 0 12px;font-size:13px;color:#8a5a18">哪里不好用、想要什么功能，写下来发到站长邮箱。</p>
-  <textarea id="feedbackText" rows="9" maxlength="1000" placeholder="比如：合盘入口不好找，希望……" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid rgba(216,185,106,.8);border-radius:12px;background:transparent;font-size:15px;color:#5c3a10;outline:none;resize:none"></textarea>
-  <button id="feedbackSend" type="button" style="width:100%;margin-top:12px;padding:13px;border:0;border-radius:999px;background:#eac26a;color:#4a0c2e;font-size:16px;font-weight:700;letter-spacing:.18em">发到站长邮箱</button>
-  <button id="feedbackCopy" type="button" style="width:100%;margin-top:8px;padding:11px;border:1px solid rgba(216,185,106,.8);border-radius:999px;background:transparent;color:#8a5a18;font-size:14px">复制建议</button>
-  <p id="feedbackNote" style="margin:10px 0 0;font-size:12.5px;color:#8a5a18"></p>
-  <button id="feedbackClose" type="button" aria-label="关闭" style="position:absolute;bottom:-56px;left:50%;transform:translateX(-50%);width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,248,225,.94);color:#8a5a18;font-size:16px">✕</button>
- </div>
-</div>
-<script>
-(function(){
- var m=document.getElementById('feedbackModal');
- document.getElementById('btnFeedback').onclick=function(){m.style.display='flex';setTimeout(function(){document.getElementById('feedbackText').focus();},60);};
- document.getElementById('feedbackClose').onclick=function(){m.style.display='none';};
- m.addEventListener('click',function(e){if(e.target===m)m.style.display='none';});
- function body(){
-   var t=document.getElementById('feedbackText').value.trim();
-   var name='';try{name=localStorage.getItem('q11_account')||'';}catch(e){}
-   return t+'\n\n—— 来自玄灵问卦'+(name?' · '+name:'')+'\n页面：'+location.href;
- }
- document.getElementById('feedbackSend').onclick=function(){
-   var t=document.getElementById('feedbackText').value.trim();
-   if(!t){document.getElementById('feedbackNote').textContent='先写一句建议。';return;}
-   var addr=['ruizg5411','gmail.com'].join('@');
-   location.href='mailto:'+addr+'?subject='+encodeURIComponent('玄灵问卦 · 用户建议')+'&body='+encodeURIComponent(body());
-   document.getElementById('feedbackNote').textContent='已打开你的邮件，点发送就到站长邮箱了。没打开就点「复制建议」发给我。';
- };
- document.getElementById('feedbackCopy').onclick=function(){
-   var t=document.getElementById('feedbackText').value.trim();
-   if(!t){document.getElementById('feedbackNote').textContent='先写一句建议。';return;}
-   if(navigator.clipboard)navigator.clipboard.writeText(body());
-   document.getElementById('feedbackNote').textContent='已复制，可以粘贴发给站长。';
- };
- var bs=document.getElementById('btnTopShare'),bs2=document.getElementById('btnTopShare2');
- if(bs)bs.onclick=function(){openChartShare('ziwei');};
- if(bs2)bs2.onclick=function(){openChartShare('bazi');};
-})();
-</script>
-
-<button id="btnMember" type="button" aria-label="我的" title="我的" style="position:fixed;left:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:1001;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,217,138,.75);background:#3a1a4e;color:#f7d98d;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5z"/></svg></button>
-<div id="memberModal" style="display:none;position:fixed;inset:0;z-index:1002;background:rgba(20,4,17,.52);align-items:center;justify-content:center;padding:18px;box-sizing:border-box;overflow-y:auto">
- <div style="position:relative;width:min(88vw,360px);text-align:center;transform:translateY(-4vh)">
-  <button id="memberBuy" type="button" aria-label="开通会员 9.9元/月" style="display:block;margin:0 auto;padding:0;border:0;background:transparent"><img src="assets/member-badge.webp" alt="9.9元/月 开通会员" style="width:110px;height:110px;display:block"></button>
-  <p id="memberMsg" style="display:none"></p><p id="memberNote" style="margin:8px 0 0;font-size:12.5px;color:#ffd9a0"></p>
-  <img src="assets/ganwen-gold.webp" alt="敢问道友姓名" style="width:104%;margin:0 -2% -18px">
-  <div style="background:rgba(255,248,225,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:20px;padding:22px 20px 18px;box-shadow:0 18px 50px rgba(20,2,8,.45)">
-   <p id="acctState" style="display:none"></p>
-   <input id="acctPhone" type="text" maxlength="12" placeholder="好运加载中" style="width:100%;box-sizing:border-box;padding:13px;margin-bottom:14px;border:0;border-bottom:1px solid rgba(216,185,106,.55);border-radius:0;background:transparent;color:#7a4a20;text-align:center;font-size:16px;outline:none">
-   <button id="acctGo" type="button" style="width:100%;padding:14px;border:0;border-radius:999px;background:rgba(243,212,138,.55);color:#8a5a18;font-weight:500;font-size:16px;letter-spacing:.24em">马上开启</button>
-  </div>
-  <button id="acctClose" type="button" aria-label="关闭" style="margin-top:16px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,233,184,.7);background:rgba(40,4,8,.45);color:#ffe9b8;font-size:17px">✕</button>
- </div>
-</div>
-<script>
-(function(){
  var m=document.getElementById('acctModal'),st=document.getElementById('acctState');
  function refresh(){var u=localStorage.getItem('q11_account');
   st.textContent=window.Q11_TEST?'测试账号 · 权限全开':(u?u+'，欢迎回来 · 权限全开':'本地预览 · 可留空直接进入');}
@@ -7424,14 +7362,9 @@ document.getElementById('pfClose').onclick=function(){document.getElementById('p
 
 <button id="btnMember" type="button" aria-label="我的" title="我的" style="position:fixed;left:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:1001;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,217,138,.75);background:#3a1a4e;color:#f7d98d;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5z"/></svg></button>
 <div id="memberModal" style="display:none;position:fixed;inset:0;z-index:1002;background:rgba(20,4,17,.52);align-items:center;justify-content:center;padding:18px;box-sizing:border-box;overflow-y:auto">
- <div style="position:relative;width:min(88vw,360px);text-align:center">
-  <div style="background:rgba(255,248,225,.94);border-radius:50%;padding:14px;width:196px;height:196px;margin:0 auto;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center">
-   <p id="memberMsg" style="display:none"></p>
-   <p style="margin:6px 0 4px;font-size:36px;line-height:1;font-weight:700;color:#4a0c12;font-family:ui-rounded,'SF Pro Rounded','Hiragino Maru Gothic ProN','PingFang SC',sans-serif;letter-spacing:.01em">9.9<span style="font-size:16px;font-weight:400"> 元/月</span></p>
-   <p style="margin:10px 0 12px;font-size:11px;line-height:1.8;color:#8a5a18">问卦不限次数 · 合盘不限 · 紫微八字不限人数</p>
-   <button id="memberBuy" type="button" style="width:64px;height:64px;padding:0;border:0;border-radius:50%;background:#eac26a;color:#4a0c2e;font-size:16px;font-weight:700;letter-spacing:.18em;line-height:1.5">开通<br>会员</button>
-   <p id="memberNote" style="margin:10px 0 0;font-size:12.5px;color:#8a5a18"></p>
-  </div>
+ <div style="position:relative;width:min(88vw,360px);text-align:center;transform:translateY(-4vh)">
+  <button id="memberBuy" type="button" aria-label="开通会员 9.9元/月" style="display:block;margin:0 auto;padding:0;border:0;background:transparent"><img src="assets/member-badge.webp" alt="9.9元/月 开通会员" style="width:110px;height:110px;display:block"></button>
+  <p id="memberMsg" style="display:none"></p><p id="memberNote" style="margin:8px 0 0;font-size:12.5px;color:#ffd9a0"></p>
   <img src="assets/ganwen-gold.webp" alt="敢问道友姓名" style="display:block;position:relative;z-index:2;width:104%;margin:10px -2% -18px">
   <div style="background:rgba(255,248,225,.94);border-radius:20px;padding:22px 20px 18px;box-sizing:border-box">
    <input id="mmName" type="text" maxlength="12" placeholder="好运加载中" style="width:100%;box-sizing:border-box;padding:13px;margin-bottom:14px;border:0;border-bottom:1px solid rgba(216,185,106,.55);background:transparent;color:#7a4a20;text-align:center;font-size:16px;outline:none">
