@@ -6862,6 +6862,7 @@ function matchCompute(){
   var p=v.split("-").map(Number), hour=parseInt(hv,10), lateZi=(hour===12), hb=lateZi?0:hour;
   var lunar=solarToLunar(p[0],p[1],p[2]);
   if(!lunar){matchError("这个日期不在可排范围（1900–2100），检查一下。");return;}
+  if(window.q11MatchGate&&!window.q11MatchGate())return;
   var zwLunar={year:lunar.year,month:lunar.month,day:lunar.day};
   if(lunar.leap&&lunar.day>15){zwLunar.month++;if(zwLunar.month>12){zwLunar.month=1;zwLunar.year++;}}
   var solar={y:p[0],m:p[1],d:p[2]};
@@ -7297,6 +7298,68 @@ for(let item of ['.zwLead','.zwModeTabs','.zwWrap>.funcNote'])box.append(documen
  var bs=document.getElementById('btnTopShare'),bs2=document.getElementById('btnTopShare2');
  if(bs)bs.onclick=function(){openChartShare('ziwei');};
  if(bs2)bs2.onclick=function(){openChartShare('bazi');};
+})();
+</script>
+
+<button id="btnMember" type="button" style="position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:990;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,217,138,.75);background:#3a1a4e;color:#f7d98d;font-size:14px;letter-spacing:.14em">会员</button>
+<div id="memberModal" style="display:none;position:fixed;inset:0;z-index:1002;background:rgba(20,4,17,.55);align-items:center;justify-content:center;padding:18px;box-sizing:border-box">
+ <div style="position:relative;width:min(88vw,360px);background:#fff8e1;border-radius:20px;padding:24px 22px;text-align:center;box-sizing:border-box">
+  <h3 style="margin:0 0 6px;color:#4a0c12">开通会员</h3>
+  <p id="memberMsg" style="margin:0 0 12px;font-size:14px;line-height:1.7;color:#8a5a18">会员全部功能无限用。</p>
+  <p style="margin:0 0 4px;font-size:30px;font-weight:700;color:#4a0c12">9.9 元<span style="font-size:15px;font-weight:400"> / 月</span></p>
+  <p style="margin:0 0 14px;font-size:13px;line-height:1.8;color:#8a5a18">问卦不限次数 · 合盘不限 · 紫微八字不限人数<br>开通 1 个月，到期可续开</p>
+  <button id="memberBuy" type="button" style="width:100%;padding:13px;border:0;border-radius:999px;background:#eac26a;color:#4a0c2e;font-size:16px;font-weight:700;letter-spacing:.18em">开通会员</button>
+  <p id="memberNote" style="margin:10px 0 0;font-size:12.5px;color:#8a5a18"></p>
+  <button id="memberClose" type="button" aria-label="关闭" style="position:absolute;bottom:-56px;left:50%;transform:translateX(-50%);width:42px;height:42px;border-radius:50%;border:0;background:#fff8e1;color:#8a5a18;font-size:16px">✕</button>
+ </div>
+</div>
+<script>
+(function(){
+ function today(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+ function usage(){try{var u=JSON.parse(localStorage.getItem('q11_usage')||'{}');if(u.date!==today())u={date:today(),gua:0,persons:[],match:u.match||0};return u;}catch(e){return{date:today(),gua:0,persons:[],match:0};}}
+ function save(u){try{localStorage.setItem('q11_usage',JSON.stringify(u));}catch(e){}}
+ window.q11IsMember=function(){try{return window.Q11_TEST||(+localStorage.getItem('q11_member_until')||0)>Date.now();}catch(e){return false;}};
+ var m=document.getElementById('memberModal');
+ window.q11ShowMember=function(msg){document.getElementById('memberMsg').textContent=msg||'会员全部功能无限用。';m.style.display='flex';};
+ document.getElementById('btnMember').onclick=function(){q11ShowMember(q11IsMember()?'你已是会员，全部功能无限用。':'会员全部功能无限用。');};
+ document.getElementById('memberClose').onclick=function(){m.style.display='none';};
+ m.addEventListener('click',function(e){if(e.target===m)m.style.display='none';});
+ document.getElementById('memberBuy').onclick=function(){
+   var name='';try{name=localStorage.getItem('q11_account')||'';}catch(e){}
+   var addr=['ruizg5411','gmail.com'].join('@');
+   location.href='mailto:'+addr+'?subject='+encodeURIComponent('玄灵问卦 · 开通会员 9.9元/月')+'&body='+encodeURIComponent('我想开通会员（9.9元/月，无限用）。\n名称：'+name);
+   document.getElementById('memberNote').textContent='支付开通中，已打开邮件，发送后站长帮你开通。';
+ };
+ /* 问卦每天总共3卦 */
+ var _enterMode=window.enterMode;
+ if(_enterMode){window.enterMode=function(mode){
+   if((mode==='coin'||mode==='number')&&!q11IsMember()){
+     var u=usage();
+     if(u.gua>=3){q11ShowMember('今天 3 卦已用完。开会员无限问，或明天再来。');return;}
+     u.gua++;save(u);
+   }
+   return _enterMode.apply(this,arguments);
+ };}
+ /* 紫微八字每天2人 */
+ var _zwGo=window.zwGo;
+ if(_zwGo){window.zwGo=function(){
+   if(!q11IsMember()){
+     var key=[document.getElementById('zwDate').value,document.getElementById('zwLYear').value,document.getElementById('zwLMonth').value,document.getElementById('zwLDay').value,document.getElementById('zwHour').value,document.getElementById('zwFemale').classList.contains('on')?'女':'男'].join('|');
+     var u=usage();
+     if(u.persons.indexOf(key)<0){
+       if(u.persons.length>=2){q11ShowMember('今天已看 2 个人的盘。开会员不限人数，或明天再来。');return;}
+       u.persons.push(key);save(u);
+     }
+   }
+   return _zwGo.apply(this,arguments);
+ };}
+ /* 合盘免费1次 */
+ window.q11MatchGate=function(){
+   if(q11IsMember())return true;
+   var u=usage();
+   if(u.match>=1){q11ShowMember('合盘免费 1 次已用完。开会员合盘不限。');return false;}
+   u.match++;save(u);return true;
+ };
 })();
 </script>
 </body>
