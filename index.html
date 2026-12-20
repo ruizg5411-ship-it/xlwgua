@@ -7042,10 +7042,7 @@ $("btnMatchShare").addEventListener("click",function(){
   var hot=document.createElement('button');hot.type='button';hot.setAttribute('aria-label','账号');
  hot.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:150px;height:190px;z-index:997;background:transparent;border:0';
  hot.onclick=function(){var g=document.getElementById('gate');if(!g||g.offsetParent===null&&getComputedStyle(g).display==='none')return;if(g.getBoundingClientRect().height===0)return;if(!localStorage.getItem('q11_account')&&!window.Q11_TEST)return;
-  var pm=document.getElementById('profileModal');
-  document.getElementById('pfName').value=localStorage.getItem('q11_account')||'';
-  document.getElementById('pfBirth').value=localStorage.getItem('q11_birth')||'';if(window.__pfSyncFromHidden)window.__pfSyncFromHidden();
-  pm.style.display='flex';};
+  if(window.q11WishTree)window.q11WishTree();};
  document.body.appendChild(hot);
  if(!localStorage.getItem('q11_account')){
 
@@ -7276,10 +7273,7 @@ for(let item of ['.zwLead','.zwModeTabs','.zwWrap>.funcNote'])box.append(documen
  var hot=document.createElement('button');hot.type='button';hot.setAttribute('aria-label','账号');
  hot.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:150px;height:190px;z-index:997;background:transparent;border:0';
  hot.onclick=function(){var g=document.getElementById('gate');if(!g||g.offsetParent===null&&getComputedStyle(g).display==='none')return;if(g.getBoundingClientRect().height===0)return;if(!localStorage.getItem('q11_account')&&!window.Q11_TEST)return;
-  var pm=document.getElementById('profileModal');
-  document.getElementById('pfName').value=localStorage.getItem('q11_account')||'';
-  document.getElementById('pfBirth').value=localStorage.getItem('q11_birth')||'';if(window.__pfSyncFromHidden)window.__pfSyncFromHidden();
-  pm.style.display='flex';};
+  if(window.q11WishTree)window.q11WishTree();};
  document.body.appendChild(hot);
  if(!localStorage.getItem('q11_account')){
 
@@ -7453,5 +7447,118 @@ document.getElementById('pfClose').onclick=function(){document.getElementById('p
 #gate .screen744 .entry{align-self:center}
 }
 </style>
+<style>
+@media(max-width:899px){
+#btnMember{left:calc(50% - 148px)!important;right:auto!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)}
+#btnFeedback{right:calc(50% - 148px)!important;left:auto!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)}
+}
+#wishPage{display:none;position:fixed;inset:0;z-index:1003;background:radial-gradient(ellipse 90% 55% at 50% 18%,#7c1f36,transparent 70%),linear-gradient(180deg,#941d34,#481a42 58%,#2e123e 86%,#2e123e)}
+#wishPage .wTitle{text-align:center;color:#f7d98d;font-size:26px;letter-spacing:.3em;padding:calc(18px + env(safe-area-inset-top)) 0 2px;font-family:"Songti SC",serif}
+#wishPage .wSub{text-align:center;color:#ffebc7;font-size:12px;letter-spacing:.14em}
+#wishCanvas{position:absolute;inset:0;width:100%!important;height:100%!important;touch-action:none;transform:none!important;mask-image:none!important;-webkit-mask-image:none!important}
+#wishClose{position:absolute;top:calc(14px + env(safe-area-inset-top));right:16px;z-index:5;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,217,138,.7);background:#3a1a4e;color:#f7d98d;font-size:16px}
+#wishHint{position:absolute;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));text-align:center;color:#ffebc7;font-size:13px;letter-spacing:.12em;pointer-events:none}
+#wishForm{display:none;position:fixed;inset:0;z-index:1004;background:rgba(20,4,17,.55);align-items:center;justify-content:center;padding:18px;box-sizing:border-box}
+#wishCard{width:min(88vw,340px);background:linear-gradient(180deg,#c0392b,#96281b);border-radius:14px;padding:26px 22px 20px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.5);position:relative}
+#wishCard:before{content:"";position:absolute;top:-14px;left:50%;width:2px;height:14px;background:#f7d98d}
+#wishCard h3{margin:0 0 14px;color:#ffe9b8;letter-spacing:.3em;font-family:"Songti SC",serif}
+#wishText,#wishName{width:100%;box-sizing:border-box;border:0;border-bottom:1px solid rgba(255,233,184,.6);background:transparent;color:#fff8e1;text-align:center;font-size:16px;outline:none;padding:10px;margin-bottom:12px}
+#wishText::placeholder,#wishName::placeholder{color:rgba(255,233,184,.55)}
+#wishSend{width:100%;padding:13px;border:0;border-radius:999px;background:#f7d98d;color:#7a1f1f;font-size:16px;font-weight:700;letter-spacing:.2em}
+#wishCancel{margin-top:12px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,233,184,.7);background:transparent;color:#ffe9b8}
+#wishView{display:none;position:fixed;left:50%;bottom:calc(64px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:6;width:min(84vw,320px);background:linear-gradient(180deg,#c0392b,#96281b);color:#fff8e1;border-radius:12px;padding:16px;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+</style>
+<div id="wishPage">
+ <canvas id="wishCanvas"></canvas>
+ <div class="wTitle">许愿树</div><div class="wSub">点一点树，挂一条祈福飘带</div>
+ <button id="wishClose" type="button" aria-label="关闭">✕</button>
+ <div id="wishHint">拖动旋转 · 点树许愿 · 点飘带看愿望</div>
+ <div id="wishView"></div>
+</div>
+<div id="wishForm"><div id="wishCard">
+ <h3>祈福</h3>
+ <input id="wishText" maxlength="40" placeholder="写下你的愿望">
+ <input id="wishName" maxlength="12" placeholder="署名">
+ <button id="wishSend" type="button">挂上许愿树</button><br>
+ <button id="wishCancel" type="button" aria-label="取消">✕</button>
+</div></div>
+<script>
+(function(){
+var page=document.getElementById('wishPage'),canvas=document.getElementById('wishCanvas'),view=document.getElementById('wishView');
+var wishes=[],renderer,scene,camera,tree,ribbons=[],raf,dragging=false,lastX=0,vel=0.004,moved=0;
+function api(path,opt){return fetch(path,opt).then(function(r){return r.json();});}
+function loadWishes(){return api('/api/wishes').then(function(d){wishes=d.wishes||[];buildRibbons();}).catch(function(){wishes=[];buildRibbons();});}
+function makeTree(){
+ scene=new THREE.Scene();
+ camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,0.1,100);camera.position.set(0,1.4,11);
+ renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:true});
+ renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+ scene.add(new THREE.AmbientLight(0xffe9b8,0.9));
+ var dl=new THREE.DirectionalLight(0xffd98d,1.2);dl.position.set(3,6,4);scene.add(dl);
+ tree=new THREE.Group();scene.add(tree);
+ var trunkMat=new THREE.MeshBasicMaterial({color:0x6b4026});
+ var trunk=new THREE.Mesh(new THREE.CylinderGeometry(0.22,0.42,2.6,10),trunkMat);trunk.position.y=-1.2;tree.add(trunk);
+ for(var i=0;i<7;i++){var a=i/7*Math.PI*2;var br=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.13,1.9,7),trunkMat);
+  br.position.set(Math.cos(a)*0.75,0.55,Math.sin(a)*0.75);br.rotation.z=Math.cos(a)*0.85;br.rotation.x=-Math.sin(a)*0.85;tree.add(br);}
+ var leafMat=new THREE.MeshBasicMaterial({color:0x2e6b3e,transparent:true,opacity:0.95});
+ var leafMat2=new THREE.MeshBasicMaterial({color:0x458a52,transparent:true,opacity:0.95});
+ var spots=[[0,1.9,0,1.55],[1.15,1.35,0.3,1.05],[-1.15,1.35,-0.2,1.05],[0.55,1.15,0.95,0.9],[-0.6,1.2,-0.9,0.9],[0.9,2.15,-0.55,0.95],[-0.9,2.2,0.5,0.95],[0,1.15,0,1.2]];
+ spots.forEach(function(s,i){var m=new THREE.Mesh(new THREE.SphereGeometry(s[3],20,16),i%2?leafMat2:leafMat);m.position.set(s[0],s[1],s[2]);m.scale.y=0.78;tree.add(m);});
+ var ground=new THREE.Mesh(new THREE.CircleGeometry(2.3,40),new THREE.MeshBasicMaterial({color:0x3a1a4e}));
+ ground.rotation.x=-Math.PI/2;ground.position.y=-2.5;tree.add(ground);
+ var ring=new THREE.Mesh(new THREE.TorusGeometry(2.3,0.025,8,80),new THREE.MeshBasicMaterial({color:0xf7d98d}));
+ ring.rotation.x=Math.PI/2;ring.position.y=-2.49;tree.add(ring);
+ tree.position.y=-0.35;tree.scale.setScalar(0.82);
+}
+function buildRibbons(){
+ if(!tree)return;
+ ribbons.forEach(function(r){tree.remove(r);});ribbons=[];
+ var geo=new THREE.PlaneGeometry(0.17,0.52);
+ var mat=new THREE.MeshBasicMaterial({color:0xd43a2a,side:THREE.DoubleSide});
+ var mat2=new THREE.MeshBasicMaterial({color:0xe85447,side:THREE.DoubleSide});
+ var list=wishes.length?wishes:[{text:'愿家人平安',name:'道友'},{text:'今年顺顺利利',name:'好运加载中'},{text:'心想事成',name:'来福'}];
+ (list.length<36?list.concat(Array.from({length:36-list.length},function(){return{text:'',name:''};})):list).slice(-80).forEach(function(w,i){
+  var seed=i*137.5,ang=seed*Math.PI/180,r=1.15+((i*53)%100)/100*1.15,y=0.15+((i*71)%100)/100*1.55;
+  var m=new THREE.Mesh(geo,i%2?mat2:mat);
+  m.position.set(Math.cos(ang)*r,y,Math.sin(ang)*r);m.rotation.y=-ang;m.userData.wish=w;
+  tree.add(m);ribbons.push(m);
+ });
+}
+function loop(){raf=requestAnimationFrame(loop);if(tree&&!dragging)tree.rotation.y+=vel;
+ ribbons.forEach(function(r,i){r.rotation.x=Math.sin(Date.now()/700+i)*0.18;});
+ if(renderer)renderer.render(scene,camera);}
+window.q11WishTree=function(){
+ page.style.display='block';
+ function start(){if(!renderer){makeTree();}loadWishes();cancelAnimationFrame(raf);loop();}
+ if(window.THREE){start();}
+ else{var sc=document.createElement('script');sc.src='assets/three-9ff3d7a095dfd460.js';sc.onload=start;document.head.appendChild(sc);}
+};
+document.getElementById('wishClose').onclick=function(){page.style.display='none';cancelAnimationFrame(raf);};
+canvas.addEventListener('pointerdown',function(e){dragging=true;moved=0;lastX=e.clientX;});
+canvas.addEventListener('pointermove',function(e){if(!dragging)return;var dx=e.clientX-lastX;lastX=e.clientX;moved+=Math.abs(dx);if(tree)tree.rotation.y+=dx*0.01;});
+canvas.addEventListener('pointerup',function(e){dragging=false;if(moved>8)return;
+ var rect=canvas.getBoundingClientRect();
+ var mouse=new THREE.Vector2(((e.clientX-rect.left)/rect.width)*2-1,-((e.clientY-rect.top)/rect.height)*2+1);
+ var rc=new THREE.Raycaster();rc.setFromCamera(mouse,camera);
+ var hit=rc.intersectObjects(ribbons);
+ if(hit.length){var w=hit[0].object.userData.wish;view.innerHTML='<div style="font-size:17px;line-height:1.6">'+w.text.replace(/</g,'&lt;')+'</div><div style="margin-top:6px;color:#ffe9b8;font-size:13px">—— '+w.name.replace(/</g,'&lt;')+'</div>';view.style.display='block';return;}
+ view.style.display='none';
+ document.getElementById('wishName').value=localStorage.getItem('q11_account')||'';
+ document.getElementById('wishForm').style.display='flex';
+});
+document.getElementById('wishCancel').onclick=function(){document.getElementById('wishForm').style.display='none';};
+document.getElementById('wishSend').onclick=function(){
+ var text=document.getElementById('wishText').value.trim(),name=document.getElementById('wishName').value.trim()||'道友';
+ if(!text){document.getElementById('wishText').focus();return;}
+ var btn=this;btn.disabled=true;btn.textContent='挂上去…';
+ api('/api/wishes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:text,name:name})})
+ .then(function(){document.getElementById('wishForm').style.display='none';document.getElementById('wishText').value='';return loadWishes();})
+ .catch(function(){alert('没挂上，稍后再试。');})
+ .finally(function(){btn.disabled=false;btn.textContent='挂上许愿树';});
+};
+addEventListener('resize',function(){if(renderer){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);}});
+})();
+</script>
 </body>
+
 </html>

@@ -1,0 +1,26 @@
+import json,os,time
+from http.server import BaseHTTPRequestHandler,HTTPServer
+F='/var/www/xlwgua-data/wishes.json'
+os.makedirs(os.path.dirname(F),exist_ok=True)
+def load():
+    try:return json.load(open(F))
+    except:return []
+class H(BaseHTTPRequestHandler):
+    def sendj(self,o,c=200):
+        b=json.dumps(o,ensure_ascii=False).encode()
+        self.send_response(c);self.send_header('Content-Type','application/json; charset=utf-8');self.send_header('Content-Length',str(len(b)));self.end_headers();self.wfile.write(b)
+    def do_GET(self):
+        if self.path.startswith('/api/wishes'):self.sendj({'wishes':load()[-200:]})
+        else:self.sendj({'error':'not found'},404)
+    def do_POST(self):
+        if not self.path.startswith('/api/wishes'):return self.sendj({'error':'not found'},404)
+        try:
+            d=json.loads(self.rfile.read(int(self.headers.get('Content-Length',0))))
+            text=str(d.get('text','')).strip()[:40];name=str(d.get('name','')).strip()[:12] or '道友'
+            if not text:return self.sendj({'error':'empty'},400)
+            w=load();w.append({'text':text,'name':name,'ts':int(time.time())});w=w[-1000:]
+            json.dump(w,open(F,'w'),ensure_ascii=False)
+            self.sendj({'ok':True})
+        except Exception as e:self.sendj({'error':str(e)},500)
+    def log_message(self,*a):pass
+HTTPServer(('127.0.0.1',8787),H).serve_forever()
