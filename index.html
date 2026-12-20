@@ -7931,6 +7931,22 @@ document.getElementById('wishSend').onclick=function(){
 addEventListener('resize',function(){if(renderer){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);}});
 })();
 </script>
+<script>
+(function(){
+ var go=document.getElementById('acctGo');
+ if(go)go.onclick=function(){var ph=document.getElementById('acctPhone').value.trim()||'好运加载中';
+  localStorage.setItem('q11_account',ph);
+  document.getElementById('acctModal').style.display='none';
+  if(window.__acctGate)window.__acctGate.remove();};
+ var cl=document.getElementById('acctClose');
+ if(cl)cl.onclick=function(){document.getElementById('acctModal').style.display='none';};
+ document.querySelectorAll('#pfSave').forEach(function(b){b.onclick=function(){
+  var n=document.querySelector('#pfName');if(n&&n.value.trim())localStorage.setItem('q11_account',n.value.trim());
+  document.querySelectorAll('#profileModal').forEach(function(m){m.style.display='none';});};});
+ document.querySelectorAll('#pfClose').forEach(function(b){b.onclick=function(){
+  document.querySelectorAll('#profileModal').forEach(function(m){m.style.display='none';});};});
+})();
+</script>
 </body>
 
 </html>
