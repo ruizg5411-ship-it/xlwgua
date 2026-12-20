@@ -4193,6 +4193,7 @@ function finishGua(){
      (tone>=1?"顺的时候最忌得意忘形，留一分余地。"
        :tone===0?"最忌摇摆不定，定下方向就坚持一阵再看。"
        :"最忌硬碰硬，先守住，等转机出现再发力。")+"</p></div></div>";
+  if(window.q11CountGua)q11CountGua();
   try{aiReading('simple',ben,bian,prim);}catch(e){}
   savedResultScroll=0;
   $("resultPanel").classList.remove("collapsed");
@@ -7360,13 +7361,13 @@ for(let item of ['.zwLead','.zwModeTabs','.zwWrap>.funcNote'])box.append(documen
    if(window.syncDateSelects)syncDateSelects();
    this.textContent='已保存';var b=this;setTimeout(function(){b.textContent='保存';},1200);
  };
+ window.q11CountGua=function(){if(q11IsMember())return;var u=usage();u.gua++;save(u);};
  /* 问卦每天总共3卦 */
  var _enterMode=window.enterMode;
  if(_enterMode){window.enterMode=function(mode){
    if((mode==='coin'||mode==='number')&&!q11IsMember()){
      var u=usage();
      if(u.gua>=3){q11ShowMember('今天 3 卦已用完。开会员无限问，或明天再来。');return;}
-     u.gua++;save(u);
    }
    return _enterMode.apply(this,arguments);
  };}
@@ -7374,12 +7375,12 @@ for(let item of ['.zwLead','.zwModeTabs','.zwWrap>.funcNote'])box.append(documen
  var _zwGo=window.zwGo;
  if(_zwGo){window.zwGo=function(){
    if(!q11IsMember()){
-     var key=[document.getElementById('zwDate').value,document.getElementById('zwLYear').value,document.getElementById('zwLMonth').value,document.getElementById('zwLDay').value,document.getElementById('zwHour').value,document.getElementById('zwFemale').classList.contains('on')?'女':'男'].join('|');
+     var key=document.getElementById('zwDate').value||[document.getElementById('zwLYear').value,document.getElementById('zwLMonth').value,document.getElementById('zwLDay').value].join('-');
      var u=usage();
-     if(u.persons.indexOf(key)<0){
-       if(u.persons.length>=2){q11ShowMember('今天已看 2 个人的盘。开会员不限人数，或明天再来。');return;}
-       u.persons.push(key);save(u);
-     }
+     if(key&&u.persons.indexOf(key)<0&&u.persons.length>=2){q11ShowMember('今天已看 2 个人的盘。开会员不限人数，或明天再来。');return;}
+     var r=_zwGo.apply(this,arguments);
+     if(key&&window.zwChart){u=usage();if(u.persons.indexOf(key)<0){u.persons.push(key);save(u);}}
+     return r;
    }
    return _zwGo.apply(this,arguments);
  };}
