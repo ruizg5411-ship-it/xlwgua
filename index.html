@@ -1523,7 +1523,7 @@ body[data-state=ask] .cornerBtn,#ziwei .zwBack{min-height:44px}
         <p class="zwBirth" id="zwBirth"></p>
         <div id="zwStarCard"></div>
         <p class="zwOne" id="zwOne"></p>
-        <div class="quickRow"><button type="button" id="btnTopBazi">看八字排盘</button><button type="button" id="btnTopMatch" class="alt">双人合盘</button></div>
+        <div class="quickRow"><button type="button" id="btnTopBazi">看八字</button><button type="button" id="btnTopMatch" class="alt">双人合盘</button><button type="button" id="btnTopShare" class="alt">分享图</button></div>
       </div>
       <div class="zwTabs" role="group" aria-label="盘别切换">
         <button type="button" data-zwtab="natal" class="on" aria-pressed="true">先天</button>
@@ -1582,7 +1582,7 @@ body[data-state=ask] .cornerBtn,#ziwei .zwBack{min-height:44px}
       <p class="zwFootNote">命盘按传统安星诀排：安命身宫、定五行局、布十四主星与四化。<br>解读是参考，日子还是自己过。</p>
     </div>
     <div id="bzResult">
-      <div class="bzCard" style="padding:12px 16px"><div class="quickRow" style="margin-top:0"><button type="button" id="btnTopZiwei">看紫微命盘</button><button type="button" id="btnTopMatch2" class="alt">双人合盘</button></div></div>
+      <div class="bzCard" style="padding:12px 16px"><div class="quickRow" style="margin-top:0"><button type="button" id="btnTopZiwei">看紫微</button><button type="button" id="btnTopMatch2" class="alt">双人合盘</button><button type="button" id="btnTopShare2" class="alt">分享图</button></div></div>
       <div class="bzCard" id="bzPillarCard">
         <h3>四 柱</h3>
         <div class="bzTable" id="bzTable"></div>
@@ -7252,5 +7252,47 @@ decor.innerHTML="<svg viewBox=\"50 12 240 150\" width=\"56\" height=\"40\"><poly
 box.append(decor);
 for(let item of ['.zwLead','.zwModeTabs','.zwWrap>.funcNote'])box.append(document.querySelector(item));
 })();
-</script></body>
+</script>
+<button id="btnFeedback" type="button" aria-label="提建议" style="position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:990;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,217,138,.75);background:rgba(46,18,62,.82);color:#ffe9a8;font-size:14px;letter-spacing:.14em;backdrop-filter:blur(8px)">提建议</button>
+<div id="feedbackModal" style="display:none;position:fixed;inset:0;z-index:1002;background:rgba(20,4,17,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);align-items:center;justify-content:center;padding:18px;box-sizing:border-box">
+ <div style="width:min(88vw,360px);background:rgba(255,248,225,.94);border-radius:20px;padding:22px;text-align:center;box-sizing:border-box">
+  <h3 style="margin:0 0 6px;color:#4a0c12">提建议</h3>
+  <p style="margin:0 0 12px;font-size:13px;color:#8a5a18">哪里不好用、想要什么功能，写下来发到站长邮箱。</p>
+  <textarea id="feedbackText" rows="5" maxlength="1000" placeholder="比如：合盘入口不好找，希望……" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid rgba(216,185,106,.8);border-radius:12px;background:transparent;font-size:15px;color:#5c3a10;outline:none;resize:none"></textarea>
+  <button id="feedbackSend" type="button" style="width:100%;margin-top:12px;padding:13px;border:0;border-radius:999px;background:linear-gradient(180deg,#f3d48a,#dfae4e);color:#4a0c2e;font-size:16px;font-weight:700;letter-spacing:.18em">发到站长邮箱</button>
+  <button id="feedbackCopy" type="button" style="width:100%;margin-top:8px;padding:11px;border:1px solid rgba(216,185,106,.8);border-radius:999px;background:transparent;color:#8a5a18;font-size:14px">复制建议</button>
+  <p id="feedbackNote" style="margin:10px 0 0;font-size:12.5px;color:#8a5a18"></p>
+  <button id="feedbackClose" type="button" style="margin-top:10px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(216,185,106,.8);background:transparent;color:#8a5a18">✕</button>
+ </div>
+</div>
+<script>
+(function(){
+ var m=document.getElementById('feedbackModal');
+ document.getElementById('btnFeedback').onclick=function(){m.style.display='flex';setTimeout(function(){document.getElementById('feedbackText').focus();},60);};
+ document.getElementById('feedbackClose').onclick=function(){m.style.display='none';};
+ m.addEventListener('click',function(e){if(e.target===m)m.style.display='none';});
+ function body(){
+   var t=document.getElementById('feedbackText').value.trim();
+   var name='';try{name=localStorage.getItem('q11_account')||'';}catch(e){}
+   return t+'\n\n—— 来自玄灵问卦'+(name?' · '+name:'')+'\n页面：'+location.href;
+ }
+ document.getElementById('feedbackSend').onclick=function(){
+   var t=document.getElementById('feedbackText').value.trim();
+   if(!t){document.getElementById('feedbackNote').textContent='先写一句建议。';return;}
+   var addr=['ruizg5411','gmail.com'].join('@');
+   location.href='mailto:'+addr+'?subject='+encodeURIComponent('玄灵问卦 · 用户建议')+'&body='+encodeURIComponent(body());
+   document.getElementById('feedbackNote').textContent='已打开你的邮件，点发送就到站长邮箱了。没打开就点「复制建议」发给我。';
+ };
+ document.getElementById('feedbackCopy').onclick=function(){
+   var t=document.getElementById('feedbackText').value.trim();
+   if(!t){document.getElementById('feedbackNote').textContent='先写一句建议。';return;}
+   if(navigator.clipboard)navigator.clipboard.writeText(body());
+   document.getElementById('feedbackNote').textContent='已复制，可以粘贴发给站长。';
+ };
+ var bs=document.getElementById('btnTopShare'),bs2=document.getElementById('btnTopShare2');
+ if(bs)bs.onclick=function(){openChartShare('ziwei');};
+ if(bs2)bs2.onclick=function(){openChartShare('bazi');};
+})();
+</script>
+</body>
 </html>
