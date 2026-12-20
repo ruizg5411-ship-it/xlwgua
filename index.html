@@ -7639,12 +7639,6 @@ document.getElementById('pfClose').onclick=function(){document.getElementById('p
    location.href='mailto:'+addr+'?subject='+encodeURIComponent('玄灵问卦 · 用户建议')+'&body='+encodeURIComponent(body());
    document.getElementById('feedbackNote').textContent='已打开你的邮件，点发送就到站长邮箱了。';
  };
- document.getElementById('feedbackCopy').onclick=function(){
-   var t=document.getElementById('feedbackText').value.trim();
-   if(!t){document.getElementById('feedbackNote').textContent='先写一句建议。';return;}
-   if(navigator.clipboard)navigator.clipboard.writeText(body());
-   document.getElementById('feedbackNote').textContent='已复制，可以粘贴发给站长。';
- };
  var bs=document.getElementById('btnTopShare'),bs2=document.getElementById('btnTopShare2');
  if(bs)bs.onclick=function(){openChartShare('ziwei');};
  if(bs2)bs2.onclick=function(){openChartShare('bazi');};
