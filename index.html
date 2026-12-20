@@ -7644,7 +7644,7 @@ document.getElementById('pfClose').onclick=function(){document.getElementById('p
   <p id="memberMsg" style="display:none"></p><p id="memberNote" style="margin:8px 0 0;font-size:12.5px;color:#ffd9a0"></p>
   <img src="assets/ganwen-gold.webp" alt="敢问道友姓名" style="display:block;position:relative;z-index:2;width:104%;margin:10px -2% -18px">
   <div style="background:rgba(255,248,225,.94);border-radius:20px;padding:22px 20px 18px;box-sizing:border-box">
-   <input id="mmName" type="text" maxlength="12" placeholder="好运加载中" style="width:100%;box-sizing:border-box;padding:13px;margin-bottom:14px;border:0;border-bottom:1px solid rgba(216,185,106,.55);background:transparent;color:#7a4a20;text-align:center;font-size:16px;outline:none">
+   <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px"><input id="mmName" type="text" maxlength="12" placeholder="好运加载中" style="flex:1;min-width:0;box-sizing:border-box;padding:13px 2px;border:0;border-bottom:1px solid rgba(216,185,106,.55);background:transparent;color:#7a4a20;text-align:left;font-size:16px;outline:none"><div style="display:flex;align-items:center;gap:5px;color:#8a5a18;font-size:13px;white-space:nowrap"><span style="width:22px;height:22px;border-radius:50%;background:#eac26a;display:inline-flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 2px #b9822e"><span style="width:8px;height:8px;background:#7a4a20"></span></span><b id="coinNum" style="font-size:17px;color:#b9822e">0</b>枚</div></div>
    <label style="display:block;text-align:center;font-size:13px;color:#8a5a18;margin:0 0 6px">出生日期</label>
    <div style="display:flex;gap:8px">
     <select id="mmY" style="flex:1.3;padding:11px 4px;border:1px solid #e8d9ae;border-radius:12px;background:#fff;font-size:15px;color:#4a0c12"></select>
@@ -7653,8 +7653,8 @@ document.getElementById('pfClose').onclick=function(){document.getElementById('p
    </div>
    <button id="mmSave" type="button" style="width:100%;margin-top:14px;padding:14px;border:0;border-radius:999px;background:rgba(243,212,138,.55);color:#8a5a18;font-weight:500;font-size:16px;letter-spacing:.24em">保存</button>
   </div>
-  <div id="coinBox" style="display:flex;align-items:center;justify-content:center;gap:8px;margin:16px auto 0;color:#ffe9b8;font-size:15px;letter-spacing:.1em"><span style="width:26px;height:26px;border-radius:50%;background:#eac26a;display:inline-flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 2px #b9822e"><span style="width:10px;height:10px;background:#7a4a20"></span></span>可用铜钱 <b id="coinNum" style="font-size:19px;color:#f7d98d">0</b> 枚</div>
-  <button id="btnInviteShare" type="button" style="display:block;margin:14px auto 0;padding:12px 26px;border:0;border-radius:999px;background:#c0392b;color:#ffe9b8;font-size:15px;letter-spacing:.12em">无限分享 · 拉1人多1次</button>
+  <button id="btnInviteShare" type="button" style="display:block;margin:14px auto 0;padding:12px 26px;border:0;border-radius:999px;background:#c0392b;color:#ffe9b8;font-size:15px;letter-spacing:.12em">获取铜钱 · 分享拉1人得1枚</button>
+  <p style="margin:12px 6px 0;font-size:12.5px;line-height:1.7;color:#ffd9a0">铜钱干嘛用：次数用完时，1 枚铜钱解锁 1 次——问卦、紫微八字看盘、双人合盘、老君详细解说、许愿各算 1 次。分享拉进 1 位新朋友，得 1 枚铜钱，不限次数。</p>
   <button id="memberClose" type="button" aria-label="关闭" style="margin-top:16px;width:42px;height:42px;border-radius:50%;border:0;background:#fff8e1;color:#8a5a18;font-size:16px">✕</button>
  </div>
 </div>
@@ -7954,7 +7954,7 @@ addEventListener('resize',function(){if(renderer){camera.aspect=innerWidth/inner
  if(b)b.onclick=function(){
   var link=location.origin+'/?ref='+uid();
   var text='玄灵问卦 · 紫微斗数，心有所问，卦有所答。'+link;
-  function copied(){b.textContent='链接已复制，发给朋友吧';setTimeout(function(){b.textContent='无限分享 · 拉1人多1次';},2000);}
+  function copied(){b.textContent='链接已复制，发给朋友吧';setTimeout(function(){b.textContent='获取铜钱 · 分享拉1人得1枚';},2000);}
   function copyFallback(){
    try{
     var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
