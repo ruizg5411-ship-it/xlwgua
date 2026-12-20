@@ -7260,14 +7260,14 @@ for(let item of ['.zwLead','.zwModeTabs','.zwWrap>.funcNote'])box.append(documen
 </script>
 <button id="btnFeedback" type="button" aria-label="提建议" style="position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:990;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,217,138,.75);background:rgba(46,18,62,.82);color:#ffe9a8;font-size:14px;letter-spacing:.14em;backdrop-filter:blur(8px)">提建议</button>
 <div id="feedbackModal" style="display:none;position:fixed;inset:0;z-index:1002;background:rgba(20,4,17,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);align-items:center;justify-content:center;padding:18px;box-sizing:border-box">
- <div style="width:min(88vw,360px);background:rgba(255,248,225,.94);border-radius:20px;padding:22px;text-align:center;box-sizing:border-box">
+ <div style="position:relative;width:min(88vw,360px);background:rgba(255,248,225,.94);border-radius:20px;padding:22px;text-align:center;box-sizing:border-box">
   <h3 style="margin:0 0 6px;color:#4a0c12">提建议</h3>
   <p style="margin:0 0 12px;font-size:13px;color:#8a5a18">哪里不好用、想要什么功能，写下来发到站长邮箱。</p>
-  <textarea id="feedbackText" rows="5" maxlength="1000" placeholder="比如：合盘入口不好找，希望……" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid rgba(216,185,106,.8);border-radius:12px;background:transparent;font-size:15px;color:#5c3a10;outline:none;resize:none"></textarea>
+  <textarea id="feedbackText" rows="9" maxlength="1000" placeholder="比如：合盘入口不好找，希望……" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid rgba(216,185,106,.8);border-radius:12px;background:transparent;font-size:15px;color:#5c3a10;outline:none;resize:none"></textarea>
   <button id="feedbackSend" type="button" style="width:100%;margin-top:12px;padding:13px;border:0;border-radius:999px;background:#eac26a;color:#4a0c2e;font-size:16px;font-weight:700;letter-spacing:.18em">发到站长邮箱</button>
   <button id="feedbackCopy" type="button" style="width:100%;margin-top:8px;padding:11px;border:1px solid rgba(216,185,106,.8);border-radius:999px;background:transparent;color:#8a5a18;font-size:14px">复制建议</button>
   <p id="feedbackNote" style="margin:10px 0 0;font-size:12.5px;color:#8a5a18"></p>
-  <button id="feedbackClose" type="button" style="margin-top:10px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(216,185,106,.8);background:transparent;color:#8a5a18">✕</button>
+  <button id="feedbackClose" type="button" aria-label="关闭" style="position:absolute;top:-52px;right:0;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,233,168,.8);background:rgba(46,18,62,.85);color:#ffe9a8;font-size:16px">✕</button>
  </div>
 </div>
 <script>
