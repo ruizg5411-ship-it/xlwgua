@@ -1,6 +1,7 @@
 import json,os,time
 from http.server import BaseHTTPRequestHandler,HTTPServer
 F='/var/www/xlwgua-data/wishes.json'
+RF='/var/www/xlwgua-data/referrals.json'
 os.makedirs(os.path.dirname(F),exist_ok=True)
 def load():
     try:return json.load(open(F))
@@ -11,8 +12,25 @@ class H(BaseHTTPRequestHandler):
         self.send_response(c);self.send_header('Content-Type','application/json; charset=utf-8');self.send_header('Content-Length',str(len(b)));self.end_headers();self.wfile.write(b)
     def do_GET(self):
         if self.path.startswith('/api/wishes'):self.sendj({'wishes':load()[-200:]})
+        elif self.path.startswith('/api/referral'):
+            from urllib.parse import urlparse,parse_qs
+            uid=parse_qs(urlparse(self.path).query).get('uid',[''])[0][:32]
+            try:refs=json.load(open(RF))
+            except:refs={}
+            self.sendj({'count':len(refs.get(uid,[]))})
         else:self.sendj({'error':'not found'},404)
     def do_POST(self):
+        if self.path.startswith('/api/referral'):
+            try:
+                d=json.loads(self.rfile.read(int(self.headers.get('Content-Length',0))))
+                ref=str(d.get('ref',''))[:32];vis=str(d.get('visitor',''))[:32]
+                if not ref or not vis or ref==vis:return self.sendj({'ok':False},400)
+                try:refs=json.load(open(RF))
+                except:refs={}
+                lst=refs.setdefault(ref,[])
+                if vis not in lst:lst.append(vis);json.dump(refs,open(RF,'w'))
+                return self.sendj({'ok':True,'count':len(lst)})
+            except Exception as e:return self.sendj({'error':str(e)},500)
         if not self.path.startswith('/api/wishes'):return self.sendj({'error':'not found'},404)
         try:
             d=json.loads(self.rfile.read(int(self.headers.get('Content-Length',0))))

@@ -7667,6 +7667,7 @@ document.getElementById('pfClose').onclick=function(){document.getElementById('p
    </div>
    <button id="mmSave" type="button" style="width:100%;margin-top:14px;padding:14px;border:0;border-radius:999px;background:rgba(243,212,138,.55);color:#8a5a18;font-weight:500;font-size:16px;letter-spacing:.24em">保存</button>
   </div>
+  <button id="btnInviteShare" type="button" style="display:block;margin:14px auto 0;padding:12px 26px;border:0;border-radius:999px;background:#c0392b;color:#ffe9b8;font-size:15px;letter-spacing:.12em">无限分享 · 拉1人多1次</button>
   <button id="memberClose" type="button" aria-label="关闭" style="margin-top:16px;width:42px;height:42px;border-radius:50%;border:0;background:#fff8e1;color:#8a5a18;font-size:16px">✕</button>
  </div>
 </div>
@@ -7675,6 +7676,9 @@ document.getElementById('pfClose').onclick=function(){document.getElementById('p
  function today(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
  function usage(){try{var u=JSON.parse(localStorage.getItem('q11_usage')||'{}');if(u.date!==today())u={date:today(),gua:0,persons:[],match:u.match||0};return u;}catch(e){return{date:today(),gua:0,persons:[],match:0};}}
  function save(u){try{localStorage.setItem('q11_usage',JSON.stringify(u));}catch(e){}}
+ window.q11Bonus=function(){try{return +localStorage.getItem('q11_bonus')||0;}catch(e){return 0;}};
+ function useBonus(){try{var b=q11Bonus();if(b>0){localStorage.setItem('q11_bonus',b-1);return true;}}catch(e){}return false;}
+ window.q11UseBonus=useBonus;
  window.q11IsMember=function(){try{return window.Q11_TEST||(+localStorage.getItem('q11_member_until')||0)>Date.now();}catch(e){return false;}};
  var m=document.getElementById('memberModal');
  window.q11ShowMember=function(msg){document.getElementById('memberMsg').textContent=msg||'会员全部功能无限用。';m.style.display='flex';};
@@ -7711,7 +7715,7 @@ document.getElementById('pfClose').onclick=function(){document.getElementById('p
  if(_enterMode){window.enterMode=function(mode){
    if((mode==='coin'||mode==='number')&&!q11IsMember()){
      var u=usage();
-     if(u.gua>=3){q11ShowMember('今天 3 卦已用完。开会员无限问，或明天再来。');return;}
+     if(u.gua>=3&&!useBonus()){q11ShowMember('今天 3 卦已用完。无限分享拉朋友进来，每拉进 1 人多 1 次；或开会员无限问。');return;}
    }
    return _enterMode.apply(this,arguments);
  };}
@@ -7721,7 +7725,7 @@ document.getElementById('pfClose').onclick=function(){document.getElementById('p
    if(!q11IsMember()){
      var key=document.getElementById('zwDate').value||[document.getElementById('zwLYear').value,document.getElementById('zwLMonth').value,document.getElementById('zwLDay').value].join('-');
      var u=usage();
-     if(key&&u.persons.indexOf(key)<0&&u.persons.length>=2){q11ShowMember('今天已看 2 个人的盘。开会员不限人数，或明天再来。');return;}
+     if(key&&u.persons.indexOf(key)<0&&u.persons.length>=2&&!useBonus()){q11ShowMember('今天已看 2 个人的盘。无限分享拉朋友进来，每拉进 1 人多 1 次；或开会员不限人数。');return;}
      var r=_zwGo.apply(this,arguments);
      if(key&&window.zwChart){u=usage();if(u.persons.indexOf(key)<0){u.persons.push(key);save(u);}}
      return r;
@@ -7732,7 +7736,7 @@ document.getElementById('pfClose').onclick=function(){document.getElementById('p
  window.q11MatchGate=function(){
    if(q11IsMember())return true;
    var u=usage();
-   if(u.match>=1){q11ShowMember('合盘免费 1 次已用完。开会员合盘不限。');return false;}
+   if(u.match>=1&&!useBonus()){q11ShowMember('合盘免费 1 次已用完。无限分享拉朋友进来，每拉进 1 人多 1 次；或开会员合盘不限。');return false;}
    u.match++;save(u);return true;
  };
 })();
@@ -7944,6 +7948,27 @@ addEventListener('resize',function(){if(renderer){camera.aspect=innerWidth/inner
   document.querySelectorAll('#profileModal').forEach(function(m){m.style.display='none';});};});
  document.querySelectorAll('#pfClose').forEach(function(b){b.onclick=function(){
   document.querySelectorAll('#profileModal').forEach(function(m){m.style.display='none';});};});
+})();
+</script>
+<script>
+(function(){
+ function uid(){var u=localStorage.getItem('q11_uid');if(!u){u=Math.random().toString(36).slice(2,10);localStorage.setItem('q11_uid',u);}return u;}
+ var ref=new URLSearchParams(location.search).get('ref');
+ if(ref&&ref!==uid()&&!localStorage.getItem('q11_ref_done')){
+  localStorage.setItem('q11_ref_done','1');
+  fetch('/api/referral',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref:ref,visitor:uid()})}).catch(function(){});
+ }
+ fetch('/api/referral?uid='+uid()).then(function(r){return r.json();}).then(function(d){
+  var seen=+localStorage.getItem('q11_ref_seen')||0,count=d.count||0;
+  if(count>seen){localStorage.setItem('q11_bonus',(+localStorage.getItem('q11_bonus')||0)+(count-seen));localStorage.setItem('q11_ref_seen',count);}
+ }).catch(function(){});
+ var b=document.getElementById('btnInviteShare');
+ if(b)b.onclick=function(){
+  var link=location.origin+'/?ref='+uid();
+  var text='玄灵问卦 · 紫微斗数，心有所问，卦有所答。'+link;
+  if(navigator.share){navigator.share({title:'玄灵问卦',text:text,url:link}).catch(function(){});}
+  else if(navigator.clipboard){navigator.clipboard.writeText(text);b.textContent='链接已复制，发给朋友吧';setTimeout(function(){b.textContent='无限分享 · 拉1人多1次';},2000);}
+ };
 })();
 </script>
 </body>
