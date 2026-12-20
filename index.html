@@ -7301,7 +7301,7 @@ for(let item of ['.zwLead','.zwModeTabs','.zwWrap>.funcNote'])box.append(documen
 })();
 </script>
 
-<button id="btnMember" type="button" aria-label="会员" title="会员" style="position:fixed;left:calc(50% - 56px);bottom:calc(14px + env(safe-area-inset-bottom));z-index:990;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,217,138,.75);background:#3a1a4e;color:#f7d98d;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 18h18l-1.6-8.2-4.9 3.6L12 6l-2.5 7.4-4.9-3.6L3 18zm0 2h18v1.6H3V20z"/></svg></button>
+<button id="btnMember" type="button" aria-label="我的" title="我的" style="position:fixed;left:calc(50% - 56px);bottom:calc(14px + env(safe-area-inset-bottom));z-index:990;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,217,138,.75);background:#3a1a4e;color:#f7d98d;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5z"/></svg></button>
 <div id="memberModal" style="display:none;position:fixed;inset:0;z-index:1002;background:rgba(20,4,17,.55);align-items:center;justify-content:center;padding:18px;box-sizing:border-box">
  <div style="position:relative;width:min(88vw,360px);background:#fff8e1;border-radius:20px;padding:24px 22px;text-align:center;box-sizing:border-box">
   <p id="memberMsg" style="display:none"></p>
@@ -7309,6 +7309,16 @@ for(let item of ['.zwLead','.zwModeTabs','.zwWrap>.funcNote'])box.append(documen
   <p style="margin:0 0 16px;font-size:13px;line-height:1.8;color:#8a5a18">问卦不限次数 · 合盘不限 · 紫微八字不限人数</p>
   <button id="memberBuy" type="button" style="width:100%;padding:13px;border:0;border-radius:999px;background:#eac26a;color:#4a0c2e;font-size:16px;font-weight:700;letter-spacing:.18em">开通会员</button>
   <p id="memberNote" style="margin:10px 0 0;font-size:12.5px;color:#8a5a18"></p>
+  <div style="border-top:1px solid #e8d9ae;margin:18px 0 14px"></div>
+  <label style="display:block;text-align:center;font-size:13px;color:#8a5a18;margin-bottom:6px">名称</label>
+  <input id="mmName" type="text" maxlength="12" placeholder="好运加载中" style="width:100%;box-sizing:border-box;padding:11px;border:1px solid #e8d9ae;border-radius:12px;background:#fff;text-align:center;font-size:15px;color:#4a0c12">
+  <label style="display:block;text-align:center;font-size:13px;color:#8a5a18;margin:12px 0 6px">出生日期</label>
+  <div style="display:flex;gap:8px">
+    <select id="mmY" style="flex:1.3;padding:11px 4px;border:1px solid #e8d9ae;border-radius:12px;background:#fff;font-size:15px;color:#4a0c12"></select>
+    <select id="mmM" style="flex:1;padding:11px 4px;border:1px solid #e8d9ae;border-radius:12px;background:#fff;font-size:15px;color:#4a0c12"></select>
+    <select id="mmD" style="flex:1;padding:11px 4px;border:1px solid #e8d9ae;border-radius:12px;background:#fff;font-size:15px;color:#4a0c12"></select>
+  </div>
+  <button id="mmSave" type="button" style="width:100%;margin-top:14px;padding:12px;border:0;border-radius:999px;background:#4a0c12;color:#ffe9a8;font-size:15px;letter-spacing:.18em">保存</button>
   <button id="memberClose" type="button" aria-label="关闭" style="position:absolute;bottom:-56px;left:50%;transform:translateX(-50%);width:42px;height:42px;border-radius:50%;border:0;background:#fff8e1;color:#8a5a18;font-size:16px">✕</button>
  </div>
 </div>
@@ -7328,6 +7338,24 @@ for(let item of ['.zwLead','.zwModeTabs','.zwWrap>.funcNote'])box.append(documen
    var addr=['ruizg5411','gmail.com'].join('@');
    location.href='mailto:'+addr+'?subject='+encodeURIComponent('玄灵问卦 · 开通会员 9.9元/月')+'&body='+encodeURIComponent('我想开通会员（9.9元/月，无限用）。\n名称：'+name);
    document.getElementById('memberNote').textContent='支付开通中，已打开邮件，发送后站长帮你开通。';
+ };
+
+ /* 账号资料合入 */
+ var mmY=document.getElementById('mmY'),mmM=document.getElementById('mmM'),mmD=document.getElementById('mmD'),mmName=document.getElementById('mmName');
+ function mmFillDays(){var y=+mmY.value,m=+mmM.value,cur=+mmD.value||1,days=new Date(y,m,0).getDate();mmD.innerHTML='';for(var d=1;d<=days;d++)mmD.add(new Option(d+'日',d));mmD.value=Math.min(cur,days);}
+ (function(){var now=new Date().getFullYear();for(var y=now;y>=1930;y--)mmY.add(new Option(y+'年',y));for(var m=1;m<=12;m++)mmM.add(new Option(m+'月',m));
+  var birth='';try{birth=localStorage.getItem('q11_birth')||'';mmName.value=localStorage.getItem('q11_account')||'';}catch(e){}
+  var p=birth.split('-').map(Number);
+  mmY.value=p[0]||1990;mmM.value=p[1]||1;mmFillDays();mmD.value=p[2]||1;
+  mmY.onchange=mmM.onchange=mmFillDays;
+ })();
+ document.getElementById('mmSave').onclick=function(){
+   var name=mmName.value.trim(),birth=mmY.value+'-'+String(mmM.value).padStart(2,'0')+'-'+String(mmD.value).padStart(2,'0');
+   try{if(name)localStorage.setItem('q11_account',name);localStorage.setItem('q11_birth',birth);}catch(e){}
+   var pf=document.getElementById('pfName');if(pf&&name)pf.value=name;
+   var pb=document.getElementById('pfBirth');if(pb)pb.value=birth;
+   if(window.syncDateSelects)syncDateSelects();
+   this.textContent='已保存';var b=this;setTimeout(function(){b.textContent='保存';},1200);
  };
  /* 问卦每天总共3卦 */
  var _enterMode=window.enterMode;
