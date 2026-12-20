@@ -7959,11 +7959,8 @@ addEventListener('resize',function(){if(renderer){camera.aspect=innerWidth/inner
     document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();copied();
    }catch(e){b.textContent=link;}
   }
-  try{
-   if(navigator.share){navigator.share({title:'玄灵问卦',text:'玄灵问卦 · 紫微斗数，心有所问，卦有所答。',url:link}).catch(function(e){if(!e||e.name!=='AbortError')copyFallback();});}
-   else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(copied).catch(copyFallback);}
-   else copyFallback();
-  }catch(e){copyFallback();}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(copied).catch(copyFallback);}
+  else copyFallback();
  };
 })();
 </script>
