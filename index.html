@@ -1382,7 +1382,12 @@ body[data-state=ask] .cornerBtn,#ziwei .zwBack{min-height:44px}
  body[data-state=ask] #askPanel .catRow{margin:10px 0}
 }
 @media(prefers-reduced-motion:reduce){#gate .screen744 *{transition:none!important;animation:none!important}}
-</style><script>var _hmt=_hmt||[];(function(){var hm=document.createElement("script");hm.src="https://hm.baidu.com/hm.js?fef5de7d2577ee52b978017a675c30c9";document.head.appendChild(hm)})();window.Q11_AI="https://inherent-limpet-d3fgvoix6d53c796-1305609458.ap-shanghai.app.tcloudbase.com/ai-reading";</script><style>html,body{background:#2e123e!important}</style><style>#pfCalMark{display:none!important}#shareImg{border-radius:20px;overflow:hidden}</style></head>
+</style><script>var _hmt=_hmt||[];(function(){var hm=document.createElement("script");hm.src="https://hm.baidu.com/hm.js?fef5de7d2577ee52b978017a675c30c9";document.head.appendChild(hm)})();window.Q11_AI="https://inherent-limpet-d3fgvoix6d53c796-1305609458.ap-shanghai.app.tcloudbase.com/ai-reading";</script><style>html,body{background:#2e123e!important}</style><style>#pfCalMark{display:none!important}#shareImg{border-radius:20px;overflow:hidden}
+.zwModeTabs button{font-size:15px!important;letter-spacing:.12em!important;text-indent:.12em!important;padding:0 4px}
+.dateRow{display:flex;gap:8px}.dateRow select{flex:1;min-width:0}
+.quickRow{display:flex;gap:8px;margin-top:14px}.quickRow button{flex:1;min-height:48px;border-radius:999px;border:1px solid #ffd98a;background:linear-gradient(180deg,#ffe9a8,#e8b45a);color:#3d0f2e;font-size:15px;font-weight:700;letter-spacing:.08em}
+.quickRow button.alt{background:rgba(24,6,36,.5);color:#f3d9ff;border-color:rgba(232,190,255,.55)}
+</style></head>
 <body data-state="gate">
 <div id="scene" aria-label="3D 八卦盘场景：选起卦方式时可直接转动八卦盘进入数字起卦、点铜钱翻转进入铜钱起卦，也可点护守签或按钮；数字起卦转盘时可拨盘、松手减速停到数字；拖动空白处旋转视角，双指缩放"></div>
 <div class="sr-only" id="srStatus" role="status" aria-live="polite"></div>
@@ -1465,16 +1470,18 @@ body[data-state=ask] .cornerBtn,#ziwei .zwBack{min-height:44px}
     <div class="zwModeTabs" role="group" aria-label="紫微或八字">
       <button type="button" id="zwModeZiwei" class="on" aria-pressed="true">紫微斗数</button>
       <button type="button" id="zwModeBazi" aria-pressed="false">八字排盘</button>
+      <button type="button" id="zwModeMatch" aria-pressed="false">双人合盘</button>
     </div>
-    <p class="funcNote">紫微看人生地图和人际关系 · 八字看五行能量和运势节律</p>
+    <p class="funcNote">紫微看人生地图 · 八字看五行能量 · 合盘和朋友拼一拼</p>
     <div class="zwCard" id="zwFormCard">
       <div class="zwSeg" role="group" aria-label="历法">
         <button type="button" id="zwCalSolar" class="on" aria-pressed="true">公历</button>
         <button type="button" id="zwCalLunar" aria-pressed="false">农历</button>
       </div>
       <div class="zwField" id="zwSolarField">
-        <label for="zwDate">出生日期（公历）</label>
-        <input id="zwDate" type="date" min="1900-01-31" max="2100-12-31">
+        <label>出生日期（公历）· 年月日分开选</label>
+        <div class="dateRow"><select id="zwY" aria-label="出生年"></select><select id="zwM" aria-label="出生月"></select><select id="zwD" aria-label="出生日"></select></div>
+        <input id="zwDate" type="hidden">
       </div>
       <div class="zwLunarRow" id="zwLunarFields" style="display:none">
         <div class="zwField"><label for="zwLYear">农历年</label>
@@ -1516,6 +1523,7 @@ body[data-state=ask] .cornerBtn,#ziwei .zwBack{min-height:44px}
         <p class="zwBirth" id="zwBirth"></p>
         <div id="zwStarCard"></div>
         <p class="zwOne" id="zwOne"></p>
+        <div class="quickRow"><button type="button" id="btnTopBazi">看八字排盘</button><button type="button" id="btnTopMatch" class="alt">双人合盘</button></div>
       </div>
       <div class="zwTabs" role="group" aria-label="盘别切换">
         <button type="button" data-zwtab="natal" class="on" aria-pressed="true">先天</button>
@@ -1574,6 +1582,7 @@ body[data-state=ask] .cornerBtn,#ziwei .zwBack{min-height:44px}
       <p class="zwFootNote">命盘按传统安星诀排：安命身宫、定五行局、布十四主星与四化。<br>解读是参考，日子还是自己过。</p>
     </div>
     <div id="bzResult">
+      <div class="bzCard" style="padding:12px 16px"><div class="quickRow" style="margin-top:0"><button type="button" id="btnTopZiwei">看紫微命盘</button><button type="button" id="btnTopMatch2" class="alt">双人合盘</button></div></div>
       <div class="bzCard" id="bzPillarCard">
         <h3>四 柱</h3>
         <div class="bzTable" id="bzTable"></div>
@@ -1609,8 +1618,9 @@ body[data-state=ask] .cornerBtn,#ziwei .zwBack{min-height:44px}
           <button type="button" id="matchRelLove" class="on" aria-pressed="true">姻缘</button>
           <button type="button" id="matchRelFriend" aria-pressed="false">兄弟朋友</button>
         </div>
-        <div class="zwField"><label for="matchDate">对方出生日期（公历）</label>
-          <input id="matchDate" type="date" min="1900-01-31" max="2100-12-31"></div>
+        <div class="zwField"><label>对方出生日期（公历）· 年月日分开选</label>
+          <div class="dateRow"><select id="matchY" aria-label="对方出生年"></select><select id="matchM" aria-label="对方出生月"></select><select id="matchD" aria-label="对方出生日"></select></div>
+          <input id="matchDate" type="hidden"></div>
         <div class="zwField"><label for="matchHour">对方出生时辰</label>
           <select id="matchHour">
             <option value="">选时辰</option>
@@ -3992,7 +4002,33 @@ function renderSituation(){
   if(btn)btn.textContent="结合情况再解读";
 }
 
-function aiReading(tier,ben,bian,prim,done){if(done)done(null)}
+var AI_READING_URL="https://inherent-limpet-d3fgvoix6d53c796-1305609458.ap-shanghai.app.tcloudbase.com/ai-reading";
+function aiReading(tier,ben,bian,prim,done){
+  if(!window.fetch||!result)return;
+  var myResult=result;
+  var dongIdx=prim?prim.idx:(moving.length?moving[0]:0);
+  var dongBen=prim&&prim.inBian&&bian?bian:ben;
+  var payload={question:result.question,category:category,tier:tier,
+    situation:((situation&&situation.own)||"").slice(0,500),anchor:(result.concl||"").slice(0,60),
+    hexagram:{ben:ben.full,benCi:ben.guaci,
+      dongYao:yaoLabel(dongIdx,(prim&&prim.inBian?result.changed:lines)[dongIdx]),
+      yaoCi:(YAO_CI[dongBen.full]||[])[dongIdx]||ben.guaci,
+      bian:(bian||ben).full,bianCi:(bian||ben).guaci}};
+  var ctrl=window.AbortController?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort();},8000):null;
+  fetch(AI_READING_URL,{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(payload),signal:ctrl?ctrl.signal:undefined})
+   .then(function(r){return r.json();})
+   .then(function(j){
+     if(timer)clearTimeout(timer);
+     if(result!==myResult)return;
+     if(!j||!j.ok||!j.text){if(done)done(null);return;}
+     if(done){done(j.text);return;}
+     var el=$("conclusion");if(el)el.textContent=j.text;
+     var tag=$("aiTag");if(tag)tag.textContent=(myResult.godName||"老君")+"结合你的问题解卦";
+     myResult.concl=j.text;myResult.total=j.text;
+   }).catch(function(){if(timer)clearTimeout(timer);if(done&&result===myResult)done(null);});
+}
 function aiMidReading(){
   if(!result)return;
   var bub=$("laojunBubble");if(bub)bub.textContent="稍等，我捋着胡子看卦象，正在给你解卦…";
@@ -6742,10 +6778,10 @@ zwGo=function(){
   var hourName=ZW_BRANCHES.charAt(hourBranch)+"时"+(lateZi?"（晚子·换日）":hourBranch===0?"（早子）":"");
   if(zwCal==="solar"){
     var v=$("zwDate").value;
-    if(!v){fail("先填出生日期。","zwDate");return;}
+    if(!v){fail("先选出生年月日。","zwY");return;}
     var p=v.split("-").map(Number); solar={y:p[0],m:p[1],d:p[2]};
     lunar=solarToLunar(p[0],p[1],p[2]);
-    if(!lunar){fail("这个日期不在可排范围（1900–2100），检查一下。","zwDate");return;}
+    if(!lunar){fail("这个日期不对，检查一下年月日。","zwY");return;}
     birthText="公历 "+p[0]+" 年 "+p[1]+" 月 "+p[2]+" 日 · 农历 "+lunar.year+" 年 "+
       (lunar.leap?"闰":"")+lunar.month+" 月 "+lunar.day+" 日 "+hourName+" · "+zwGender;
   }else{
@@ -6816,7 +6852,7 @@ function matchCompute(){
   matchError("");
   if(!zwChart||!bzChart){matchError("先排你自己的盘，再拼对方。");return;}
   var v=$("matchDate").value, hv=$("matchHour").value;
-  if(!v){matchError("先填对方出生日期。");$("matchDate").focus();return;}
+  if(!v){matchError("先填对方出生日期。");$("matchY").focus();return;}
   if(hv===""){matchError("先选对方出生时辰。");$("matchHour").focus();return;}
   var p=v.split("-").map(Number), hour=parseInt(hv,10), lateZi=(hour===12), hb=lateZi?0:hour;
   var lunar=solarToLunar(p[0],p[1],p[2]);
@@ -6912,6 +6948,40 @@ function buildMatchShare(){
   g.fillText("×",550,250);
   return c;
 }
+
+/* 年月日分开快选 + 顶部功能入口 */
+function fillDateSelects(yId,mId,dId,hiddenId){
+  var y=$(yId),m=$(mId),d=$(dId),h=$(hiddenId); if(!y||!m||!d||!h)return;
+  var nowY=new Date().getFullYear(), html='<option value="">年</option>';
+  for(var yy=nowY;yy>=1930;yy--)html+='<option value="'+yy+'">'+yy+'年</option>';
+  y.innerHTML=html;
+  html='<option value="">月</option>'; for(var mm=1;mm<=12;mm++)html+='<option value="'+mm+'">'+mm+'月</option>'; m.innerHTML=html;
+  function fillDays(){
+    var cur=d.value, max=31;
+    if(y.value&&m.value)max=new Date(+y.value,+m.value,0).getDate();
+    var hh='<option value="">日</option>';
+    for(var dd=1;dd<=max;dd++)hh+='<option value="'+dd+'">'+dd+'日</option>';
+    d.innerHTML=hh; if(cur&&+cur<=max)d.value=cur;
+  }
+  function sync(){
+    fillDays();
+    h.value=(y.value&&m.value&&d.value)?y.value+'-'+String(m.value).padStart(2,'0')+'-'+String(d.value).padStart(2,'0'):'';
+  }
+  [y,m,d].forEach(function(el){el.addEventListener('change',sync);});
+  fillDays();
+  if(h.value){var p=h.value.split('-'); if(p.length===3){y.value=p[0];m.value=String(+p[1]);fillDays();d.value=String(+p[2]);sync();}}
+}
+fillDateSelects('zwY','zwM','zwD','zwDate');
+fillDateSelects('matchY','matchM','matchD','matchDate');
+function openMatchFromTop(){
+  if(!zwChart||!bzChart){zwError('先填出生资料点「排命盘」，排好就能合盘。');$('zwFormCard').scrollIntoView({behavior:'auto',block:'start'});return;}
+  matchOpen();
+}
+$('zwModeMatch').addEventListener('click',openMatchFromTop);
+$('btnTopMatch').addEventListener('click',openMatchFromTop);
+$('btnTopMatch2').addEventListener('click',openMatchFromTop);
+$('btnTopBazi').addEventListener('click',function(){zwSetMode('bazi');window.scrollTo(0,0);});
+$('btnTopZiwei').addEventListener('click',function(){zwSetMode('ziwei');window.scrollTo(0,0);});
 $("matchRelLove").addEventListener("click",function(){matchSetRel("姻缘");});
 $("matchRelFriend").addEventListener("click",function(){matchSetRel("兄弟朋友");});
 $("matchMale").addEventListener("click",function(){matchSetGender("男");});
@@ -6971,7 +7041,7 @@ $("btnMatchShare").addEventListener("click",function(){
  hot.onclick=function(){var g=document.getElementById('gate');if(!g||g.offsetParent===null&&getComputedStyle(g).display==='none')return;if(g.getBoundingClientRect().height===0)return;if(!localStorage.getItem('q11_account')&&!window.Q11_TEST)return;
   var pm=document.getElementById('profileModal');
   document.getElementById('pfName').value=localStorage.getItem('q11_account')||'';
-  document.getElementById('pfBirth').value=localStorage.getItem('q11_birth')||'';
+  document.getElementById('pfBirth').value=localStorage.getItem('q11_birth')||'';if(window.__pfSyncFromHidden)window.__pfSyncFromHidden();
   pm.style.display='flex';};
  document.body.appendChild(hot);
  if(!localStorage.getItem('q11_account')){
@@ -6983,7 +7053,7 @@ $("btnMatchShare").addEventListener("click",function(){
  <div style="width:min(84vw,320px);background:rgba(255,248,225,.85);border-radius:20px;padding:24px 22px;text-align:center">
   <h3 style="margin:0 0 16px;color:#4a0c12">账号资料</h3>
   <div style="text-align:center;font-size:13px;color:#8a5a18;margin-bottom:2px">名称</div><input id="pfName" maxlength="12" placeholder="名称" style="width:100%;box-sizing:border-box;padding:12px;margin-bottom:12px;border:0;border-bottom:1px solid rgba(216,185,106,.6);background:transparent;text-align:center;font-size:16px;color:#7a4a20;outline:none">
-  <div style="text-align:center;font-size:13px;color:#8a5a18;margin-bottom:2px">出生日期（排紫微八字时自动带入）</div><div style="margin:6px 0"><button type="button" id="pfCalSolar" style="padding:4px 14px;border-radius:999px;border:1px solid #c9973f;background:#f3d48a;color:#7a4a20">公历</button> <button type="button" id="pfCalLunar" style="padding:4px 14px;border-radius:999px;border:1px solid #c9973f;background:transparent;color:#7a4a20">农历</button> <span id="pfCalMark" style="color:#8a5a18;font-size:13px"></span></div><input id="pfBirth" type="date" style="width:100%;box-sizing:border-box;padding:12px;margin-bottom:16px;border:0;border-bottom:1px solid rgba(216,185,106,.6);background:transparent;text-align:center;font-size:16px;color:#7a4a20;outline:none">
+  <div style="text-align:center;font-size:13px;color:#8a5a18;margin-bottom:2px">出生日期（排紫微八字时自动带入）</div><div style="margin:6px 0"><button type="button" id="pfCalSolar" style="padding:4px 14px;border-radius:999px;border:1px solid #c9973f;background:#f3d48a;color:#7a4a20">公历</button> <button type="button" id="pfCalLunar" style="padding:4px 14px;border-radius:999px;border:1px solid #c9973f;background:transparent;color:#7a4a20">农历</button> <span id="pfCalMark" style="color:#8a5a18;font-size:13px"></span></div><div style="display:flex;gap:6px;margin-bottom:16px"><select id="pfY" aria-label="出生年" style="flex:1.2;min-width:0;padding:11px 4px;border:1px solid rgba(216,185,106,.7);border-radius:10px;background:transparent;text-align:center;font-size:15px;color:#7a4a20"></select><select id="pfM" aria-label="出生月" style="flex:1;min-width:0;padding:11px 4px;border:1px solid rgba(216,185,106,.7);border-radius:10px;background:transparent;text-align:center;font-size:15px;color:#7a4a20"></select><select id="pfD" aria-label="出生日" style="flex:1;min-width:0;padding:11px 4px;border:1px solid rgba(216,185,106,.7);border-radius:10px;background:transparent;text-align:center;font-size:15px;color:#7a4a20"></select></div><input id="pfBirth" type="hidden">
   <button id="pfSave" type="button" style="width:100%;padding:13px;border:0;border-radius:999px;background:rgba(243,212,138,.65);color:#8a5a18;font-size:16px;letter-spacing:.2em">保存</button>
   <button id="pfClose" type="button" style="margin-top:14px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(216,185,106,.8);background:transparent;color:#8a5a18">✕</button>
  </div>
@@ -6998,6 +7068,17 @@ function pfCalUI(){document.getElementById('pfCalSolar').style.background=pfCal=
 document.getElementById('pfCalSolar').onclick=function(){pfCal='solar';pfCalUI();};
 document.getElementById('pfCalLunar').onclick=function(){pfCal='lunar';pfCalUI();};
 document.getElementById('pfBirth').onchange=pfCalUI;pfCalUI();
+
+(function(){var y=document.getElementById('pfY'),m=document.getElementById('pfM'),d=document.getElementById('pfD'),h=document.getElementById('pfBirth');
+var nowY=new Date().getFullYear(),hh='<option value="">年</option>';
+for(var yy=nowY;yy>=1930;yy--)hh+='<option value="'+yy+'">'+yy+'年</option>';y.innerHTML=hh;
+hh='<option value="">月</option>';for(var mm=1;mm<=12;mm++)hh+='<option value="'+mm+'">'+mm+'月</option>';m.innerHTML=hh;
+function days(){var cur=d.value,max=(y.value&&m.value)?new Date(+y.value,+m.value,0).getDate():31,hh='<option value="">日</option>';
+for(var dd=1;dd<=max;dd++)hh+='<option value="'+dd+'">'+dd+'日</option>';d.innerHTML=hh;if(cur&&+cur<=max)d.value=cur;}
+function sync(){days();h.value=(y.value&&m.value&&d.value)?y.value+'-'+String(m.value).padStart(2,'0')+'-'+String(d.value).padStart(2,'0'):'';pfCalUI();}
+[y,m,d].forEach(function(el){el.addEventListener('change',sync);});
+window.__pfSyncFromHidden=function(){var v=localStorage.getItem('q11_birth')||'';h.value=v;if(v){var p=v.split('-');y.value=p[0];m.value=String(+p[1]);days();d.value=String(+p[2]);}sync();};
+days();window.__pfSyncFromHidden();})();
 document.getElementById('pfClose').onclick=function(){document.getElementById('profileModal').style.display='none';};
 </script>
 <style id="ui744">#gate .screen744{&{--ink:#f7d98d;--chalk:#fff0cf;--orb:clamp(250px,min(29vw,42vh),380px);--logo:clamp(206px,21vw,302px);isolation:isolate; min-height:100dvh;display:grid;place-items:center;position:relative;overflow:hidden;
