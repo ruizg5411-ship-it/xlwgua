@@ -1347,7 +1347,7 @@ document.addEventListener('DOMContentLoaded',function(){
   #gateGua{top:0;height:50%}
   #gateZiwei{bottom:0;height:50%}
 </style>
-<style>@font-face{font-family:Xingshu;src:url("assets/ma-shan-zheng.woff2") format("woff2");font-display:swap}@font-face{font-family:WishScript;src:url("assets/wish-font.woff2") format("woff2");font-display:swap}#wishPage,#wishPage button,#wishPage input,#wishPage textarea{font-family:WishScript,"STKaiti","KaiTi","Songti SC",serif!important}</style>
+<style>@font-face{font-family:Xingshu;src:url("assets/ma-shan-zheng.woff2") format("woff2");font-display:swap}</style>
 <style>
 #gate .screen744 .entry:focus-visible,#gate .screen744 .account:focus-visible{outline:2px solid #fff0cf;outline-offset:2px}
 @media(max-width:899px) and (max-height:500px) and (orientation:landscape){
@@ -8066,19 +8066,22 @@ for(let item of ['.zwLead','.zwModeTabs','.zwWrap>.funcNote'])box.append(documen
 }
 #wishPage {
   --wine:#711529;--ink:#561a22;--paper:#fff1d0;--gold:#ffe2a1;
-  --script:Xingshu,"Ma Shan Zheng","STKaiti","KaiTi","Songti SC",serif;
+  --script:var(--song);
   --song:"Songti SC","STSong","Noto Serif SC","SimSun",serif;
   position:fixed;inset:0;isolation:isolate;display:none;overflow:hidden;
-  z-index:1003;background:#27394f;color:var(--paper);font:15px/1.6 var(--song);
+  z-index:1003;background:var(--wish-end);color:var(--paper);font:15px/1.6 var(--song);
   user-select:none;-webkit-user-select:none;touch-action:pan-y;overscroll-behavior:none;
 }
+/* Leave the uncovered part of a short viewport the same color as the water. */
+html[data-wish-open]{--wish-end:#0f1827}
+html[data-wish-open]:root,html[data-wish-open] body{background:var(--wish-end)!important}
+html[data-wish-open] :is(#gate,#scene,#btnMember,#btnFeedback){visibility:hidden!important;opacity:0!important;pointer-events:none!important}
 #wishPage *{box-sizing:border-box;text-shadow:none;box-shadow:none}
 #wishPage [hidden]{display:none!important}
 #wishPage button{cursor:pointer;flex-direction:row;touch-action:manipulation;color:inherit;appearance:none;margin:0;font-family:inherit;line-height:1.2;-webkit-tap-highlight-color:transparent}
 #wishPage button:focus-visible,#wishCanvas:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
 #wishPage .wSilk button:focus-visible{outline-color:var(--wine)}
 #wishCanvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;touch-action:none;cursor:grab;transform:none!important;mask-image:none!important;-webkit-mask-image:none!important}
-#wishPage.wZoom #wishCanvas{cursor:move}
 #wishCanvas:active{cursor:grabbing}
 #wishPage #wishReset{display:flex;position:absolute;align-items:center;justify-content:center;gap:5px;left:max(16px,env(safe-area-inset-left));top:calc(17px + env(safe-area-inset-top));z-index:3;min-height:43px;padding:0 16px 0 13px;color:var(--paper);background:#27394f;border:0;border-radius:24px;font:15px var(--song)}
 #wishPage.wZoom #wishHint{display:inline-block;border-radius:18px;padding:6px 12px;background:#27394f;color:var(--paper);margin:0}
@@ -8090,7 +8093,7 @@ for(let item of ['.zwLead','.zwModeTabs','.zwWrap>.funcNote'])box.append(documen
 #wishPage .wFoot{position:absolute;left:0;right:0;bottom:calc(clamp(15px,3vh,32px) + env(safe-area-inset-bottom,0px));text-align:center;pointer-events:none;z-index:2}
 #wishPage .wFoot button{pointer-events:auto}
 #wishPage .wButton{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:49px;min-width:184px;padding:10px 28px 11px;background:var(--gold);border:0;border-radius:25px;color:var(--wine);font:400 22px/1.2 var(--script);letter-spacing:.11em;text-indent:.1em}
-#wishPage #wishWrite{color:#b41421}
+#wishPage #wishWrite{color:#b41421;min-width:150px;min-height:40px;padding:7px 22px 8px;font-size:17px;border-radius:20px}
 #wishPage .wButton:disabled{background:#ac6b63;cursor:wait}
 #wishPage .wButton:active:not(:disabled){background:#ffd07d}
 #wishHint{font-size:13px;letter-spacing:.1em;line-height:1.5;margin:13px auto 0;color:#fff4dc;pointer-events:none}
@@ -8102,7 +8105,7 @@ for(let item of ['.zwLead','.zwModeTabs','.zwWrap>.funcNote'])box.append(documen
 #wishPage .wSilk .wClose{position:absolute;right:6px;top:7px;width:42px;height:42px;color:var(--wine);background:transparent}
 #wishPage .wSilk .wNote{color:#814438;font-size:13px;line-height:1.55;margin:7px 0 18px}
 #wishPage .wSilk label{display:block;margin:0 0 14px;text-align:left;font-size:15px;color:#651d21;letter-spacing:.075em}
-#wishPage .wCount{float:right;color:#855142;font:13px/1.7 system-ui,sans-serif;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+#wishPage .wCount{float:right;color:#855142;font:13px/1.7 var(--song);letter-spacing:.02em;font-variant-numeric:tabular-nums}
 #wishPage .wSilk input,#wishPage .wSilk textarea{font:16px/1.6 var(--song);padding:10px 12px;margin:5px 0 0;display:block;width:100%;background:#fffcf2;border:1px solid #d8b284;color:var(--ink);outline:none;resize:none;border-radius:9px;appearance:none;-webkit-user-select:text;user-select:text;touch-action:manipulation}
 #wishPage .wSilk :is(input,textarea)::placeholder{color:#986757;opacity:1}
 #wishPage .wSilk :is(input,textarea):focus{border-color:#9e2432;outline:1px solid #9e2432;outline-offset:-1px}
@@ -8114,8 +8117,8 @@ for(let item of ['.zwLead','.zwModeTabs','.zwWrap>.funcNote'])box.append(documen
 #wishPage #wishReadText{font:400 22px/1.8 var(--song);margin:22px auto 16px;white-space:pre-wrap;overflow-wrap:anywhere;text-wrap:balance;line-break:strict;letter-spacing:.075em;color:var(--ink)}
 #wishPage #wishReadName{color:#844038;font-size:16px;letter-spacing:.12em;overflow-wrap:anywhere}
 #wishPage .wPager{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:22px}
-#wishPage .wPager button{width:44px;height:44px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:#f8deb0;color:var(--wine);font:24px/1 system-ui,sans-serif}
-#wishPage .wPager span{font:14px/1.3 system-ui,sans-serif;min-width:60px;color:var(--ink);letter-spacing:.07em;font-variant-numeric:tabular-nums}
+#wishPage .wPager button{width:44px;height:44px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:#f8deb0;color:var(--wine);font:24px/1 var(--song)}
+#wishPage .wPager span{font:14px/1.3 var(--song);min-width:60px;color:var(--ink);letter-spacing:.07em;font-variant-numeric:tabular-nums}
 #wishPage .wScreenReader{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 #wishPage .wScreenReader:focus{clip-path:none;width:auto;height:auto;left:12px;top:20%;padding:12px;background:var(--wine);z-index:4}
 
@@ -8281,7 +8284,7 @@ for(let item of ['.zwLead','.zwModeTabs','.zwWrap>.funcNote'])box.append(documen
   </div>
 </div>
 <script>
-/* Q11 · 747 v11 · 流萤许愿树 */
+/* Q11 · 747 v12 · 流萤许愿树 */
 (function(){
 'use strict';
 // A wish drawing consists only of bounded strokes, never markup or external image data.
@@ -9147,6 +9150,7 @@ function makeGrove(T, canvas) {
   }
   const knotGold=rgb(0xffdb73),knotDark=rgb(0x8a3312),knotRed=rgb(0xf3240e),knotLow=rgb(0x8e0a13);
   const blessings=['福','安','愿','喜','顺','吉'];
+  const wishType=getComputedStyle(canvas).getPropertyValue('--song').trim();
   function silkTexture(){
     return tex(128*6,768,(x,w,h)=>{
       const rand=generator(674);
@@ -9160,7 +9164,7 @@ function makeGrove(T, canvas) {
         x.strokeStyle='#ffbc55';x.lineWidth=2.3;
         x.beginPath();x.moveTo(18,97);x.lineTo(64,38);x.lineTo(110,97);x.lineTo(64,157);x.closePath();x.stroke();
         x.save();x.translate(64,101);x.scale(1.1,.82);
-        x.fillStyle='#ffe48e';x.textAlign='center';x.textBaseline='middle';x.font='67px Xingshu, "Songti SC",serif';x.fillText(blessings[k],0,0);x.restore();
+        x.fillStyle='#ffe48e';x.textAlign='center';x.textBaseline='middle';x.font='bold 67px '+wishType;x.fillText(blessings[k],0,0);x.restore();
         x.strokeStyle='#ffd170';x.lineWidth=2;
         for(let j=0;j<3;j++){
           const y=185+j*25;
@@ -9171,9 +9175,6 @@ function makeGrove(T, canvas) {
     });
   }
   const silkMap=U(silkTexture()),printed=U(null),hasPrint=U(0);
-  const redrawGlyphs=()=>{
-    if(!closed){const old=silkMap.value;silkMap.value=silkTexture();old.dispose();resources.delete(old);wishesPool.cached.fill(-1);wishesPool.dirty=true;invalidate();}
-  };
   const lanterns=[];
   // Anchor the principal tassels on the outer limbs. Thin twin tails share a high fork.
   function hang(x,y,z,end,width,lean,lights=[],angle=0){
@@ -9303,14 +9304,12 @@ function makeGrove(T, canvas) {
       result=mix(result,piping,.91*hem);
       float id=floor(sInfo.z+.5);
       if(id<hasPrint){
-        vec3 base=mix(vec3(.932,.061,.098),vec3(.78,.029,.12),.82*smoothstep(.27,.52,abs(u-.51)));
+        vec3 base=mix(vec3(.793,.032,.082),vec3(.632,.014,.101),.82*smoothstep(.27,.52,abs(u-.51)));
         result=mix(base*shade*(.94+.097*front),piping,.91*hem);
         vec2 tile=vec2(mod(id,12.),floor(id/12.));
         vec2 at=(tile+vec2(.025+.95*u,.014+.972*t))/vec2(12.,3.);
-        vec4 glyph=texture2D(printed,vec2(at.x,1.-at.y),-.42);
-        float legible=1.-smoothstep(.064,.41,coverage);
-        vec3 gold=mix(vec3(1.,.78,.27),glyph.rgb,.43+.57*legible);
-        result=mix(result,gold*(.88+.10*front+.046*highlight),glyph.a*(.49+.51*legible));
+        vec4 glyph=texture2D(printed,vec2(at.x,1.-at.y),-.68);
+        result=mix(result,glyph.rgb,min(1.,glyph.a*1.16));
       }
       if(abs(sInfo.z-selected)<.1)result+=vec3(.52,.32,.08)*max(0.,1.-(uTime-firstLight)*.34);
       gl_FragColor=vec4(result,(sInfo.z+1.)/255.);
@@ -9659,6 +9658,8 @@ function makeGrove(T, canvas) {
         color+=light*(1.-.60*color);
         if(leaf>.5)color+=vec3(.018,.032,.041)*smoothstep(.78,1.,raw.g);
       }
+      // Screen space, independent of the camera crop. The last 4% matches --wish-end.
+      color=mix(vec3(15.,24.,39.)/255.,color,smoothstep(.04,.115,vUv.y));
       gl_FragColor=vec4(color,1.);
     }`,{},finish);
   function illuminate(){
@@ -9683,27 +9684,34 @@ function makeGrove(T, canvas) {
     const tie=ribbons[index],w=tileW,art=!!rec.ink;
     const h=clamp(w*1.09*tie.length/tie.width,425,1330);
     ctx.save();ctx.translate(index%tilesAcross*w,Math.floor(index/tilesAcross)*tileH);ctx.scale(1,tileH/h);
-    ctx.clearRect(0,0,w,h);ctx.beginPath();ctx.rect(7,9,w-14,h-18);ctx.clip();
+    ctx.clearRect(0,0,w,h);ctx.beginPath();ctx.rect(5,9,w-10,h-18);ctx.clip();
     // Right-to-left vertical columns. Center the inscription clear of the gold selvage.
-    const type='"WishScript","STKaiti","KaiTi","Songti SC","Noto Serif SC",serif';
+    function imprint(str,x,y,size,span){
+      ctx.strokeStyle='#5c0012';ctx.lineWidth=size*.146;
+      ctx.strokeText(str,x,y,span);
+      ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=size*.022;
+      ctx.strokeText(str,x,y,span);ctx.fillText(str,x,y,span);
+    }
+    ctx.lineJoin='round';
     ctx.textBaseline='middle';ctx.textAlign='center';
     const nameRows=h>650&&name.length<=4?1:3;
     const nameCols=Math.ceil(name.length/nameRows);
-    const nameSize=nameRows===1?42:clamp(77/max(2,min(3,name.length)),20,32);
+    const nameSize=nameRows===1?53:clamp(82/max(1,min(3,name.length)),22,49);
     const nameH=nameSize*nameCols,artH=art?54:0;
     const textBox=h*.855-33-nameH-artH-(art?16:0);
     let columns=1;
     while(columns<4&&text.length>1&&textBox/Math.ceil(text.length/columns)<69/(columns+1))columns++;
     const rows=Math.ceil(text.length/columns);
-    const sx=(w-24)/columns;
+    const sx=(w-16)/columns;
     const step=min(sx*1.39,textBox/max(1,rows));
-    const letter=min(sx*.96,step*.963);
-    let start=.05*h+max(0,(textBox-step*rows)*.47);
+    const letter=min(sx*1.015,step*.987);
+    // Use the clear lower stretch below the tied end and the canopy.
+    let start=.088*h+max(0,(textBox-step*rows)*.58);
     if(text.length){
-      ctx.fillStyle='#ffefb9';ctx.font='bold '+letter+'px '+type;
+      ctx.fillStyle='#fffdf2';ctx.font='bold '+letter+'px '+wishType;
       for(let col=0;col<columns;col++){
-        const line=text.slice(col*rows,(col+1)*rows),x=w-11-(col+.5)*sx;
-        for(let j=0;j<line.length;j++)ctx.fillText(line[j],x,start+step*(j+.51),sx);
+        const line=text.slice(col*rows,(col+1)*rows),x=w-8-(col+.5)*sx;
+        for(let j=0;j<line.length;j++)imprint(line[j],x,start+step*(j+.51),letter,sx);
       }
       start+=step*rows+4;
     }
@@ -9713,11 +9721,11 @@ function makeGrove(T, canvas) {
       inkArt(ctx,rec.ink,13,y+(artH-48)/2,70,48,8.4);
       start+=artH+12;
     }
-    ctx.fillStyle='#ffcf60';ctx.beginPath();ctx.moveTo(38,start+6);ctx.lineTo(48,start+1);
+    ctx.fillStyle='#ffe76b';ctx.beginPath();ctx.moveTo(38,start+6);ctx.lineTo(48,start+1);
     ctx.lineTo(58,start+6);ctx.lineTo(48,start+11);ctx.closePath();ctx.fill();
-    ctx.font='bold '+nameSize+'px '+type;
+    ctx.font='bold '+nameSize+'px '+wishType;
     for(let r=0;r<nameCols;r++){
-      ctx.fillText(name.slice(r*nameRows,(r+1)*nameRows).join(''),w/2,start+17+nameSize*(r+.5),72);
+      imprint(name.slice(r*nameRows,(r+1)*nameRows).join(''),w/2,start+17+nameSize*(r+.5),nameSize,80);
     }
     ctx.restore();
   }
@@ -9899,9 +9907,11 @@ function makeGrove(T, canvas) {
   function dragMove(point){
     if(!drag)return;
     let dx=point.x-drag.x,now=performance.now();
-    const step=dx*TAU/(max(310,min(width,height))*1.38);
+    // A close-up needs a finer turn. Do not move the camera crop on a one-finger swipe.
+    const gain=viewRect.value.z;
+    const step=dx*TAU*gain/(max(310,min(width,height))*1.38);
     angle+=step;
-    speed=clamp(.58*speed+.42*step/(max(14,now-drag.t)/1000),-3.7,3.7);
+    speed=clamp(.58*speed+.42*step/(max(14,now-drag.t)/1000),-3.7*gain,3.7*gain);
     drag={x:point.x,t:now};invalidate();
   }
   function dragEnd(){wishesPool.pressedUntil=max(wishesPool.pressedUntil,time.value+.32);if(!drag||performance.now()-drag.t>88||motion.matches)speed=0;drag=null;invalidate();}
@@ -9929,9 +9939,6 @@ function makeGrove(T, canvas) {
   }
   window.addEventListener('resize',markResize);
   motion.addEventListener?.('change',restore);
-  if(document.fonts&&!document.fonts.check('44px WishScript','许愿树')){
-    document.fonts.load('44px WishScript','许愿树福安愿喜顺吉平安健康心想事成').then(redrawGlyphs).catch(()=>{});
-  }
   // Geometry and world state stay private to this page.
   return {setVisible,setPaused,setWishes,boundWish,lens,magnify,resetLens,dragStart,dragMove,dragEnd,rotate,tapRibbon,highlight,dispose,markResize};
 }
@@ -10150,12 +10157,18 @@ async function initGrove(){
     notice('暂时无法显示 3D，可照常许愿',3500);
   }
 }
+function wishTheme(open){
+  const html=document.documentElement;
+  html.toggleAttribute('data-wish-open',open);
+  const end=open?getComputedStyle(html).getPropertyValue('--wish-end').trim():'#2e123e';
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content',end);
+}
 function close(){
   if(!visible)return;
   window.visualViewport?.removeEventListener('resize',fitLayer);
   window.visualViewport?.removeEventListener('scroll',fitLayer);
   restoreView();painting=null;visible=false;++version;request?.abort();gesture=tapPoint=null;
-  grove?.setVisible(false);form.hidden=true;reading.hidden=true;page.style.display='none';notice('');
+  grove?.setVisible(false);form.hidden=true;reading.hidden=true;page.style.display='none';wishTheme(false);notice('');
   clearTimeout(evictId);
   evictId=setTimeout(()=>{if(!visible&&grove){grove.dispose();grove=null;}},45000);
   if(sourceFocus&&sourceFocus.isConnected)sourceFocus.focus({preventScroll:true});
@@ -10163,7 +10176,7 @@ function close(){
 window.q11WishTree=function(){
   if(visible)return;
   visible=true;canInk=false;clearTimeout(evictId);
-  sourceFocus=document.activeElement;page.style.display='block';
+  sourceFocus=document.activeElement;wishTheme(true);page.style.display='block';
   window.visualViewport?.addEventListener('resize',fitLayer);
   window.visualViewport?.addEventListener('scroll',fitLayer);
   canvas.focus({preventScroll:true});
@@ -10214,7 +10227,7 @@ function lensControls(){
   const closeup=(grove?.lens().z||1)>1;
   if(closeup===page.classList.contains('wZoom')&&hint.textContent===defaultHint&&!closeup)return;
   page.classList.toggle('wZoom',closeup);restoreButton.hidden=!closeup;
-  const msg=closeup?'拖动平移 · 点飘带看愿望':defaultHint;
+  const msg=closeup?'拖动旋转 · 点飘带看愿望':defaultHint;
   if(hint.textContent!==msg)hint.textContent=msg;
 }
 function restoreView(){
@@ -10236,7 +10249,7 @@ canvas.addEventListener('pointerdown',e=>{
   if(fingers.size===2){
     gesture={pinch:true,from:grove?.lens(),origin:paired()};return;
   }
-  gesture={...p,id:e.pointerId,moved:false,from:grove?.lens()};
+  gesture={...p,id:e.pointerId,moved:false};
   grove?.dragStart(p);
 });
 canvas.addEventListener('pointermove',e=>{
@@ -10250,15 +10263,23 @@ canvas.addEventListener('pointermove',e=>{
   if(e.pointerId!==gesture.id)return;
   if(Math.hypot(p.x-gesture.x,p.y-gesture.y)>7)gesture.moved=true;
   if(!gesture.moved)return;
-  if(gesture.from?.z>1)grove.magnify(gesture.from,gesture,p,gesture.from.z);
-  else grove?.dragMove(p);
+  grove?.dragMove(p);
 });
 function releaseFinger(e){
   if(!fingers.delete(e.pointerId)||!gesture)return;
   const g=gesture;
-  if(fingers.size)return;
+  if(fingers.size){
+    // A finger left on the glass after a pinch can immediately turn the tree.
+    // Start at the remaining point and never convert pinch release into a tap.
+    if(g.pinch&&fingers.size===1){
+      const [id,p]=fingers.entries().next().value;
+      gesture={...p,id,moved:false,afterPinch:true};
+      grove?.dragStart(p);
+    }
+    return;
+  }
   gesture=null;grove?.dragEnd();
-  if(e.type!=='pointerup'||g.pinch||g.moved||g.id!==e.pointerId)return;
+  if(e.type!=='pointerup'||g.pinch||g.afterPinch||g.moved||g.id!==e.pointerId)return;
   const p=point(e);
   if(Math.hypot(p.x-g.x,p.y-g.y)<=7)tapPoint=p;
 }
