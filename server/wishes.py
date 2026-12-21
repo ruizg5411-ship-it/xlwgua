@@ -4,14 +4,21 @@ F='/var/www/xlwgua-data/wishes.json'
 RF='/var/www/xlwgua-data/referrals.json'
 os.makedirs(os.path.dirname(F),exist_ok=True)
 def load():
-    try:return json.load(open(F))
-    except:return []
+    try:
+        with open(F,encoding='utf-8') as src:rows=json.load(src)
+    except FileNotFoundError:
+        return []
+    if not isinstance(rows,list):raise ValueError('invalid wish store')
+    return rows
 class H(BaseHTTPRequestHandler):
     def sendj(self,o,c=200):
         b=json.dumps(o,ensure_ascii=False).encode()
         self.send_response(c);self.send_header('Content-Type','application/json; charset=utf-8');self.send_header('Content-Length',str(len(b)));self.end_headers();self.wfile.write(b)
     def do_GET(self):
-        if self.path.startswith('/api/wishes'):self.sendj({'wishes':load()[-200:]})
+        if self.path.startswith('/api/wishes'):
+            try:rows=load()[-200:]
+            except (OSError,ValueError,RecursionError):return self.sendj({'error':'storage'},500)
+            self.sendj({'wishes':rows,'inkVersion':1})
         elif self.path.startswith('/api/referral'):
             from urllib.parse import urlparse,parse_qs
             uid=parse_qs(urlparse(self.path).query).get('uid',[''])[0][:32]
@@ -48,12 +55,47 @@ class H(BaseHTTPRequestHandler):
             except Exception as e:return self.sendj({'error':str(e)},500)
         if not self.path.startswith('/api/wishes'):return self.sendj({'error':'not found'},404)
         try:
-            d=json.loads(self.rfile.read(int(self.headers.get('Content-Length',0))))
-            text=str(d.get('text','')).strip()[:40];name=str(d.get('name','')).strip()[:12] or '道友'
-            if not text:return self.sendj({'error':'empty'},400)
-            w=load();w.append({'text':text,'name':name,'ts':int(time.time())});w=w[-1000:]
-            json.dump(w,open(F,'w'),ensure_ascii=False)
-            self.sendj({'ok':True})
-        except Exception as e:self.sendj({'error':str(e)},500)
+            size=int(self.headers.get('Content-Length',0))
+            if size<1 or size>16384:return self.sendj({'error':'size'},413)
+            data=json.loads(self.rfile.read(size))
+            if not isinstance(data,dict):raise ValueError()
+            text=data.get('text','')
+            name=data.get('name','')
+            if not isinstance(text,str) or not isinstance(name,str):raise ValueError()
+            item={'text':text.strip()[:40],'name':name.strip()[:12] or '道友','ts':int(time.time())}
+            (item['text']+item['name']).encode('utf-8')
+            if 'ink' in data:
+                # Compact 384 by 256 drawing. Each stroke is [palette, x, y, ...].
+                ink=data['ink']
+                if not isinstance(ink,list) or not 1<=len(ink)<=48:raise ValueError()
+                points=0
+                for row in ink:
+                    if not isinstance(row,list) or len(row)<3 or len(row)%2!=1:raise ValueError()
+                    points+=len(row)//2
+                    if points>1024 or type(row[0]) is not int or not 0<=row[0]<=3:raise ValueError()
+                    for i,v in enumerate(row[1:]):
+                        if type(v) is not int or not 0<=v<=(384 if i%2==0 else 256):raise ValueError()
+                item['ink']=ink
+            elif not item['text']:
+                return self.sendj({'error':'empty'},400)
+        except (ValueError,TypeError,RecursionError):
+            return self.sendj({'error':'format'},400)
+        try:
+            from tempfile import NamedTemporaryFile
+            wishes=load()[-999:]+[item]
+            tmp=None
+            try:
+                with NamedTemporaryFile('w',encoding='utf-8',dir=os.path.dirname(F),delete=False) as dest:
+                    tmp=dest.name
+                    json.dump(wishes,dest,ensure_ascii=False,separators=(',',':'))
+                    dest.flush()
+                    os.fsync(dest.fileno())
+                os.replace(tmp,F)
+                tmp=None
+            finally:
+                if tmp and os.path.exists(tmp):os.unlink(tmp)
+        except (OSError,ValueError,RecursionError):
+            return self.sendj({'error':'storage'},500)
+        self.sendj({'ok':True,'inkVersion':1} if 'ink' in item else {'ok':True})
     def log_message(self,*a):pass
 HTTPServer(('127.0.0.1',8787),H).serve_forever()
