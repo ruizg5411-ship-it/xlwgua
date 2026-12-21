@@ -62,6 +62,7 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url)
   if (url.origin !== self.location.origin) return
   if (url.pathname.endsWith('/sw.js')) return
+  if (url.pathname === '/api/referral' || url.pathname === '/api/wishes') return
 
   const destination = request.destination
   const networkFirstTypes = ['document', 'style', 'script', 'worker']

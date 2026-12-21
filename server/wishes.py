@@ -25,11 +25,26 @@ class H(BaseHTTPRequestHandler):
                 d=json.loads(self.rfile.read(int(self.headers.get('Content-Length',0))))
                 ref=str(d.get('ref',''))[:32];vis=str(d.get('visitor',''))[:32]
                 if not ref or not vis or ref==vis:return self.sendj({'ok':False},400)
-                try:refs=json.load(open(RF))
-                except:refs={}
-                lst=refs.setdefault(ref,[])
-                if vis not in lst:lst.append(vis);json.dump(refs,open(RF,'w'))
-                return self.sendj({'ok':True,'count':len(lst)})
+                # HTTPServer processes one request at a time. Keep the first
+                # referrer even on a retry via another link or an old client.
+                try:
+                    with open(RF) as src:refs=json.load(src)
+                except FileNotFoundError:
+                    refs={}
+                if not isinstance(refs,dict) or not all(isinstance(v,list) for v in refs.values()):
+                    raise ValueError('invalid referral data')
+                if not any(vis in visitors for visitors in refs.values()):
+                    refs.setdefault(ref,[]).append(vis)
+                    from tempfile import NamedTemporaryFile
+                    with NamedTemporaryFile('w',dir=os.path.dirname(RF),delete=False) as dst:
+                        try:
+                            json.dump(refs,dst)
+                            dst.flush()
+                            os.fsync(dst.fileno())
+                            os.replace(dst.name,RF)
+                        finally:
+                            if os.path.exists(dst.name):os.unlink(dst.name)
+                return self.sendj({'ok':True,'count':len(refs.get(ref,[]))})
             except Exception as e:return self.sendj({'error':str(e)},500)
         if not self.path.startswith('/api/wishes'):return self.sendj({'error':'not found'},404)
         try:
