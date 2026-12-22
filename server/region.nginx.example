@@ -1,0 +1,15 @@
+# 753 region endpoint. Apply on the Hong Kong host during sync (needs scan).
+# 1) Check GeoIP availability first:  nginx -V 2>&1 | grep -i geoip ; ls /usr/share/GeoIP/ 2>/dev/null
+# 2) If module + country database exist, in http {}:
+#      geoip_country /usr/share/GeoIP/GeoIP.dat;
+#    (or geoip2 module equivalent: geoip2 /path/GeoLite2-Country.mmdb { $geoip2_country_code country iso_code; })
+# 3) In the existing /api/ location that proxies to 127.0.0.1:8787 add:
+#      proxy_set_header X-Country-Code $geoip_country_code;
+#    This overwrites any client-supplied header. wishes.py serves
+#    GET /api/region -> {"country":"US"} (empty when unknown).
+#    Frontend: CN/HK/MO/TW -> Chinese, other valid codes -> English,
+#    unknown -> browser language fallback.
+# 4) nginx -t && systemctl reload nginx, then verify:
+#      curl -s https://xlwgua.com/api/region
+# If no GeoIP module/database: leave as is; /api/region returns
+# {"country":""} and the page falls back to browser language.

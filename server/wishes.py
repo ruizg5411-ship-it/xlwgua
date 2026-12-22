@@ -15,7 +15,17 @@ class H(BaseHTTPRequestHandler):
         b=json.dumps(o,ensure_ascii=False).encode()
         self.send_response(c);self.send_header('Content-Type','application/json; charset=utf-8');self.send_header('Content-Length',str(len(b)));self.end_headers();self.wfile.write(b)
     def do_GET(self):
-        if self.path.startswith('/api/wishes'):
+        if self.path.startswith('/api/region'):
+            # Country comes only from nginx (GeoIP) via X-Country-Code;
+            # nginx must overwrite this header, never pass the client's.
+            cc=(self.headers.get('X-Country-Code') or '').strip().upper()
+            if len(cc)!=2 or not cc.isalpha() or cc in ('XX','ZZ','EU','AP','T1'):
+                cc=''
+            b=json.dumps({'country':cc}).encode()
+            self.send_response(200);self.send_header('Content-Type','application/json')
+            self.send_header('Cache-Control','private, no-store')
+            self.send_header('Content-Length',str(len(b)));self.end_headers();self.wfile.write(b)
+        elif self.path.startswith('/api/wishes'):
             try:rows=load()[-200:]
             except (OSError,ValueError,RecursionError):return self.sendj({'error':'storage'},500)
             self.sendj({'wishes':rows,'inkVersion':1})

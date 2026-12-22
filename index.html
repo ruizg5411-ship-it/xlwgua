@@ -1386,7 +1386,66 @@ button,.zwCard,.bzCard,.quickRow button{box-shadow:none!important}
 #btnFeedback{backdrop-filter:none!important;background:#3a1a4e!important}
 #feedbackModal,#profileModal{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 #feedbackSend{background:#eac26a!important}
-</style></head>
+</style><style id="fit753">
+#resultPanel{scroll-padding-top:env(safe-area-inset-top,0px)}
+body #modePill{max-width:calc(100vw - 118px);padding:5px 11px;border-radius:17px;align-items:center}
+body #modeQuestion{min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.28;text-overflow:clip}
+body #numChips,body #coinProgress{top:calc(max(54px,var(--q753-end,0px)) + env(safe-area-inset-top,0px))}
+</style>
+<script>
+addEventListener("DOMContentLoaded",function(){
+  var node=document.getElementById("modePill");
+  if(window.ResizeObserver)new ResizeObserver(function(){
+    if(node.offsetHeight)document.body.style.setProperty("--q753-end",(node.offsetHeight+16)+"px");
+  }).observe(node);
+});
+</script>
+<link rel="alternate" hreflang="en" href="https://xlwgua.com/?lang=en">
+<link rel="alternate" hreflang="zh-Hans" href="https://xlwgua.com/?lang=zh">
+<link rel="alternate" hreflang="x-default" href="https://xlwgua.com/">
+<style id="locale753">
+#siteLanguage{display:none}
+html:not([data-wish-open]) body[data-state=gate] #siteLanguage{display:block;position:fixed;right:max(13px,env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top));z-index:999;color:#fff0c3;border:1px solid #f4db966b;background:#39102eab;border-radius:20px;font:14px system-ui;padding:6px 9px;min-height:36px}
+#siteLanguage option{color:#36172d;background:#fff2ca}
+html:lang(en) body :is(button,input,select,textarea,p,label,h1,h2,h3,.hint,.little,.lab,.mod,.coinSheet,.zwTitle,#askPanel,#ziwei,#wishPage,#guideText,#resultPanel,#modePill,#status,.tourCard){font-family:Georgia,'Times New Roman',serif!important;letter-spacing:normal!important}
+html:lang(en) :is(.quickRow,.zwTabs,.zwModeTabs,.choiceBtns,.resultBtns,.catRow) button{min-width:0!important;padding-inline:5px!important;font-size:14px!important;overflow-wrap:anywhere}
+html:lang(en) .bzWxRow .bzWxName{width:45px}
+html:lang(en) #modePill{gap:5px}
+html:lang(en) .numChip .lab{font-size:12px}
+html:lang(en) .zwDim>b,html:lang(en) .bzDim>b{overflow-wrap:anywhere;min-width:74px}
+html:lang(en) .zwDim,html:lang(en) .bzDim{overflow-wrap:anywhere}
+html:lang(en) #ziwei .zwTitle{white-space:nowrap}
+html:lang(en) #zwResult .zwTabs{gap:3px}
+html:lang(en) #zwResult .zwTabs button{font-size:12px!important;padding-inline:2px!important}
+html:lang(en) .zwField,html:lang(en) #askPanel input{min-width:0}
+html:lang(en) #wishPage #wishHint{font-size:12px;white-space:normal;line-height:1.35;text-align:center;letter-spacing:normal}
+html:lang(en) #wishPage #wishWrite{font-size:18px;white-space:nowrap}
+html:lang(en) .coinInfo{line-height:1.35}
+html:lang(en) .zwReadingCard,html:lang(en) .bzCard,html:lang(en) .bubble{overflow-wrap:anywhere}
+html:lang(en) #ziwei .zwBack,html:lang(en) .cornerBtn{padding-inline:10px!important}
+html:lang(en) #zwOne::before,html:lang(en) #bzOne::before{display:block;content:attr(data-note);font-size:12px;opacity:.82}
+html:lang(en) #gate .screen744 .hint{letter-spacing:normal;gap:6px}
+html:lang(en) #gateGua .hint::before{content:"I Ching · "}
+html:lang(en) #wishPage .wSilk button:not(.wClose):not([data-pen]){letter-spacing:normal!important}
+html:lang(en) #wishPalette :is(#wishUndo,#wishClear){font-size:11px;padding:0}
+html:lang(en) #zwResult .quickRow button,html:lang(en) #bzResult .quickRow button{white-space:nowrap}
+html:lang(en) .zwLead{letter-spacing:normal!important}
+html:lang(en) .zwTitle{font-size:21px!important}
+html:lang(en) #detailToggle{white-space:normal}
+html:lang(en) #resultScroll .guaPlain{overflow-wrap:anywhere}
+html:lang(en) #askPanel .choiceBtns button{height:auto;min-height:46px}
+html:lang(en) #memberModal .coinSheet{max-height:none}
+@media(max-width:430px){html:lang(en) #askPanel #btnStart{padding-inline:6px}html:lang(en) .zwModeTabs{gap:4px!important}html:lang(en) #gate .screen744 .hint{font-size:14px}}
+
+
+html:lang(en) #resultScroll .guaPlain{white-space:pre-line}
+html:lang(en) #matchStars b{margin-inline:3px}
+html:lang(en) .bzGod,html:lang(en) .bzSub{font-size:11px;overflow-wrap:anywhere}
+html:lang(en) .zwPalace,html:lang(en) .zwSubPalace{font-size:12px;letter-spacing:normal!important}
+html:lang(en) #zwOne:before,html:lang(en) #bzOne:before{font-size:16px;margin-bottom:6px}
+html:lang(en) #modeTitle,html:lang(en) #modeQuestion{letter-spacing:normal!important}
+</style>
+</head>
 <body data-state="gate">
 <div id="scene" aria-label="3D 八卦盘场景：选起卦方式时可直接转动八卦盘进入数字起卦、点铜钱翻转进入铜钱起卦，也可点护守签或按钮；数字起卦转盘时可拨盘、松手减速停到数字；拖动空白处旋转视角，双指缩放"></div>
 <div class="sr-only" id="srStatus" role="status" aria-live="polite"></div>
@@ -2543,6 +2602,7 @@ function placeLabels(){
   yaoGroup.scale.setScalar(portrait?0.9:1);
 }
 function onResize(){
+  if(state==="result")readResultInset();
   if(fallback)return;
   applyFraming(false);
   renderer.setSize(window.innerWidth,window.innerHeight);
@@ -2740,6 +2800,7 @@ function loop(){
   billboards=billboards.filter(function(b){return !!b.parent;});
   billboards.forEach(function(b){if(b.visible)b.lookAt(camera.position);});
   controls.update();
+  if(resultGroup.visible && state==="result")fitResult();
   renderer.render(scene,camera);
 }
 
@@ -3481,7 +3542,22 @@ var CAT_ADVICE={
    flat:"不急，先把眼前这步走稳。",
    bad:"先缓一缓，别硬上，看看情况再说。"}
 };
+/* Fit the original 3D symbols above the reading panel in camera space. */
+var resultInset=0;
+function readResultInset(){
+  var node=$("resultPanel");
+  resultInset=parseFloat(getComputedStyle(node).scrollPaddingTop)||0;
+}
+function fitResult(){
+  var half=3*Math.tan(camera.fov*Math.PI/360), safe=Math.min(0.15,resultInset/innerHeight);
+  var scale=Math.min((.20-safe)*2*half/3.66,half*camera.aspect*.32);
+  resultGroup.scale.setScalar(scale);
+  resultGroup.quaternion.copy(camera.quaternion);
+  resultGroup.position.set(0,half*(.8-safe),-3).applyQuaternion(camera.quaternion).add(camera.position);
+  resultGroup.children.forEach(function(g){if(g.userData.plaque)g.quaternion.identity()});
+}
 function buildResultScene(ben,bian){
+  readResultInset();
   clearGroup(resultGroup);
   var offset=bian?1.58:0;
   var benGroup=new THREE.Group();benGroup.position.x=-offset;resultGroup.add(benGroup);
@@ -4027,6 +4103,7 @@ function aiReading(tier,ben,bian,prim,done){
       dongYao:yaoLabel(dongIdx,(prim&&prim.inBian?result.changed:lines)[dongIdx]),
       yaoCi:(YAO_CI[dongBen.full]||[])[dongIdx]||ben.guaci,
       bian:(bian||ben).full,bianCi:(bian||ben).guaci}};
+  if(document.documentElement.lang==='en')payload.locale='en';
   var ctrl=window.AbortController?new AbortController():null;
   var timer=ctrl?setTimeout(function(){ctrl.abort();},8000):null;
   fetch(AI_READING_URL,{method:"POST",headers:{"Content-Type":"application/json"},
@@ -4154,6 +4231,7 @@ function buildGuaResult(){
     :tone===0?"急不来，先把手头事做稳。"
     :tone===-1?"先别硬冲，慢下来看清楚。"
     :"先停一停，守住别硬上。");
+  if(document.documentElement.lang==='en')plain=tone>=2?'Move ahead while the opportunity is open.':tone===1?'Try one small step and see how it goes.':tone===0?'Take your time and finish what is in front of you.':tone===-1?'Slow down and look again.':'Pause and protect what matters.';
   var concl=plain;
   var keyLine=adv[tier];
   var actions=CAT_ACTIONS[category][tier].slice(0,3);
@@ -7037,9 +7115,13 @@ computeBazi=function(solar,hour,gender){
     strength==="偏强"?BZ_WX_ORDER[(di+1)%5]+"、"+BZ_WX_ORDER[(di+2)%5]:"五行流通，顺势而为";
   var yangYear=yStem%2===0;
   var forward=(yangYear&&gender==="男")||(!yangYear&&gender==="女");
-  var diffMs=forward?(nextJie.ms-birthMs):(birthMs-prevJie.ms);
-  var diffDays=diffMs/86400000;
-  var startMs=birthMs+diffDays*4*30.4375*86400000; /* 3天折1年 */
+  /* 起运虚岁按东八区公历逐年、逐月推进。三日折一年，分取整后换算。 */
+  var delta=Math.abs(Math.floor((forward?nextJie:prevJie).ms/60000)-Math.floor(birthMs/60000));
+  var startY=y+Math.floor(delta/4320), startMonth=m-1+Math.floor(delta%4320/360);
+  var day1=Math.min(d,new Date(Date.UTC(startY,m,0)).getUTCDate());
+  var day2=Math.min(day1,new Date(Date.UTC(startY,startMonth+1,0)).getUTCDate());
+  var startMs=Date.UTC(startY,startMonth,day2+Math.floor(delta%360/12))+
+    (midHour+2*(delta%12))*3600000;
   var startAge=Math.max(1,new Date(startMs).getUTCFullYear()-y+1);
   var dayun=[];
   for(var k=1;k<=8;k++){
@@ -7131,6 +7213,9 @@ zwGo=function(){
   }
   // The same birthday in either calendar counts as one person.
   var key=[solar.y,String(solar.m).padStart(2,'0'),String(solar.d).padStart(2,'0')].join('-');
+  if(!validSolarBirth(key)){
+    fail("换算出的公历生日须在 1900-01-31 至 2100-12-31 之间。","zwLDay");return;
+  }
   function snapshot(){
     return JSON.stringify([sessionToken,zwCal,zwMode,zwGender,$("zwDate").value,$("zwHour").value,
        $("zwLYear").value,$("zwLMonth").value,$("zwLDay").value,$("zwLLeap")?.checked]);
@@ -7850,6 +7935,7 @@ for(let item of ['.zwLead','.zwModeTabs','.zwWrap>.funcNote'])box.append(documen
  }
  function consent(kind){
    const [label,action]=costTexts[kind];
+   if(document.documentElement.lang==='en')return confirm(({gua:'Extra cast',chart:'New chart',match:'Additional comparison',reading:'Detailed reading',wish:'Public wish'})[kind]+'. Balance: '+balance()+' coins. One coin on success.'+(kind==='reading'?' Reopening this reading is free.':'')+' Continue?');
    return confirm(label+'。现有 '+balance()+' 枚铜钱，'+action+'后扣 1 枚'+(kind==='reading'?'，本卦重看不再扣':'')+'。继续吗？');
  }
  async function prepare(kind,key,here){
@@ -8006,7 +8092,7 @@ for(let item of ['.zwLead','.zwModeTabs','.zwWrap>.funcNote'])box.append(documen
      share.textContent='浏览器无法保存邀请，请重新进入';share.disabled=false;return;
    }
    const link=location.origin+'/?ref='+encodeURIComponent(uid);
-   const text='玄灵问卦 · 紫微斗数，心有所问，卦有所答。'+link;
+   const text=(document.documentElement.lang==='en'?'Explore the I Ching and Zi Wei with Xuanling. ':'玄灵问卦 · 紫微斗数，心有所问，卦有所答。')+link;
    let ok=false;
    try{
      if(navigator.clipboard&&typeof navigator.clipboard.writeText==='function'){
@@ -10353,6 +10439,713 @@ canvas.addEventListener('webglcontextrestored',()=>{if(visible)grove?.setVisible
  }
  setInterval(sync,300);sync();
 })();
+</script>
+<select id="siteLanguage" aria-label="Language / 语言">
+<option value="zh">中文</option><option value="en">English</option><option value="auto">Auto · 自动</option>
+</select>
+<script>
+/* Q11 language control. No third-party location lookup. */
+(() => {
+'use strict';
+const root=document.documentElement, by=id=>document.getElementById(id);
+const pref='q11_display_language', legal=s=>s==='en'||s==='zh', url=new URL(location.href);
+const query=url.searchParams.get('lang'), pick=by('siteLanguage');
+const read=()=>{try{return localStorage.getItem(pref)}catch{return null}};
+const browser=()=>/^zh\b/i.test(navigator.language)?'zh':'en';
+const choices={
+ "玄灵问卦": "Xuanling",
+ "铜钱卦": "Coins",
+ "数字卦": "Numbers",
+ "许愿树": "Wish tree",
+ "紫微命盘": "Zi Wei",
+ "紫微斗数": "Zi Wei",
+ "八字排盘": "Ba Zi",
+ "玄灵问卦，铜钱卦或数字卦": "I Ching · Coins or numbers",
+ "紫微斗数，紫微命盘或八字排盘": "Zi Wei or Ba Zi chart",
+ "选择：玄灵问卦或紫微斗数": "Choose a reading",
+ "账号": "Profile",
+ "我的": "Profile",
+ "姓名": "Name",
+ "名称": "Name",
+ "好运加载中": "Nickname (optional)",
+ "马上开启": "Enter",
+ "敢问道友姓名": "Your name",
+ "枚": "coins",
+ "出生日期": "Birth date",
+ "保存": "Save",
+ "已保存": "Saved",
+ "无法保存，请重试": "Could not save. Try again.",
+ "会员": "Membership",
+ "获取铜钱·邀请新朋友": "Invite a friend",
+ "未能自动复制，请手动复制": "Copy your link manually",
+ "浏览器无法保存邀请，请重新进入": "Storage unavailable. Please reopen this page.",
+ "链接已复制，发给朋友吧": "Link copied",
+ "再试一次复制": "Copy again",
+ "铜钱已到账，关闭后可以继续。": "Coins received. Close to continue.",
+ "提建议": "Feedback",
+ "意见反馈": "Feedback",
+ "哪里不好用、想要什么功能，写下来发到站长邮箱。": "What would you change? Send a note to the site owner.",
+ "比如：合盘入口不好找，希望……": "For example, I had trouble finding the comparison…",
+ "发到站长邮箱": "Open email",
+ "先写一句建议。": "Please enter your feedback.",
+ "已打开你的邮件，点发送就到站长邮箱了。": "Review and send in your email app.",
+ "‹选择页": "‹ Home",
+ "‹返回": "‹ Back",
+ "引导": "Help",
+ "上一步": "Back",
+ "下一步": "Next",
+ "开始填": "Start",
+ "开始问卦": "Start",
+ "看懂了": "Got it",
+ "跳过": "Skip",
+ "自由观盘": "Explore",
+ "复位视角": "Reset",
+ "回选择页": "Home",
+ "再问一卦": "Ask again",
+ "选起卦方式": "Choose",
+ "写下所问，选铜钱或数字": "Ask a question",
+ "·八卦盘加载中，可先写": "· Loading board",
+ "·八卦盘已就绪": "· Ready",
+ "·2D模式，起卦照常可用": "· 2D mode",
+ "所求之事": "Question",
+ "写所求之事": "Enter your question",
+ "写下所求之事": "Enter your question",
+ "所问分类": "Topic",
+ "事业": "Work",
+ "感情": "Love",
+ "求财": "Money",
+ "日常": "Life",
+ "我的事业发展如何？": "What’s next at work?",
+ "我和对方的感情走向如何？": "Where is this going?",
+ "我近期的财运如何？": "How are my finances?",
+ "这件事我该怎么做？": "What can I do next?",
+ "铜钱起卦": "Coins",
+ "数字起卦": "Numbers",
+ "改问题": "Edit",
+ "铜钱卦抛铜钱问一件事·数字卦报数字问一件事": "Toss three coins six times or spin three sets of numbers.",
+ "点盘前的三枚铜钱抛卦，抛六次成卦（字为阴、背为阳）。": "Tap the three coins six times. Each toss adds one line, starting at the bottom.",
+ "点或拨八卦盘3下，每下出三位数（每位一至九）：盘连转三停、逐位出数，三组共九位，定上卦、下卦与动爻。等待时拨盘也会出下一组，拨得越猛转得越久。": "Spin three times. The first set gives the upper trigram, the second the lower trigram and the third the changing line.",
+ "第1/3组·上卦数": "1/3 · Upper",
+ "第2/3组·下卦数": "2/3 · Lower",
+ "第3/3组·动爻数": "3/3 · Line",
+ "九位数字：三组三位数": "Three sets of three digits",
+ "铜钱进度": "Toss progress",
+ "起卦中": "Casting",
+ "卦象解读": "Reading",
+ "收起解读": "Hide",
+ "展开解读": "Show",
+ "本卦": "Initial",
+ "变卦": "Result",
+ "动": "*",
+ "初爻": "1",
+ "二爻": "2",
+ "三爻": "3",
+ "四爻": "4",
+ "五爻": "5",
+ "上爻": "6",
+ "老君解卦": "Details",
+ "老君解卦▾": "Details ▾",
+ "详细解说·成功扣1枚": "1 coin on success",
+ "重看不扣铜钱": "Free to reopen",
+ "收起详细▴": "Less ▴",
+ "正在给你解卦，请稍候。": "Preparing your reading…",
+ "正在解说…": "Reading…",
+ "结合情况再解读": "Update reading",
+ "结合我的情况解读": "Use my context",
+ "如：工作三年没涨薪，纠结留下还是跳槽，月底要答复": "Describe the situation. Leave out personal details.",
+ "老君结合你的情况解卦": "Reading with your context",
+ "这次没能完成解说，没有扣铜钱。": "Reading unavailable. No coin charged.",
+ "解好了，你往下看。你也可以补充自己的情况，本卦不再扣铜钱。": "Your reading is ready below. Add context for a free follow-up on this cast.",
+ "现在怎么做": "What to do next",
+ "原文": "Source",
+ "动爻": "Lines",
+ "走向": "Outlook",
+ "分享护身符": "Share",
+ "护身符": "Charm",
+ "保存护身符": "Save charm",
+ "关闭": "Close",
+ "取消": "Cancel",
+ "分享图": "Share",
+ "分享命盘图": "Share Zi Wei card",
+ "分享八字图": "Share Ba Zi card",
+ "保存分享图": "Save card",
+ "命盘分享图": "Chart card",
+ "命盘分享图预览": "Chart card preview",
+ "护身符分享图预览": "Charm preview",
+ "带出生资料：关": "Birth details off",
+ "底色：透明": "Transparent",
+ "底色：实色": "Solid color",
+ "下载已开始，请到浏览器下载列表查看PNG文件。": "Check your downloads for the PNG.",
+ "解读是参考，日子还是自己过。": "For reflection only. You decide what to do.",
+ "紫微斗数与八字排盘": "Zi Wei and Ba Zi",
+ "紫微或八字": "Chart type",
+ "双人合盘": "Compare",
+ "填出生日子，紫微命盘和八字一起排。": "One birth date for both charts.",
+ "只在本机算，不上传。": "Calculated on this device.",
+ "紫微看人生地图·八字看五行能量·合盘和朋友拼一拼": "Explore the twelve houses, five elements or a pair of charts.",
+ "历法": "Calendar",
+ "公历": "Solar",
+ "农历": "Lunar",
+ "出生日期（公历）·年月日分开选": "Birth date · Gregorian",
+ "出生年": "Birth year",
+ "出生月": "Birth month",
+ "出生日": "Birth day",
+ "年": "Year",
+ "月": "Month",
+ "日": "Day",
+ "农历年": "Lunar year",
+ "农历月": "Month",
+ "闰月": "Leap",
+ "出生时辰": "Birth time",
+ "时辰": "Hour",
+ "选时辰": "Choose a time",
+ "性别": "Sex",
+ "男": "Male",
+ "女": "Female",
+ "时辰按出生钟点选：23点后出生选「晚子时」，按换日排（紫微、八字都进次日）。紫微闰月：十五及以前按本月、十六起按次月。": "Use China time. Both charts roll over at 23:00. Zi Wei counts leap-month days 16 onward in the following month.",
+ "排命盘": "Create chart",
+ "看紫微": "Zi Wei",
+ "看八字": "Ba Zi",
+ "先天": "Natal",
+ "大运": "Decade",
+ "流年": "Year",
+ "流月": "Month",
+ "流日": "Day",
+ "流时": "Hour",
+ "命盘": "Chart",
+ "三合列表": "Groups",
+ "视图切换": "View",
+ "盘别切换": "Time scale",
+ "年份": "Year",
+ "大运（十年一步）": "Ten-year cycle",
+ "日期（公历）": "Date",
+ "三合列表视图": "Linked houses",
+ "紫微十二宫命盘": "Twelve houses",
+ "点任意一宫，看一句大白话·金线是三合四正": "Tap a house. Gold lines connect related houses.",
+ "看星曜明细·四化大限▾": "Stars and cycles ▾",
+ "看详细·星曜和大限▾": "Stars and cycles ▾",
+ "命盘解读": "Zi Wei reading",
+ "八字解读": "Ba Zi reading",
+ "四柱": "Four Pillars",
+ "五行": "Five Elements",
+ "年柱": "Year",
+ "月柱": "Month",
+ "日柱": "Day",
+ "时柱": "Hour",
+ "日主": "Self",
+ "木": "Wood",
+ "火": "Fire",
+ "土": "Earth",
+ "金": "Metal",
+ "水": "Water",
+ "交节提示": "Solar term",
+ "关系": "Relationship",
+ "姻缘": "Partners",
+ "兄弟朋友": "Friends",
+ "姻缘合盘": "Partners",
+ "朋友合盘": "Friends",
+ "合盘结果": "Comparison",
+ "拼一拼": "Compare",
+ "趣味契合指数·娱乐参考，不是定数": "Compatibility score · for fun only",
+ "对方出生日期（公历）·年月日分开选": "Their birth date · Gregorian",
+ "对方出生年": "Their birth year",
+ "对方出生月": "Their birth month",
+ "对方出生日": "Their birth day",
+ "对方出生时辰": "Their birth time",
+ "对方性别": "Their sex",
+ "分享双人卡": "Share pair card",
+ "换一个人再拼": "Compare with someone else",
+ "同机合盘：填第二个人的出生资料，本地算，不上传。第一个人就是你刚排的盘。": "Enter the other person’s details with permission. Both charts stay on this device.",
+ "日主五行": "Elements",
+ "互补点": "Balance",
+ "摩擦点": "Friction",
+ "一句话": "Summary",
+ "先选出生年月日。": "Select your birth date.",
+ "先选出生时辰，命宫要靠它定。": "Choose a birth time first.",
+ "先填出生资料点「排命盘」，排好就能合盘。": "Create your own chart before comparing.",
+ "请填写1900-01-31至2100-12-31内的有效公历日期。": "Use a valid date from 1900-01-31 to 2100-12-31.",
+ "换算出的公历生日须在1900-01-31至2100-12-31之间。": "The converted date must fall between 1900-01-31 and 2100-12-31.",
+ "农历年填1900–2100之间的年份。": "Enter a year from 1900 to 2100.",
+ "农历月填1–12。": "Enter a month from 1 to 12.",
+ "农历日填1–30。": "Enter a day from 1 to 30.",
+ "看全树": "Full view",
+ "还原许愿树全景": "Show the whole tree",
+ "写下心愿": "Make a wish",
+ "查看树上的愿望": "Read wishes",
+ "心愿、画作和署名将公开，挂上后扣1枚铜钱": "Your wish, drawing and name will be public. One coin after posting.",
+ "祈愿": "Wish",
+ "愿……": "I wish…",
+ "画一幅画": "Draw",
+ "编辑画作": "Edit drawing",
+ "收起画板": "Hide canvas",
+ "手绘画板，可用手指或鼠标作画": "Draw with a finger or mouse",
+ "画笔和画板": "Drawing tools",
+ "金棕": "Gold",
+ "墨色": "Ink",
+ "朱红": "Red",
+ "松绿": "Green",
+ "撤销": "Undo",
+ "清空": "Clear",
+ "署名": "Name",
+ "道友": "Guest",
+ "挂上许愿树": "Post wish",
+ "正在挂上…": "Posting…",
+ "先写下你的愿望，或画一幅画": "Write a wish or draw something first.",
+ "心愿已送达": "Wish posted",
+ "没挂上，未扣铜钱。请稍后再试": "Could not post. No coin charged. Try again later.",
+ "未收到确认，未扣铜钱。请先查看树上是否已有心愿": "No confirmation or charge. Check the tree before retrying.",
+ "画作暂时无法上传，已保留草稿。请稍后重试或清空画作再发。": "Drawing upload failed. Draft kept. Retry later or clear the drawing.",
+ "祈福飘带": "Wishes",
+ "上一条": "Previous",
+ "下一条": "Next",
+ "关闭愿望": "Close wish",
+ "这条心愿的手绘画作": "Drawing for this wish",
+ "拖动旋转·双指缩放·点树许愿·点飘带看愿望": "Drag to turn · Pinch to zoom · Tap a ribbon to read",
+ "拖动旋转·滚轮缩放·点树许愿·点飘带看愿望": "Drag to turn · Scroll to zoom · Click a ribbon to read",
+ "拖动旋转·点飘带看愿望": "Drag to turn · Select a ribbon to read",
+ "许愿树。左右拖动或按方向键旋转，点树或按回车许愿，点飘带放大看愿望，双指或滚轮缩放。": "Use arrow keys to turn, Enter to write, a ribbon to read and pinch or scroll to zoom.",
+ "和朋友拼一拼·合盘": "Compare charts",
+ "命宫": "Self",
+ "兄弟": "Siblings",
+ "夫妻": "Partner",
+ "子女": "Children",
+ "财帛": "Wealth",
+ "疾厄": "Health",
+ "迁移": "Travel",
+ "交友": "Friends",
+ "田宅": "Home",
+ "福德": "Spirit",
+ "父母": "Parents",
+ "无主星": "No star",
+ "姜子牙": "Jiang Ziya",
+ "老君": "Laojun",
+ "月老": "Yue Lao",
+ "财神": "Caishen",
+ "偏印": "Indirect seal",
+ "正印": "Seal",
+ "偏财": "Indirect wealth",
+ "正财": "Wealth",
+ "七杀": "Qi Sha",
+ "正官": "Officer",
+ "比肩": "Peer",
+ "劫财": "Rival",
+ "伤官": "Expression",
+ "食神": "Talent",
+ "命盘·十二宫星曜": "Chart · twelve houses",
+ "性情": "Character",
+ "财运": "Money",
+ "健康": "Wellness",
+ "建议": "Advice",
+ "总评": "Overview",
+ "参考": "Notes",
+ "当日": "Today",
+ "先填出生资料点「排命盘」，八字会一起出来。": "Create a chart first. Both charts use the same birth date.",
+ "请先用当前出生资料重新排命盘，再来合盘。": "Recalculate your chart before comparing.",
+ "先填出生资料点「排命盘」，再来拼一拼。": "Create a chart before comparing.",
+ "先排你自己的盘，再拼对方。": "Create your own chart first.",
+ "先填对方出生日期。": "Select the other person’s birth date.",
+ "先选对方出生时辰。": "Select the other person’s birth time.",
+ "这个日期不在可排范围（1900–2100），检查一下。": "Please check the date (1900–2100).",
+ "这个日期不对，检查一下年月日。": "Check the date.",
+ "这个农历日期换算不了，检查一下。": "Check the lunar date.",
+ "这次没有完成合盘，没有扣铜钱。请重试。": "Comparison failed. No coin charged. Try again.",
+ "这次没有完成排盘，没有扣铜钱。请重试。": "Chart failed. No coin charged. Try again.",
+ "这次未能完成起卦，没有扣铜钱。": "Cast failed. No coin charged.",
+ "当前浏览器无法保存铜钱，请允许本地存储后重试。": "Enable browser storage to save coins and try again.",
+ "你的自身情况": "Context",
+ "可选，一句话就行": "Optional",
+ "未能自动复制，请手动复制下方链接": "Copy the link below",
+ "邀请链接": "Invitation link",
+ "每天免费问3卦、看2人的盘，合盘首次免费。超出后，成功一次扣1枚。老君详解、许愿成功各扣1枚，同一卦重看免费。": "Each day includes 3 casts and charts for 2 people. Your first comparison is free. Each extra success, detailed reading or posted wish uses 1 coin. Reopening the same reading is free.",
+ "新浏览器首次进站，首位邀请人得1枚。铜钱保存在当前设备浏览器，换设备不转移。": "The first referrer earns 1 coin when a new browser visits. Coins stay in this browser on this device.",
+ "画板已满，可以撤销一笔再画": "Canvas full. Undo a stroke to continue.",
+ "心愿正在挂上，请稍候": "Posting your wish…",
+ "心愿已挂上树": "Wish posted",
+ "心愿已送达，重新打开可刷新飘带": "Posted. Reopen to refresh the ribbons.",
+ "暂时读不到愿望，稍后可重新打开": "Wishes unavailable. Reopen later.",
+ "暂时无法显示3D，可照常许愿": "3D unavailable. You can still post a wish.",
+ "当前设备不支持WebGL，已切换为2D模式，起卦功能照常可用。": "WebGL unavailable. You can still cast in 2D.",
+ "3D资源加载失败，已切换为2D模式，起卦功能照常可用。": "3D unavailable. You can still cast in 2D.",
+ "一·卦辞原文（古人原话）": "1 · Original Chinese text",
+ "二·动爻（正在变的那一爻）": "2 · Changing lines",
+ "三·后面会怎么变": "3 · Resulting hexagram",
+ "五·时机与注意": "5 · Timing and caution",
+ "你们的日主五行互补，彼此都能补到对方的喜用。": "Each person’s day element supports the other.",
+ "对方的日主五行正补你的喜用，你更容易得到对方的支持。": "Their day element supports yours.",
+ "你的日主五行正补对方的喜用，对方更容易得到你的支持。": "Your day element supports theirs.",
+ "五行相生，一个托一个，越处越有默契。": "One element feeds the other. Compare how each of you offers support.",
+ "同气相求，聊得来、节奏合，不用费劲解释自己。": "A shared element suggests a similar pace.",
+ "一个稳一个冲，互补里有火花，适合一起做事。": "One may set the pace while the other checks the details.",
+ "五行相克，谁管谁要提前说好，硬碰硬最伤感情。": "Agree on who decides what before tensions rise.",
+ "日支相冲，小事容易放大，约定好吵架不过夜。": "Small differences may grow. Discuss them early.",
+ "主星相同，优点缺点都像，照镜子时别只挑对方毛病。": "You share the same major stars. Look for shared blind spots too.",
+ "节奏偶尔不在一个频道，重要事提前对表，别靠猜。": "Compare expectations before making plans.",
+ "双人卡不带出生资料、命盘和四柱。若保存没反应，请长按上方图片保存。": "The card excludes birth details and charts. Hold the image to save.",
+ "分享图预览，卡片以外默认透明，可长按保存": "Card preview. Hold to save.",
+ "命盘按传统安星诀排：安命身宫、定五行局、布十四主星与四化。": "The traditional chart uses twelve houses, fourteen major stars and four transformations.",
+ "八字分享图": "Ba Zi card",
+ "双人合盘卡": "Pair card",
+ "带出生资料：开": "Birth details on",
+ "底色：米白": "Ivory",
+ "底色：深色": "Dark",
+ "状态": "Outlook",
+ "当前大运": "Now",
+ "运限四化": "Changes",
+ "实操建议": "Next step",
+ "一句话总结": "Summary",
+ "五行节律": "Elements",
+ "空宫": "Empty",
+ "太上老君": "Laojun",
+ "太乙小人": "Tai Yi",
+ "3D画面中断，已切到2D模式继续。": "3D interrupted. Continuing in 2D.",
+ "点「抛铜钱」继续抛卦": "Tap Toss to continue.",
+ "铜钱翻面·吉": "Coin flipped",
+ "八卦盘加载中，可先确认问题…": "Board loading. Check your question.",
+ "再问一卦：问题已保留，可改后点「选起卦方式」，或直接点护守签。": "Your last question is still here. Edit it or choose another method.",
+ "下载已开始，请查看下载列表。": "Download started.",
+ "视角已复位": "View reset",
+ "已取消分享。需要保存时可再点「保存护身符」，或长按上方图片保存。": "Sharing cancelled. Hold the image to save it.",
+ "已取消分享。需要保存时可再点「保存分享图」，或长按上方图片保存。": "Sharing cancelled. Hold the image to save it."
+};
+const gloss=[
+ "Take the initiative and choose a pace you can sustain.",
+ "Listen first. Let support arrive before choosing a direction.",
+ "Early difficulties call for a small, workable beginning.",
+ "Ask an honest question and be ready to learn.",
+ "Use the pause to prepare without forcing a result.",
+ "Clarify the disagreement before pressing your case.",
+ "Set a shared purpose and agree on who leads.",
+ "Choose companions by what they do consistently.",
+ "Gather small resources while conditions develop.",
+ "Watch your footing around people with more power.",
+ "Use a period of cooperation to build lasting ties.",
+ "When communication stalls, protect your standards.",
+ "Look beyond your circle for a common purpose.",
+ "Share what you have and take care of it.",
+ "Make room for others and keep your claims modest.",
+ "Turn enthusiasm into a plan others can follow.",
+ "Stay responsive while keeping your own judgment.",
+ "Find the old problem underneath the new symptom.",
+ "Approach with care and plan for changing conditions.",
+ "Step back and notice what your conduct shows others.",
+ "Name the obstacle and deal with it fairly.",
+ "Let the presentation support what matters.",
+ "When support erodes, protect the foundation.",
+ "Return to a sound habit with one small step.",
+ "Act sincerely without trying to control every outcome.",
+ "Store up knowledge and strength before using them.",
+ "Notice what you take in and what you give out.",
+ "Reduce the load on the part carrying too much.",
+ "Keep a steady practice when difficulties repeat.",
+ "Choose what deserves your attention and keep it clear.",
+ "Notice what moves both people without forcing agreement.",
+ "Keep a steady purpose while allowing methods to change.",
+ "Step back before your choices narrow further.",
+ "Use strength with restraint.",
+ "Make your progress visible and acknowledge help.",
+ "Protect your insight when speaking openly is difficult.",
+ "Agree on responsibilities close to home.",
+ "Start with one shared point despite your differences.",
+ "Seek help or take another route around the obstacle.",
+ "Release old tension once the difficulty passes.",
+ "Simplify one commitment to recover your balance.",
+ "Use a gain to make something better for others.",
+ "Speak plainly about a necessary change.",
+ "Notice a powerful new influence before committing to it.",
+ "Bring people together around a clear purpose.",
+ "Build on small gains and ask for guidance.",
+ "When energy is scarce, conserve it for what matters.",
+ "Care for the shared resource everyone depends on.",
+ "Make a change when the reasons are understood.",
+ "Turn what you have learned into something nourishing.",
+ "Regain your footing before responding to a shock.",
+ "Stop when it is time to stop.",
+ "Let trust develop in stages.",
+ "Check expectations before accepting a secondary role.",
+ "Use a full moment well, knowing conditions will change.",
+ "Travel lightly and respect unfamiliar surroundings.",
+ "Make a gentle, consistent effort.",
+ "Let conversation bring understanding as well as pleasure.",
+ "Loosen a barrier that keeps people apart.",
+ "Set limits you can live with.",
+ "Make your words and actions agree.",
+ "Give close attention to a small responsibility.",
+ "After completion, check what still needs care.",
+ "Before the last step, check what remains unfinished."
+];
+const names={
+ "乾为天": "#1 · Creative power",
+ "坤为地": "#2 · Receptivity",
+ "水雷屯": "#3 · A difficult start",
+ "山水蒙": "#4 · Learning",
+ "水天需": "#5 · Waiting",
+ "天水讼": "#6 · Conflict",
+ "地水师": "#7 · Discipline",
+ "水地比": "#8 · Union",
+ "风天小畜": "#9 · Small restraints",
+ "天泽履": "#10 · Treading carefully",
+ "地天泰": "#11 · Peace",
+ "天地否": "#12 · Stagnation",
+ "天火同人": "#13 · Fellowship",
+ "火天大有": "#14 · Abundance in hand",
+ "地山谦": "#15 · Modesty",
+ "雷地豫": "#16 · Enthusiasm",
+ "泽雷随": "#17 · Following",
+ "山风蛊": "#18 · Repair",
+ "地泽临": "#19 · Approach",
+ "风地观": "#20 · Observation",
+ "火雷噬嗑": "#21 · Biting through",
+ "山火贲": "#22 · Grace",
+ "山地剥": "#23 · Splitting apart",
+ "地雷复": "#24 · Return",
+ "天雷无妄": "#25 · Innocence",
+ "山天大畜": "#26 · Great restraint",
+ "山雷颐": "#27 · Nourishment",
+ "泽风大过": "#28 · Excess weight",
+ "坎为水": "#29 · The abyss",
+ "离为火": "#30 · Clarity",
+ "泽山咸": "#31 · Influence",
+ "雷风恒": "#32 · Duration",
+ "天山遁": "#33 · Retreat",
+ "雷天大壮": "#34 · Great power",
+ "火地晋": "#35 · Progress",
+ "地火明夷": "#36 · Light concealed",
+ "风火家人": "#37 · Family",
+ "火泽睽": "#38 · Opposition",
+ "水山蹇": "#39 · Obstruction",
+ "雷水解": "#40 · Release",
+ "山泽损": "#41 · Decrease",
+ "风雷益": "#42 · Increase",
+ "泽天夬": "#43 · Resolution",
+ "天风姤": "#44 · Encounter",
+ "泽地萃": "#45 · Gathering",
+ "地风升": "#46 · Rising",
+ "泽水困": "#47 · Exhaustion",
+ "水风井": "#48 · The well",
+ "泽火革": "#49 · Change",
+ "火风鼎": "#50 · The cauldron",
+ "震为雷": "#51 · Thunder",
+ "艮为山": "#52 · Stillness",
+ "风山渐": "#53 · Gradual progress",
+ "雷泽归妹": "#54 · The marrying maiden",
+ "雷火丰": "#55 · Fullness",
+ "火山旅": "#56 · The traveler",
+ "巽为风": "#57 · Gentle wind",
+ "兑为泽": "#58 · Joy",
+ "风水涣": "#59 · Dispersion",
+ "水泽节": "#60 · Limits",
+ "风泽中孚": "#61 · Inner truth",
+ "雷山小过": "#62 · Small steps",
+ "水火既济": "#63 · After completion",
+ "火水未济": "#64 · Before completion"
+};
+const norm=t=>t.replace(/\s+/g,'');
+const key=t=>choices[norm(t)]||t;
+const hints={
+ "先选所问方向": [
+  "Choose a topic",
+  "Choose the closest topic. You can change it before casting."
+ ],
+ "写问题，带一句自身情况": [
+  "Ask one question",
+  "Keep it specific. Leaving this blank uses the example question."
+ ],
+ "选起卦方式": [
+  "Choose how to cast",
+  "Toss three coins six times, or spin three sets of numbers."
+ ],
+ "紫微和八字，一次填完": [
+  "One date, two charts",
+  "Zi Wei maps the twelve houses. Ba Zi shows the Four Pillars and Five Elements."
+ ],
+ "填出生日期": [
+  "Choose your calendar",
+  "Use a Gregorian or lunar birth date. Mark a leap month only if one applies."
+ ],
+ "时辰最关键": [
+  "Check the birth time",
+  "Use China time. Both charts move to the next day at 23:00."
+ ],
+ "点「排命盘」": [
+  "Create your chart",
+  "Choose your birth details and select Create chart."
+ ],
+ "先看这一句总评": [
+  "Start here",
+  "Read the overview before exploring the traditional chart in Chinese."
+ ],
+ "六种盘，看不同时间": [
+  "Change the time scale",
+  "Compare the natal chart with a decade, year, month, day or hour."
+ ],
+ "解读先说人话": [
+  "Explore a reading",
+  "The overview comes first. The detailed Chinese notes explain the basis."
+ ],
+ "命盘 / 三合列表": [
+  "Chart or groups",
+  "Switch between the twelve houses and a list of linked houses."
+ ],
+ "点任意一宫看细说": [
+  "Select a house",
+  "Select any house to see its stars. Gold lines connect related houses."
+ ],
+ "四柱：年月日时": [
+  "Four Pillars",
+  "The four columns represent year, month, day and hour. Your day stem is marked Self."
+ ],
+ "五行多寡": [
+  "Five Elements",
+  "The bars count the main elements of your four stems and four branches."
+ ],
+ "大运：十年一步": [
+  "Ten-year cycles",
+  "The highlighted cycle is the current one. Return to Zi Wei using the tab above."
+ ]
+};
+const tri={乾:'Sky',兑:'Lake',离:'Fire',震:'Thunder',巽:'Wind',坎:'Water',艮:'Hill',坤:'Earth'};
+const stars={'紫微':'Zi Wei','天机':'Tian Ji','太阳':'Tai Yang','武曲':'Wu Qu','天同':'Tian Tong','廉贞':'Lian Zhen','天府':'Tian Fu','太阴':'Tai Yin','贪狼':'Tan Lang','巨门':'Ju Men','天相':'Tian Xiang','天梁':'Tian Liang','七杀':'Qi Sha','破军':'Po Jun','空宫':'Empty'};
+const roman=x=>x.replace(/紫微|天机|太阳|武曲|天同|廉贞|天府|太阴|贪狼|巨门|天相|天梁|七杀|破军|空宫/g,s=>stars[s]);
+function map(t,el){
+ const s=t.trim(),id=el.id;
+ if(!/[\u3400-\u9fff]/.test(s))return t;
+ if(el.closest('#wishReadText,#wishReadName,#conclusion,#sitOut p:not(.sitFoot),textarea,script,style,svg,#siteLanguage'))return t;
+ if(id==='modeQuestion'||el.matches('#resultScroll .q'))return s.replace(/^(事业|感情|求财|日常) · /,(_,c)=>key(c)+' · ');
+ if(id==='choiceQuestion')return s.replace('（示例问句）',' (example)');
+ if(id==='shareNote')return 'The original question is omitted. Hold the image to save if needed.';
+ if(id==='chartShareNote')return (s.startsWith('已带上')?'Check the birth details before sharing. ':s.startsWith('双人卡')?'No birth details or charts. ':'Birth details off by default. ')+'Hold the image to save.';
+ if(id==='tourStepLab')return 'Guide '+(s.match(/\d+\s*\/\s*\d+/)||[''])[0];
+ if(id==='tourTitle')return hints[s]?.[0]||s;
+ if(id==='srStatus'){const first=s.split('。')[0];if(hints[first])return hints[first].join('. ')}
+ if(id==='aiTag')return s.includes('正在')?'Reading…':'Personal reading';
+ if(id==='toast'&&s.startsWith('八卦盘加载'))return 'Loading the board…';
+ if(id==='wishStatus'||el.closest('#wishStatus'))return key(s);
+ if((id==='memberNote'||id==='memberMsg')&&s.includes('余额 0'))return 'No coins available. This action requires one coin.';
+ if(id==='matchTitle'&&s.includes('友'))return 'Friends';
+ if(id==='matchStars')return s==='你'?'You · ':s==='× 对方'?' × Partner · ':s;
+ if(el.closest('#matchStars,.msLab'))return roman(s.replace('对方','Partner').replace('你','You'));
+ if(el.closest('#matchDims')&&el.tagName==='SPAN'&&window.matchData){
+  const a=window.matchData;
+  if(s.startsWith(a.wxText))return 'Your element is '+key(a.w1)+'. The other person’s is '+key(a.w2)+'. '+(a.branchText.includes('相冲')?'Your day branches clash. Make room for disagreement.':a.branchText.includes('相合')?'Your day branches match or combine.':'Your day branches neither combine nor clash.');
+  if(s.startsWith(a.summary))return (a.score>=85?'A strong match.':a.score>=72?'A promising match.':a.score>=62?'A mix of ease and adjustments.':'Differences call for patience.')+' The score compares the day elements, supporting elements, major stars and day branches. For fun only.';
+ }
+ if(el.classList.contains('digit'))return String('〇一二三四五六七八九'.indexOf(s));
+ if(el.classList.contains('mod')&&window.numbers){
+  const i=+el.parentElement.id.slice(-1),v=window.numbers[i],d=i===2?6:8;
+  if(v)return 'r '+v%d+' → '+(v%d||d);
+ }
+ if(id==='btnSpinDisc')return s.includes('位')?'Spinning…':'Spin · '+(s.match(/\d\/3/)||['3/3'])[0];
+ if(id==='btnThrow'||id==='coinProgressText')return (id==='btnThrow'?'Toss · ':'Tosses ')+(s.match(/\d\/6/)||['6/6'])[0];
+ if(id==='status'||id==='srStatus'){
+  if(window.state==='number')return window.numbers?.length===3?'All three sets complete.':(window.numbers?.length?'Last set '+numbers[numbers.length-1]+'. ':'')+'Spin the dial for the next set.';
+  if(window.state==='coin')return 'Toss the coins to build six lines, bottom to top.';
+  if(window.state==='result'&&window.result)return describe(result);
+  if(window.state==='free')return 'Drag to rotate. Pinch or scroll to zoom. No cast will be recorded.';
+ }
+ if(id==='movingLine'&&window.result)return describe(result);
+ if(el.classList.contains('guaPlain')&&window.result){
+  const name=names[result.ben.full];
+  return name+' — '+gloss[Number(name.split(' ')[0].slice(1))-1]+'\n'+result.ben.guaci;
+ }
+ if(id==='zwReadingTitle')return 'Zi Wei reading';
+ if(el.classList.contains('zwSubPalace'))return 'Natal '+key(s.slice(2));
+ if(el.matches('.bzSub')&&s.startsWith('藏干'))return s.replace('藏干','Hidden');
+ if(el.classList.contains('zwPalace')||el.classList.contains('zwRowPalace'))return key(s);
+ if(el.matches('.zwDim>b,.bzDim>b'))return key(s);
+ if(id==='zwBirth'||id==='bzNote')return s.split(' · 年柱')[0].replace(/公历/g,'Solar').replace(/农历/g,'Lunar').replace(/\s*[年月]\s*/g,'-').replace(/\s*日/g,'').replace('闰','leap ').replace('男','Male').replace('女','Female').replace(/.时（晚子·换日）/,'23:30 (+1 day)').replace(/.时（早子）/,'00:30').replace(/([子丑寅卯辰巳午未申酉戌亥])时/g,(_,c)=>('0'+('子丑寅卯辰巳午未申酉戌亥'.indexOf(c)*2)).slice(-2)+':00');
+ if(id==='bzDayunNote'&&window.bzChart)return 'Starts around age '+bzChart.startAge+' (traditional age), '+(bzChart.forward?'forward':'reverse')+', ten years per cycle.';
+ if(id==='bzWxNote')return 'Counts use the main element of each stem and branch. For reflection only.';
+ if(el.tagName==='OPTION'){
+  if(/时/.test(s)&&s.includes(':'))return s.match(/\d\d:\d\d–\d\d:\d\d/)?.[0]+(s.includes('晚子')?' (+1 day)':'');
+  if(/^[子丑寅卯辰巳午未申酉戌亥]时$/.test(s))return 'Zi Chou Yin Mao Chen Si Wu Wei Shen You Xu Hai'.split(' ')[el.value];
+  if(/^\d+年 · /.test(s))return s.replace('年','');
+  if(s.includes('本命'))return s.replace('岁','').replace(/（本命(.+?)）/,(_,c)=> ' ('+key(c)+')');
+  if(/^\d+[年月日]$/.test(s))return s.slice(0,-1);
+  if(/^农历\d+月/.test(s))return 'Month '+s.match(/\d+/)[0];
+  if(/^闰\d+月/.test(s))return 'Leap '+s.match(/\d+/)[0]+(s.includes('十六')?' (16+)':' (1–15)');
+ }
+ if(/^\d+ 个$/.test(s))return s.split(' ')[0];
+ if(/^\d+.?\d+岁/.test(s))return s.replace('岁','').replace('当前','now');
+ if(/^上卦·|^下卦·/.test(s))return (s[0]==='上'?'Up ':'Lo ')+(tri[s.slice(-1)]||s.slice(-1));
+ if(el.closest('.guaFig')&&names[s])return names[s].split(' · ')[0];
+ if(el.closest('.guaFig')&&s.endsWith('动'))return key(s.slice(0,-1))+'*';
+ if(/^农历 .*只有/.test(s))return 'That day does not exist in the selected lunar month.';
+ if(/年没有闰/.test(s))return 'This is not a leap month in the selected year.';
+ if(/^四 ·/.test(s))return '4 · '+key(s.split(' · ').pop());
+ if(el.matches('.sitIntro'))return 'Add a little context for a more specific reading. Do not include identifying information.';
+ if(el.closest('.zwDim>b,.bzDim>b')&&s.includes('建议'))return 'Tip';
+ if(el.matches('.zwHint')&&s.startsWith('每项'))return 'Read the summary first, then explore the details in Chinese.';
+ return key(s);
+}
+function describe(r){
+ return names[r.ben.full]+' · '+(r.moving.length?'Changing lines '+r.moving.map(i=>i+1).join(', ')+' → '+names[r.bian.full]:'No changing lines.');
+}
+function translate(node){
+ if(node.nodeType===3){
+  const el=node.parentElement;if(!el)return;
+  const old=node.data, next=map(old,el);
+  if(typeof next==='string'&&next!==old)node.data=next;
+  return;
+ }
+ if(node.nodeType!==1||node.matches('script,style,textarea:not([placeholder]),svg,canvas,#siteLanguage'))return;
+ for(const attr of ['aria-label','title','placeholder','alt']){
+  const v=node.getAttribute(attr);if(!v)continue;
+  const next=v.includes('人格卡')?roman(v.split('人格卡')[0])+' card':v.startsWith('卡通小神仙')?'Reading guide':v.startsWith('3D 八卦')?'Spin the dial or toss coins. Drag to rotate, pinch to zoom.':v.startsWith('透明底护身符')?'Charm preview. Hold to save.':key(v);
+  if(next!==v)node.setAttribute(attr,next);
+ }
+ if(node.id==='zwOne'&&node.textContent&&window.zwChart){
+    const m=mingStarsOf(zwChart),en=m.map(roman).join(' + ')||'No major star';
+    node.dataset.note='Life house · '+en;
+ }
+ if(node.id==='bzOne'&&window.bzChart)node.dataset.note='Day element · '+key(bzChart.dayWx);
+ if(node.id==='tourText'){
+   const h=hints[by('tourTitle').textContent]||Object.values(hints).find(x=>x[0]===by('tourTitle').textContent);
+   if(h&&node.textContent!==h[1])node.textContent=h[1];
+   return;
+ }
+ if(node.tagName==='OPTION'&&!node.hasAttribute('value'))node.value=node.value;
+ if(node.tagName!=='TEXTAREA')Array.from(node.childNodes).forEach(translate);
+}
+function activate(lang,source){
+ root.dataset.localeSource=source;root.lang=lang==='en'?'en':'zh-CN';
+ pick.value=lang;
+ const canonical=document.createElement('link');canonical.rel='canonical';canonical.href='https://xlwgua.com/?lang='+lang;document.head.append(canonical);
+ if(lang!=='en')return;
+ document.title='Xuanling · I Ching, Zi Wei & Ba Zi';
+ document.querySelector('meta[name=description]').content='Explore an I Ching reading, chart your birth time with Zi Wei and Ba Zi, or leave a wish on the tree. For reflection only.';
+ Object.keys(window.PRESETS||{}).forEach(c=>{PRESETS[c]=key(PRESETS[c])});
+ translate(document.body);
+ const observer=new MutationObserver(list=>{
+  const work=new Set();
+  for(const m of list){
+   if(['tourText','zwOne','bzOne'].includes(m.target.id))work.add(m.target);
+   else if(m.type==='childList')m.addedNodes.forEach(n=>work.add(n));
+   else work.add(m.target);
+  }
+  for(const node of work)if(node.isConnected)translate(node);
+ });
+ observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','aria-label','alt','title']});
+}
+pick.onchange=()=>{
+ const u=new URL(location.href),v=pick.value;
+ try{if(legal(v))localStorage.setItem(pref,v);else localStorage.removeItem(pref)}catch{}
+ if(legal(v))u.searchParams.set('lang',v);else u.searchParams.delete('lang');
+ location.replace(u.href);
+};
+async function start(){
+ if(legal(query))return activate(query,'url');
+ const saved=read();if(legal(saved))return activate(saved,'manual');
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),1200);
+ try{
+   const r=await fetch('/api/region',{signal:controller.signal,cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'});
+   const cc=r.ok?String((await r.json()).country||'').trim().toUpperCase():'';
+   if(/^[A-Z]{2}$/.test(cc)&&!['XX','ZZ','EU','AP'].includes(cc))return activate(['CN','HK','MO','TW'].includes(cc)?'zh':'en','country');
+ }catch{}finally{clearTimeout(timer)}
+ activate(browser(),'browser');
+}
+start().catch(()=>{root.lang='zh-CN';root.dataset.localeSource='fallback'});
+})();
+
 </script>
 </body>
 
