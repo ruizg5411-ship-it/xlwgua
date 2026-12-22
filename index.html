@@ -1581,7 +1581,6 @@ html:lang(en) #modeTitle,html:lang(en) #modeQuestion{letter-spacing:normal!impor
         <p class="zwBirth" id="zwBirth"></p>
         <div id="zwStarCard"></div>
         <p class="zwOne" id="zwOne"></p>
-        <div class="quickRow"><button type="button" id="btnTopBazi">看八字</button><button type="button" id="btnTopMatch" class="alt">双人合盘</button><button type="button" id="btnTopShare" class="alt">分享图</button></div>
       </div>
       <div class="zwTabs" role="group" aria-label="盘别切换">
         <button type="button" data-zwtab="natal" class="on" aria-pressed="true">先天</button>
@@ -1635,12 +1634,10 @@ html:lang(en) #modeTitle,html:lang(en) #modeQuestion{letter-spacing:normal!impor
         <div id="zwReadingDims"></div>
         <p class="zwHint" style="margin:10px 0 0">每项先说人话结论，下面小字是依据（哪一宫、什么星），想深看再对照上面的命盘点宫。</p>
         <button class="zwMoreBtn" id="btnZwShare" type="button">分享命盘图</button>
-        <button class="zwMoreBtn" id="btnMatchZw" type="button">和朋友拼一拼 · 合盘</button>
       </div>
       <p class="zwFootNote">命盘按传统安星诀排：安命身宫、定五行局、布十四主星与四化。<br>解读是参考，日子还是自己过。</p>
     </div>
     <div id="bzResult">
-      <div class="bzCard" style="padding:12px 16px"><div class="quickRow" style="margin-top:0"><button type="button" id="btnTopZiwei">看紫微</button><button type="button" id="btnTopMatch2" class="alt">双人合盘</button><button type="button" id="btnTopShare2" class="alt">分享图</button></div></div>
       <div class="bzCard" id="bzPillarCard">
         <h3>四 柱</h3>
         <div class="bzTable" id="bzTable"></div>
@@ -1665,20 +1662,29 @@ html:lang(en) #modeTitle,html:lang(en) #modeQuestion{letter-spacing:normal!impor
         <div id="bzReadingDims"></div>
         <p class="bzNote">每项先说人话结论，下面小字是依据；术语都带了白话解释，看不懂的名词不用记，记住结论就行。</p>
         <button class="bzShareBtn" id="btnBzShare" type="button">分享八字图</button>
-        <button class="bzShareBtn" id="btnMatchBz" type="button">和朋友拼一拼 · 合盘</button>
       </div>
     </div>
     <div id="matchBox" style="display:none">
       <div class="zwCard" id="matchFormCard">
         <h3 class="zwReadTitle">双 人 合 盘</h3>
-        <p class="zwHint">同机合盘：填第二个人的出生资料，本地算，不上传。第一个人就是你刚排的盘。</p>
+        <p class="zwHint">这是<b>紫微 + 八字</b>合盘：紫微看两人命宫主星的性格合不合，八字看日主五行的生克互补。填第二个人的出生资料，出生资料本地算、不上传；点「老君合盘讲解」只发合盘结论。第一个人就是你刚排的盘。</p>
         <div class="zwSeg" role="group" aria-label="关系">
           <button type="button" id="matchRelLove" class="on" aria-pressed="true">姻缘</button>
           <button type="button" id="matchRelFriend" aria-pressed="false">兄弟朋友</button>
         </div>
-        <div class="zwField"><label>对方出生日期（公历）· 年月日分开选</label>
+        <div class="zwSeg" role="group" aria-label="对方历法">
+          <button type="button" id="matchCalSolar" class="on" aria-pressed="true">公历</button>
+          <button type="button" id="matchCalLunar" aria-pressed="false">农历</button>
+        </div>
+        <div class="zwField" id="matchSolarField"><label>对方出生日期（公历）· 年月日分开选</label>
           <div class="dateRow"><select id="matchY" aria-label="对方出生年"></select><select id="matchM" aria-label="对方出生月"></select><select id="matchD" aria-label="对方出生日"></select></div>
           <input id="matchDate" type="hidden"></div>
+        <div class="zwLunarRow" id="matchLunarFields" style="display:none">
+          <div class="zwField"><label for="matchLYear">农历年</label><input id="matchLYear" type="number" inputmode="numeric" min="1900" max="2100" placeholder="1993"></div>
+          <div class="zwField"><label for="matchLMonth">月</label><input id="matchLMonth" type="number" inputmode="numeric" min="1" max="12" placeholder="3"></div>
+          <div class="zwField"><label for="matchLDay">日</label><input id="matchLDay" type="number" inputmode="numeric" min="1" max="30" placeholder="20"></div>
+          <div class="zwField"><label for="matchLLeap">闰月</label><input id="matchLLeap" type="checkbox" style="width:22px;height:22px;margin-top:10px"></div>
+        </div>
         <div class="zwField"><label for="matchHour">对方出生时辰</label>
           <select id="matchHour">
             <option value="">选时辰</option>
@@ -1704,6 +1710,8 @@ html:lang(en) #modeTitle,html:lang(en) #modeQuestion{letter-spacing:normal!impor
         <p class="matchStars" id="matchStars"></p>
         <div id="matchStarImgs"></div>
         <div id="matchDims"></div>
+        <button class="zwMoreBtn" id="btnMatchAi" type="button">老君合盘讲解 · 详细讲讲</button>
+        <div id="matchAiOut" style="display:none;margin-top:10px"></div>
         <button class="zwMoreBtn" id="btnMatchShare" type="button">分享双人卡</button>
         <button class="zwMoreBtn" id="btnMatchAgain" type="button">换一个人再拼</button>
       </div>
@@ -7242,12 +7250,13 @@ zwGo=function(){
 };
 
 /* ================= 同机合盘（本地算，不上传） ================= */
-var matchRel="姻缘", matchGender="男", matchData=null;
+var matchRel="姻缘", matchGender="男", matchData=null, matchCal="solar";
+function matchSetCal(cal){if(matchCal!==cal)invalidateMatch(false);matchCal=cal;$("matchCalSolar").classList.toggle("on",cal==="solar");$("matchCalLunar").classList.toggle("on",cal==="lunar");$("matchCalSolar").setAttribute("aria-pressed",cal==="solar"?"true":"false");$("matchCalLunar").setAttribute("aria-pressed",cal==="lunar"?"true":"false");$("matchSolarField").style.display=cal==="solar"?"block":"none";$("matchLunarFields").style.display=cal==="lunar"?"flex":"none";matchError("");}
 var matchNeedsChart=false;
 function invalidateMatch(firstChanged){
   matchData=null;
   $("matchResult").classList.remove("show");
-  ["matchScoreNum","matchStars","matchStarImgs","matchDims"].forEach(function(id){$(id).textContent="";});
+  ["matchScoreNum","matchStars","matchStarImgs","matchDims","matchAiOut"].forEach(function(id){var e=$(id);if(e)e.textContent="";});var _ai=$("matchAiOut");if(_ai)_ai.style.display="none";
   if(chartShare.kind==="match"){
     chartShare.dataURL=null;
     $("chartShareImg").removeAttribute("src");
@@ -7287,16 +7296,32 @@ function matchOpen(){
 function mingStarsOf(chart){var c=chart.cells[chart.ming];return zwStarsOf(chart,c).stars;}
 function matchCompute(){
   if(matchNeedsChart||!zwChart||!bzChart){matchError("先排你自己的盘，再拼对方。");return;}
-  var v=$("matchDate").value, hv=$("matchHour").value;
-  if(!v){matchError("先填对方出生日期。");$("matchY").focus();return;}
-  if(!validSolarBirth(v)){matchError("请填写 1900-01-31 至 2100-12-31 内的有效公历日期。");$("matchY").focus();return;}
+  var hv=$("matchHour").value;
   if(hv===""){matchError("先选对方出生时辰。");$("matchHour").focus();return;}
-  var p=v.split("-").map(Number), hour=parseInt(hv,10), lateZi=(hour===12), hb=lateZi?0:hour;
-  var lunar=solarToLunar(p[0],p[1],p[2]);
-  if(!lunar){matchError("这个日期不在可排范围（1900–2100），检查一下。");return;}
+  var hour=parseInt(hv,10), lateZi=(hour===12), hb=lateZi?0:hour, p, lunar, v;
+  if(matchCal==="solar"){
+    v=$("matchDate").value;
+    if(!v){matchError("先填对方出生日期。");$("matchY").focus();return;}
+    if(!validSolarBirth(v)){matchError("请填写 1900-01-31 至 2100-12-31 内的有效公历日期。");$("matchY").focus();return;}
+    p=v.split("-").map(Number); lunar=solarToLunar(p[0],p[1],p[2]);
+    if(!lunar){matchError("这个日期不在可排范围（1900–2100），检查一下。");return;}
+  }else{
+    var ly=Number($("matchLYear").value),lm=Number($("matchLMonth").value),ld=Number($("matchLDay").value),leap=!!$("matchLLeap").checked;
+    if(!Number.isInteger(ly)||!(ly>=1900&&ly<=2100)){matchError("农历年填 1900–2100 之间的年份。");$("matchLYear").focus();return;}
+    if(!Number.isInteger(lm)||!(lm>=1&&lm<=12)){matchError("农历月填 1–12。");$("matchLMonth").focus();return;}
+    if(!Number.isInteger(ld)||!(ld>=1&&ld<=30)){matchError("农历日填 1–30。");$("matchLDay").focus();return;}
+    if(leap&&lunarLeapMonth(ly)!==lm){matchError(ly+" 年没有闰"+lm+"月，检查一下。");$("matchLMonth").focus();return;}
+    var md=leap?lunarLeapDays(ly):lunarMonthDays(ly,lm);
+    if(ld>md){matchError("农历 "+ly+" 年"+(leap?"闰":"")+lm+"月只有 "+md+" 天，没有 "+ld+" 日，检查一下。");$("matchLDay").focus();return;}
+    lunar={year:ly,month:lm,day:ld,leap:leap};
+    var sol=lunarToSolar(ly,lm,ld,leap);
+    if(!sol){matchError("这个农历日期换算不了，检查一下。");return;}
+    p=[sol.y,sol.m,sol.d]; v=p.join("-");
+    if(!validSolarBirth(p[0]+"-"+String(p[1]).padStart(2,"0")+"-"+String(p[2]).padStart(2,"0"))){matchError("换算出的公历生日须在 1900-01-31 至 2100-12-31 之间。");return;}
+  }
   var chart=zwChart,sex=matchGender,relation=matchRel,token=sessionToken;
   var here=()=>state==="ziwei"&&!matchNeedsChart&&zwChart===chart&&sessionToken===token&&
-    sex===matchGender&&relation===matchRel&&$("matchDate").value===v&&$("matchHour").value===hv;
+    sex===matchGender&&relation===matchRel&&$("matchHour").value===hv;
   return window.q11Coins.use("match","",here,()=>{
     invalidateMatch(false);
     var solar={y:p[0],m:p[1],d:p[2]};
@@ -7359,11 +7384,14 @@ function matchCompute(){
         '<div class="msX">×</div>'+msItem(s2,"对方")+"</div>";
       ensureStarImages(s1.concat(s2),function(){});
     })();
+    var starText=s1.join()===s2.join()?"两人命宫主星相同，性格底色像，懂彼此也容易一起钻牛角尖。":starScore>=18?"两人命宫主星是互补组合，一个的长处正好补另一个的短处。":"两人命宫主星不同，性格各有主见，合不合看愿不愿意让一步。";
+    matchData.starText=starText; matchData.compText=good;
     var items=[
-      {lab:"日主五行",text:wxText+" "+branchText},
-      {lab:"互补点",text:good},
+      {lab:"紫微主星",text:"你 "+(s1.join("·")||"空宫")+" × 对方 "+(s2.join("·")||"空宫")+"。"+starText},
+      {lab:"八字五行",text:wxText+" "+branchText},
+      {lab:"喜用互补",text:good},
       {lab:"摩擦点",text:friction},
-      {lab:"一句话",text:summary+"（趣味指数只看日主生克、喜用互补、主星组合和日支合冲，娱乐参考。）"}
+      {lab:"一句话",text:summary+"（指数由紫微主星组合 + 八字日主生克、喜用互补、日支合冲算出，娱乐参考。）"}
     ];
     $("matchDims").innerHTML=items.map(function(it){
       return '<div class="zwDim"><b>'+it.lab+"</b><span>"+escapeHTML(it.text)+"</span></div>";}).join("");
@@ -7423,23 +7451,42 @@ function observeMatchInputs(ids,firstChanged){
   });
 }
 observeMatchInputs(["zwY","zwM","zwD","zwDate","zwHour","zwLYear","zwLMonth","zwLDay","zwLLeap"],true);
-observeMatchInputs(["matchY","matchM","matchD","matchDate","matchHour"],false);
+observeMatchInputs(["matchY","matchM","matchD","matchDate","matchHour","matchLYear","matchLMonth","matchLDay","matchLLeap"],false);
 function openMatchFromTop(){
   if(!zwChart||!bzChart){zwError('先填出生资料点「排命盘」，排好就能合盘。');$('zwFormCard').scrollIntoView({behavior:'auto',block:'start'});return;}
   matchOpen();
 }
 $('zwModeMatch').addEventListener('click',openMatchFromTop);
-$('btnTopMatch').addEventListener('click',openMatchFromTop);
-$('btnTopMatch2').addEventListener('click',openMatchFromTop);
-$('btnTopBazi').addEventListener('click',function(){zwSetMode('bazi');window.scrollTo(0,0);});
-$('btnTopZiwei').addEventListener('click',function(){zwSetMode('ziwei');window.scrollTo(0,0);});
 $("matchRelLove").addEventListener("click",function(){matchSetRel("姻缘");});
 $("matchRelFriend").addEventListener("click",function(){matchSetRel("兄弟朋友");});
 $("matchMale").addEventListener("click",function(){matchSetGender("男");});
 $("matchFemale").addEventListener("click",function(){matchSetGender("女");});
+$("matchCalSolar").addEventListener("click",function(){matchSetCal("solar");});
+$("matchCalLunar").addEventListener("click",function(){matchSetCal("lunar");});
+function matchAiLocal(d){
+  if(document.documentElement.lang==="en"){var _st={"紫微":"Zi Wei","天机":"Tian Ji","太阳":"Tai Yang","武曲":"Wu Qu","天同":"Tian Tong","廉贞":"Lian Zhen","天府":"Tian Fu","太阴":"Tai Yin","贪狼":"Tan Lang","巨门":"Ju Men","天相":"Tian Xiang","天梁":"Tian Liang","七杀":"Qi Sha","破军":"Po Jun","空宫":"Empty"},_el={"木":"Wood","火":"Fire","土":"Earth","金":"Metal","水":"Water"},_rn=function(a){return (a||[]).map(function(x){return _st[x]||x}).join(", ")||"Empty"};return "Your compatibility score is "+d.score+". Zi Wei compares your Life-house stars ("+_rn(d.s1)+" and "+_rn(d.s2)+"); Ba Zi compares your day elements ("+(_el[d.w1]||d.w1)+" and "+(_el[d.w2]||d.w2)+"). Treat the score as a prompt for conversation, not a verdict: notice where you complement each other, name the friction early, and decide together how to handle it.";}
+  var love=d.rel==="姻缘";
+  return "老君给你细讲：你们契合指数 "+d.score+" 分。紫微这边，"+d.starText+"八字这边，"+d.wxText+d.branchText+"互补上，"+d.compText+"要留意的是，"+d.friction+(love?"姻缘合盘看的是底子合不合，日子过得好不好，还得看两个人愿不愿意为对方改一点小习惯。":"朋友合盘看的是搭不搭，边界说清、账算明，关系就能长久。")+d.summary;
+}
+$("btnMatchAi").addEventListener("click",function(){
+  if(!matchData)return;
+  var d=matchData,out=$("matchAiOut"),btn=$("btnMatchAi");
+  if(d._aiText){out.style.display="block";out.innerHTML='<div class="zwDim"><b>老君合盘讲解</b><span style="white-space:pre-line">'+escapeHTML(d._aiText)+'</span></div>';return;}
+  out.style.display="block";out.innerHTML='<div class="zwDim"><b>老君合盘讲解</b><span>正在讲，请稍候…</span></div>';btn.disabled=true;
+  var payload={kind:"match",tier:"mid",rel:d.rel,score:d.score,s1:d.s1,s2:d.s2,w1:d.w1,w2:d.w2,wxText:d.wxText,branchText:d.branchText,good:d.good,friction:d.friction,summary:d.summary,starText:d.starText||""};
+  if(document.documentElement.lang==="en")payload.locale="en";
+  var ctrl=window.AbortController?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort();},8000):null;
+  fetch(AI_READING_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),signal:ctrl?ctrl.signal:undefined})
+   .then(function(r){if(!r.ok)throw Error("ai");return r.json();})
+   .then(function(j){if(timer)clearTimeout(timer);if(matchData!==d)return;
+     var text=(j&&j.ok===true&&typeof j.text==="string"&&j.text.trim()&&!(document.documentElement.lang==="en"&&/[\u3400-\u9fff]/.test(j.text)))?j.text.trim():matchAiLocal(d);d._aiText=text;
+     out.innerHTML='<div class="zwDim"><b>老君合盘讲解</b><span style="white-space:pre-line">'+escapeHTML(text)+'</span></div>';})
+   .catch(function(){if(timer)clearTimeout(timer);if(matchData!==d)return;d._aiText=matchAiLocal(d);
+     out.innerHTML='<div class="zwDim"><b>老君合盘讲解</b><span style="white-space:pre-line">'+escapeHTML(d._aiText)+'</span></div>';})
+   .then(function(){btn.disabled=false;});
+});
 $("matchGo").addEventListener("click",matchCompute);
-$("btnMatchZw").addEventListener("click",matchOpen);
-$("btnMatchBz").addEventListener("click",matchOpen);
 $("btnMatchAgain").addEventListener("click",function(){
   invalidateMatch(false);
   $("matchFormCard").scrollIntoView({behavior:"auto",block:"start"});});
@@ -10657,6 +10704,16 @@ const choices={
  "换一个人再拼": "Compare with someone else",
  "同机合盘：填第二个人的出生资料，本地算，不上传。第一个人就是你刚排的盘。": "Enter the other person’s details with permission. Both charts stay on this device.",
  "日主五行": "Elements",
+ "紫微主星": "Zi Wei",
+ "八字五行": "Elements",
+ "喜用互补": "Balance",
+ "老君合盘讲解·详细讲讲": "Detailed comparison",
+ "老君合盘讲解": "Detailed comparison",
+ "正在讲，请稍候…": "Preparing…",
+ "♪音乐开": "♪ Music on",
+ "♪音乐关": "♪ Music off",
+ "这是": "This is a ",
+ "合盘：紫微看两人命宫主星的性格合不合，八字看日主五行的生克互补。填第二个人的出生资料，出生资料本地算、不上传；点「老君合盘讲解」只发合盘结论。第一个人就是你刚排的盘。": " comparison: Zi Wei compares your Life-house stars and Ba Zi compares your day elements. Enter the other person’s details with permission; birth details stay on this device, and the detailed reading sends only the comparison summary. Your chart is the first one.",
  "互补点": "Balance",
  "摩擦点": "Friction",
  "一句话": "Summary",
@@ -11028,6 +11085,9 @@ function map(t,el){
   const a=window.matchData;
   if(s.startsWith(a.wxText))return 'Your element is '+key(a.w1)+'. The other person’s is '+key(a.w2)+'. '+(a.branchText.includes('相冲')?'Your day branches clash. Make room for disagreement.':a.branchText.includes('相合')?'Your day branches match or combine.':'Your day branches neither combine nor clash.');
   if(s.startsWith(a.summary))return (a.score>=85?'A strong match.':a.score>=72?'A promising match.':a.score>=62?'A mix of ease and adjustments.':'Differences call for patience.')+' The score compares the day elements, supporting elements, major stars and day branches. For fun only.';
+  if(a.starText&&s.includes(a.starText))return 'You: '+roman((a.s1||[]).join(' + ')||'空宫')+' × Partner: '+roman((a.s2||[]).join(' + ')||'空宫')+'. '+(a.s1.join()===a.s2.join()?'You share the same Life-house star, so you understand each other easily and can also get stuck in the same way.':'Your Life-house stars differ; how well this works depends on meeting each other halfway.');
+  if(s===a.good)return 'Your supporting elements complement each other in places; notice where one of you steadies the other.';
+  if(s===a.friction)return 'Expect friction where your elements and habits pull in opposite directions; name it early and make room for it.';
  }
  if(el.classList.contains('digit'))return String('〇一二三四五六七八九'.indexOf(s));
  if(el.classList.contains('mod')&&window.numbers){
@@ -11146,6 +11206,271 @@ async function start(){
 start().catch(()=>{root.lang='zh-CN';root.dataset.localeSource='fallback'});
 })();
 
+</script>
+<script>
+/* 755 中式音效（WebAudio 合成：古琴/琵琶/笛箫/铜铃/木鱼）+ 现成免费版权背景音乐。
+   BGM：《竹の橋と霧の山水画 / A Bamboo Bridge in a Misty Ink Landscape》by Otomusu，
+   来源 https://otomusu.com/en/music/genre/chinese-style/ ，条款 https://otomusu.com/en/license/
+   免费商用、可剪辑循环、署名可选（2026-12-23 下载核对）；本站截取前60秒交叉淡化成52秒无缝循环、压低音量。
+   音效保留不变；背景音乐只在许愿树界面播放，其他界面不用。 */
+(function(){
+  var st=document.createElement('style');st.textContent='.zwWrap{padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}#resultScroll{padding-bottom:96px!important}';document.head.appendChild(st);
+  var btn=document.createElement('button');
+  btn.id='btnSound';btn.type='button';
+  btn.style.cssText='position:fixed;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:1001;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,217,138,.75);background:rgba(58,26,78,.88);color:#f7d98d;font-size:13px;letter-spacing:.08em';
+  document.body.appendChild(btn);
+  var enabled=true; try{enabled=localStorage.getItem('q11_sound')!=='off';}catch(e){}
+  var ctx=null,master=null,bgmGain=null,duckTimer=null,noiseBuf=null,bgmAudio=null,bgmBaseVol=0.55,bgmFadeTimer=null;
+  function label(){var en=document.documentElement.lang==='en';btn.textContent=enabled?(en?'♪ Music on':'♪ 音乐开'):(en?'♪ Music off':'♪ 音乐关');btn.setAttribute('aria-pressed',enabled?'true':'false');}
+  label();
+  function ensure(){
+    if(ctx)return true;
+    var AC=window.AudioContext||window.webkitAudioContext; if(!AC)return false;
+    ctx=new AC();
+    master=ctx.createGain(); master.gain.value=0.10; /* 总音量轻，不盖解卦 */
+    var comp=ctx.createDynamicsCompressor();
+    comp.threshold.value=-24; comp.ratio.value=4;
+    master.connect(comp); comp.connect(ctx.destination);
+    bgmGain=ctx.createGain(); bgmGain.gain.value=0.42; bgmGain.connect(master);
+    /* 共用噪声缓冲：拨弦指甲声、笛箫气声、木鱼敲击都从这里取 */
+    noiseBuf=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);
+    var d=noiseBuf.getChannelData(0);
+    for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+    return true;
+  }
+  function noiseSrc(){var s=ctx.createBufferSource();s.buffer=noiseBuf;s.loop=true;return s;}
+  /* 古琴：基音+泛音列，起音带一点上滑（绰），长尾衰减，附指甲触弦噪声 */
+  function guqin(freq,vol,dur,dest){
+    if(!ctx)return;
+    var t=ctx.currentTime,out=ctx.createGain();out.connect(dest||master);
+    [[1,1],[2,0.42],[3,0.16],[4,0.07]].forEach(function(p){
+      var o=ctx.createOscillator(),g=ctx.createGain();
+      o.type='sine';
+      o.frequency.setValueAtTime(freq*p[0]*0.985,t);
+      o.frequency.exponentialRampToValueAtTime(freq*p[0],t+0.09);
+      g.gain.setValueAtTime(0,t);
+      g.gain.linearRampToValueAtTime(vol*p[1],t+0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+dur/(1+p[0]*0.55));
+      o.connect(g);g.connect(out);o.start(t);o.stop(t+dur+0.05);
+    });
+    var n=noiseSrc(),nf=ctx.createBiquadFilter(),ng=ctx.createGain();
+    nf.type='bandpass';nf.frequency.value=Math.min(3200,freq*6);nf.Q.value=1.1;
+    ng.gain.setValueAtTime(vol*0.35,t);
+    ng.gain.exponentialRampToValueAtTime(0.0001,t+0.05);
+    n.connect(nf);nf.connect(ng);ng.connect(out);n.start(t);n.stop(t+0.08);
+  }
+  /* 古筝：明亮拨弦+长尾，尾段轻揉弦，抒情主奏 */
+  function guzheng(freq,vol,dur,dest){
+    if(!ctx)return;
+    var t=ctx.currentTime,out=ctx.createGain();out.connect(dest||master);
+    [[1,1],[2,0.55],[3,0.28],[4,0.14],[5,0.06]].forEach(function(p){
+      var o=ctx.createOscillator(),g=ctx.createGain();
+      o.type='sine';o.frequency.setValueAtTime(freq*p[0]*0.992,t);
+      o.frequency.exponentialRampToValueAtTime(freq*p[0],t+0.14);
+      var lfo=ctx.createOscillator(),lg=ctx.createGain();
+      lfo.frequency.value=5.2;lg.gain.setValueAtTime(0,t);
+      lg.gain.linearRampToValueAtTime(freq*p[0]*0.004,t+1.4);
+      lfo.connect(lg);lg.connect(o.frequency);
+      g.gain.setValueAtTime(0,t);
+      g.gain.linearRampToValueAtTime(vol*p[1],t+0.018);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+dur/(1+p[0]*0.38));
+      o.connect(g);g.connect(out);o.start(t);lfo.start(t);o.stop(t+dur+0.05);lfo.stop(t+dur+0.05);
+    });
+    var n=noiseSrc(),nf=ctx.createBiquadFilter(),ng=ctx.createGain();
+    nf.type='bandpass';nf.frequency.value=Math.min(4200,freq*8);nf.Q.value=0.9;
+    ng.gain.setValueAtTime(vol*0.22,t);
+    ng.gain.exponentialRampToValueAtTime(0.0001,t+0.04);
+    n.connect(nf);nf.connect(ng);ng.connect(out);n.start(t);n.stop(t+0.06);
+  }
+  /* 琵琶：Karplus-Strong 拨弦，亮、短、带轮指的重复拨动 */
+  function pipa(freq,vol,dur,dest,rolls){
+    if(!ctx)return;
+    var t0=ctx.currentTime;
+    rolls=rolls||1;
+    for(var r=0;r<rolls;r++){
+      (function(t){
+        var delay=ctx.createDelay(0.05);delay.delayTime.value=1/freq;
+        var fb=ctx.createGain();fb.gain.value=0.965;
+        var lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3800;
+        var out=ctx.createGain();
+        out.gain.setValueAtTime(vol,t);
+        out.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+        var n=noiseSrc(),ng=ctx.createGain();
+        ng.gain.setValueAtTime(1,t);ng.gain.setValueAtTime(0,t+1/freq);
+        n.connect(ng);ng.connect(delay);
+        delay.connect(lp);lp.connect(fb);fb.connect(delay);
+        delay.connect(out);out.connect(dest||master);
+        n.start(t);n.stop(t+0.05);
+        setTimeout(function(){try{delay.disconnect();out.disconnect();}catch(e){}},(dur+0.3)*1000);
+      })(t0+r*0.07);
+    }
+  }
+  /* 笛箫：正弦主音+气声噪声+颤音，起音滑入；箫更低更沉，笛更亮 */
+  function xiao(freq,vol,dur,dest,bright){
+    if(!ctx)return;
+    var t=ctx.currentTime,out=ctx.createGain();out.connect(dest||master);
+    var o=ctx.createOscillator(),g=ctx.createGain();
+    o.type='sine';
+    o.frequency.setValueAtTime(freq*0.97,t);
+    o.frequency.exponentialRampToValueAtTime(freq,t+0.22);
+    var lfo=ctx.createOscillator(),lg=ctx.createGain();
+    lfo.frequency.value=4.6;lg.gain.value=0;
+    lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(freq*0.006,t+0.9);
+    lfo.connect(lg);lg.connect(o.frequency);
+    g.gain.setValueAtTime(0,t);
+    g.gain.linearRampToValueAtTime(vol,t+0.28);
+    g.gain.setValueAtTime(vol,t+Math.max(0.3,dur-0.5));
+    g.gain.linearRampToValueAtTime(0,t+dur);
+    o.connect(g);g.connect(out);
+    var o2=ctx.createOscillator(),g2=ctx.createGain();
+    o2.type='sine';o2.frequency.value=freq*2;
+    g2.gain.setValueAtTime(0,t);
+    g2.gain.linearRampToValueAtTime(vol*(bright?0.16:0.06),t+0.3);
+    g2.gain.linearRampToValueAtTime(0,t+dur);
+    o2.connect(g2);g2.connect(out);
+    var n=noiseSrc(),nf=ctx.createBiquadFilter(),ng=ctx.createGain();
+    nf.type='bandpass';nf.frequency.value=freq*(bright?3:2);nf.Q.value=2.2;
+    ng.gain.setValueAtTime(0,t);
+    ng.gain.linearRampToValueAtTime(vol*0.22,t+0.25);
+    ng.gain.linearRampToValueAtTime(0,t+dur);
+    n.connect(nf);nf.connect(ng);ng.connect(out);
+    o.start(t);o2.start(t);lfo.start(t);n.start(t);
+    o.stop(t+dur+0.05);o2.stop(t+dur+0.05);lfo.stop(t+dur+0.05);n.stop(t+dur+0.05);
+  }
+  /* 铜铃：非谐泛音列，清脆长鸣 */
+  function bell(freq,vol,dur,dest){
+    if(!ctx)return;
+    var t=ctx.currentTime,out=ctx.createGain();out.connect(dest||master);
+    [[1,1],[2.76,0.55],[5.4,0.28],[8.9,0.12]].forEach(function(p){
+      var o=ctx.createOscillator(),g=ctx.createGain();
+      o.type='sine';o.frequency.value=freq*p[0];
+      g.gain.setValueAtTime(vol*p[1],t);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+dur/(1+p[0]*0.35));
+      o.connect(g);g.connect(out);o.start(t);o.stop(t+dur+0.05);
+    });
+  }
+  /* 木鱼：短促空心敲击，音高快速下落 */
+  function woodfish(vol,dest){
+    if(!ctx)return;
+    var t=ctx.currentTime,out=ctx.createGain();out.connect(dest||master);
+    var o=ctx.createOscillator(),g=ctx.createGain();
+    o.type='sine';
+    o.frequency.setValueAtTime(880,t);
+    o.frequency.exponentialRampToValueAtTime(420,t+0.07);
+    g.gain.setValueAtTime(vol,t);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+0.14);
+    o.connect(g);g.connect(out);o.start(t);o.stop(t+0.18);
+    var n=noiseSrc(),nf=ctx.createBiquadFilter(),ng=ctx.createGain();
+    nf.type='bandpass';nf.frequency.value=1600;nf.Q.value=1.4;
+    ng.gain.setValueAtTime(vol*0.5,t);
+    ng.gain.exponentialRampToValueAtTime(0.0001,t+0.03);
+    n.connect(nf);nf.connect(ng);ng.connect(out);n.start(t);n.stop(t+0.05);
+  }
+  function ensureBgm(){
+    if(bgmAudio)return bgmAudio;
+    bgmAudio=new Audio('assets/bgm-bamboo-bridge.mp3');
+    bgmAudio.loop=true; bgmAudio.preload='none'; bgmAudio.volume=bgmBaseVol;
+    return bgmAudio;
+  }
+  function fadeBgm(to,ms){
+    if(!bgmAudio)return;
+    if(bgmFadeTimer)clearInterval(bgmFadeTimer);
+    var from=bgmAudio.volume,t0=Date.now();
+    bgmFadeTimer=setInterval(function(){
+      var k=Math.min(1,(Date.now()-t0)/ms);
+      bgmAudio.volume=from+(to-from)*k;
+      if(k>=1){clearInterval(bgmFadeTimer);bgmFadeTimer=null;}
+    },50);
+  }
+  function wishOpen(){return document.documentElement.hasAttribute('data-wish-open');}
+  function syncBgm(){
+    if(!enabled||document.hidden||!wishOpen()){if(bgmAudio)bgmAudio.pause();return;}
+    var a=ensureBgm();
+    if(a.paused){a.volume=bgmBaseVol;var pr=a.play();if(pr&&pr.catch)pr.catch(function(){});}
+  }
+  function start(){
+    if(!enabled)return;
+    ensure();
+    if(ctx&&ctx.state==='suspended')ctx.resume();
+    syncBgm();
+  }
+  function stop(){
+    if(bgmAudio)bgmAudio.pause();
+    if(ctx&&ctx.state==='running')ctx.suspend();
+  }
+  function duck(){
+    if(!bgmAudio)return;
+    fadeBgm(0.16,600); /* 讲解时再降，不盖解卦 */
+    if(duckTimer)clearTimeout(duckTimer);
+    duckTimer=setTimeout(function(){fadeBgm(bgmBaseVol,1200);},12000);
+  }
+  btn.addEventListener('click',function(e){
+    e.stopPropagation();
+    enabled=!enabled;
+    try{localStorage.setItem('q11_sound',enabled?'on':'off');}catch(_){}
+    label();
+    if(enabled){start();bell(1567.98,0.06,1.8,master);} else stop();
+  });
+  document.addEventListener('pointerdown',function(){if(enabled)start();},{once:false});
+  document.addEventListener('click',function(e){
+    if(!enabled||!ctx)return;
+    var b=e.target.closest&&e.target.closest('button'); if(!b||b.id==='btnSound')return;
+    if(['zwGo','matchGo'].includes(b.id)){
+      /* 排盘/合盘：琵琶轮指三音上行 */
+      [587.33,739.99,880].forEach(function(fr,i){setTimeout(function(){pipa(fr,0.16,1.5,master,3);},i*150);});
+    }else if(['btnMatchAi','detailToggle','btnSitGo'].includes(b.id)){
+      duck(); guqin(659.25,0.12,2.2,master);
+    }else{
+      woodfish(0.07,master); /* 普通按钮：木鱼轻敲 */
+    }
+  },true);
+  /* 动态音效：进页/转场笛声轻滑；匹配音效：合盘结果铜铃+古琴和弦 */
+  function sweep(){
+    if(!enabled||!ctx)return;
+    xiao(880,0.045,0.9,master,true);
+  }
+  function matchChime(){
+    if(!enabled||!ctx)return;
+    bell(1174.66,0.09,3.2,master);
+    [587.33,739.99,880,1174.66].forEach(function(fr,i){
+      setTimeout(function(){guqin(fr,0.13,3.0,master);},i*160);
+    });
+    setTimeout(function(){pipa(880,0.10,1.6,master,5);},520);
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('button'); if(!b)return;
+    if(['gateGua','gateZiwei','zwModeZiwei','zwModeBazi','zwModeMatch','zwBack','btnGate'].includes(b.id))sweep();
+  },true);
+  var lastMatchShow=false,lastZwShow=false;
+  setInterval(function(){
+    var mr=document.getElementById('matchResult');
+    var show=!!(mr&&mr.classList.contains('show'));
+    if(show&&!lastMatchShow)matchChime();
+    lastMatchShow=show;
+    var zr=document.getElementById('zwResult');
+    var zshow=!!(zr&&zr.classList.contains('show'));
+    if(zshow&&!lastZwShow)sweep();
+    lastZwShow=zshow;
+  },600);
+  new MutationObserver(function(){syncBgm();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-wish-open']});
+  document.addEventListener('visibilitychange',function(){
+    if(!ctx&&!bgmAudio)return;
+    if(!ctx){if(document.hidden&&bgmAudio)bgmAudio.pause();return;}
+    if(document.hidden){ctx.suspend();if(bgmAudio)bgmAudio.pause();}
+    else if(enabled){ctx.resume();syncBgm();}
+  });
+  window.q11Sound={start:start,stop:stop,duck:duck,
+    test:function(){ /* 自测钩子：依次试五种音色 */
+      if(!ensure())return false;
+      if(ctx.state==='suspended')ctx.resume();
+      guqin(440,0.17,3.4,master);
+      setTimeout(function(){pipa(587.33,0.16,1.5,master,5);},700);
+      setTimeout(function(){xiao(587.33,0.07,2.6,bgmGain);},1500);
+      setTimeout(function(){bell(1174.66,0.09,3.0,master);},2400);
+      setTimeout(function(){woodfish(0.09,master);},3200);
+      return true;
+    }};
+})();
 </script>
 </body>
 
