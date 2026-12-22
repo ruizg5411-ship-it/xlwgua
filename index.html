@@ -1405,8 +1405,8 @@ addEventListener("DOMContentLoaded",function(){
 <link rel="alternate" hreflang="x-default" href="https://xlwgua.com/">
 <style id="locale753">
 #siteLanguage{display:none}
-html:not([data-wish-open]) body[data-state=gate] #siteLanguage{display:block;position:fixed;right:max(13px,env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top));z-index:999;color:#fff0c3;border:1px solid #f4db966b;background:#39102eab;border-radius:20px;font:14px system-ui;padding:6px 9px;min-height:36px}
-#siteLanguage option{color:#36172d;background:#fff2ca}
+html:not([data-wish-open]) body[data-state=gate] #siteLanguage{display:block;position:fixed;right:max(13px,env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top));z-index:999;color:#fff0c3;border:1px solid #f4db966b;background:#39102eab;border-radius:20px;font:14px system-ui;padding:6px 14px;min-height:36px;appearance:none;-webkit-appearance:none;text-align:center;text-align-last:center;text-indent:0}
+#siteLanguage option{color:#36172d;background:#fff2ca;text-align:center}
 html:lang(en) body :is(button,input,select,textarea,p,label,h1,h2,h3,.hint,.little,.lab,.mod,.coinSheet,.zwTitle,#askPanel,#ziwei,#wishPage,#guideText,#resultPanel,#modePill,#status,.tourCard){font-family:Georgia,'Times New Roman',serif!important;letter-spacing:normal!important}
 html:lang(en) :is(.quickRow,.zwTabs,.zwModeTabs,.choiceBtns,.resultBtns,.catRow) button{min-width:0!important;padding-inline:5px!important;font-size:14px!important;overflow-wrap:anywhere}
 html:lang(en) .bzWxRow .bzWxName{width:45px}
@@ -11214,20 +11214,13 @@ start().catch(()=>{root.lang='zh-CN';root.dataset.localeSource='fallback'});
    免费商用、可剪辑循环、署名可选（2026-12-23 下载核对）；本站截取前60秒交叉淡化成52秒无缝循环、压低音量。
    音效保留不变；背景音乐只在许愿树界面播放，其他界面不用。 */
 (function(){
-  var st=document.createElement('style');st.textContent='.zwWrap{padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}#resultScroll{padding-bottom:96px!important}';document.head.appendChild(st);
-  var btn=document.createElement('button');
-  btn.id='btnSound';btn.type='button';
-  btn.style.cssText='position:fixed;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:1001;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,217,138,.75);background:rgba(58,26,78,.88);color:#f7d98d;font-size:13px;letter-spacing:.08em';
-  document.body.appendChild(btn);
-  var enabled=true; try{enabled=localStorage.getItem('q11_sound')!=='off';}catch(e){}
+  var enabled=true; /* 音乐默认开，不设开关按钮 */
   var ctx=null,master=null,bgmGain=null,duckTimer=null,noiseBuf=null,bgmAudio=null,bgmBaseVol=0.55,bgmFadeTimer=null;
-  function label(){var en=document.documentElement.lang==='en';btn.textContent=enabled?(en?'♪ Music on':'♪ 音乐开'):(en?'♪ Music off':'♪ 音乐关');btn.setAttribute('aria-pressed',enabled?'true':'false');}
-  label();
   function ensure(){
     if(ctx)return true;
     var AC=window.AudioContext||window.webkitAudioContext; if(!AC)return false;
     ctx=new AC();
-    master=ctx.createGain(); master.gain.value=0.10; /* 总音量轻，不盖解卦 */
+    master=ctx.createGain(); master.gain.value=0.45; /* 音效音量：听得清但不盖解卦 */
     var comp=ctx.createDynamicsCompressor();
     comp.threshold.value=-24; comp.ratio.value=4;
     master.connect(comp); comp.connect(ctx.destination);
@@ -11368,7 +11361,7 @@ start().catch(()=>{root.lang='zh-CN';root.dataset.localeSource='fallback'});
   }
   function ensureBgm(){
     if(bgmAudio)return bgmAudio;
-    bgmAudio=new Audio('assets/bgm-bamboo-bridge.mp3');
+    bgmAudio=new Audio('assets/bgm-bamboo-bridge.mp3?v=755c'); /* 选定的免费版权中式曲，无小提琴 */
     bgmAudio.loop=true; bgmAudio.preload='none'; bgmAudio.volume=bgmBaseVol;
     return bgmAudio;
   }
@@ -11404,25 +11397,33 @@ start().catch(()=>{root.lang='zh-CN';root.dataset.localeSource='fallback'});
     if(duckTimer)clearTimeout(duckTimer);
     duckTimer=setTimeout(function(){fadeBgm(bgmBaseVol,1200);},12000);
   }
-  btn.addEventListener('click',function(e){
-    e.stopPropagation();
-    enabled=!enabled;
-    try{localStorage.setItem('q11_sound',enabled?'on':'off');}catch(_){}
-    label();
-    if(enabled){start();bell(1567.98,0.06,1.8,master);} else stop();
-  });
-  document.addEventListener('pointerdown',function(){if(enabled)start();},{once:false});
-  document.addEventListener('click',function(e){
-    if(!enabled||!ctx)return;
-    var b=e.target.closest&&e.target.closest('button'); if(!b||b.id==='btnSound')return;
-    if(['zwGo','matchGo'].includes(b.id)){
-      /* 排盘/合盘：琵琶轮指三音上行 */
+  function playFor(b){
+    if(!b||b.disabled)return;
+    start(); if(!ctx)return;
+    if(['zwGo','matchGo','btnStart','btnThrow','btnSpinDisc'].includes(b.id)){
       [587.33,739.99,880].forEach(function(fr,i){setTimeout(function(){pipa(fr,0.16,1.5,master,3);},i*150);});
     }else if(['btnMatchAi','detailToggle','btnSitGo'].includes(b.id)){
-      duck(); guqin(659.25,0.12,2.2,master);
+      duck(); guqin(659.25,0.14,2.2,master);
+    }else if(['gateGua','gateZiwei','zwModeZiwei','zwModeBazi','zwModeMatch','zwBack','btnGate','btnBack','btnHome'].includes(b.id)){
+      xiao(880,0.06,0.9,master,true); woodfish(0.10,master);
     }else{
-      woodfish(0.07,master); /* 普通按钮：木鱼轻敲 */
+      woodfish(0.12,master); /* 所有普通按键：木鱼轻敲 */
     }
+  }
+  var SEL='button,a,[role=button],input[type=checkbox],input[type=radio],#wishHint,.account,.avatar,.little';
+  document.addEventListener('pointerdown',function(e){
+    start();
+    var b=e.target.closest&&e.target.closest(SEL);
+    if(b)playFor(b);
+  },true);
+  document.addEventListener('change',function(e){
+    var b=e.target.closest&&e.target.closest('select,input[type=checkbox],input[type=radio]');
+    if(b&&b.type!=='checkbox'&&b.type!=='radio')playFor(b);
+  },true);
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Enter'&&e.key!==' ')return;
+    var b=e.target.closest&&e.target.closest('button,a,[role=button]');
+    if(b)playFor(b);
   },true);
   /* 动态音效：进页/转场笛声轻滑；匹配音效：合盘结果铜铃+古琴和弦 */
   function sweep(){
@@ -11437,10 +11438,6 @@ start().catch(()=>{root.lang='zh-CN';root.dataset.localeSource='fallback'});
     });
     setTimeout(function(){pipa(880,0.10,1.6,master,5);},520);
   }
-  document.addEventListener('click',function(e){
-    var b=e.target.closest&&e.target.closest('button'); if(!b)return;
-    if(['gateGua','gateZiwei','zwModeZiwei','zwModeBazi','zwModeMatch','zwBack','btnGate'].includes(b.id))sweep();
-  },true);
   var lastMatchShow=false,lastZwShow=false;
   setInterval(function(){
     var mr=document.getElementById('matchResult');
