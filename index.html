@@ -1400,13 +1400,13 @@ addEventListener("DOMContentLoaded",function(){
   }).observe(node);
 });
 </script>
+<script>/* Auto language: start region check early, no language button. */
+window.__q11Region=(()=>{const q=new URL(location.href).searchParams.get('lang');if(q==='en'||q==='zh')return Promise.resolve(null);const c=new AbortController();setTimeout(()=>c.abort(),3500);return fetch('/api/region',{signal:c.signal,cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'}).then(r=>r.ok?r.json():null).then(j=>String((j&&j.country)||'').trim().toUpperCase()).catch(()=>null)})();
+</script>
 <link rel="alternate" hreflang="en" href="https://xlwgua.com/?lang=en">
 <link rel="alternate" hreflang="zh-Hans" href="https://xlwgua.com/?lang=zh">
 <link rel="alternate" hreflang="x-default" href="https://xlwgua.com/">
 <style id="locale753">
-#siteLanguage{display:none}
-html:not([data-wish-open]) body[data-state=gate] #siteLanguage{display:block;position:fixed;right:max(13px,env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top));z-index:999;color:#fff0c3;border:1px solid #f4db966b;background:#39102eab;border-radius:20px;font:14px system-ui;padding:6px 14px;min-height:36px;appearance:none;-webkit-appearance:none;text-align:center;text-align-last:center;text-indent:0}
-#siteLanguage option{color:#36172d;background:#fff2ca;text-align:center}
 html:lang(en) body :is(button,input,select,textarea,p,label,h1,h2,h3,.hint,.little,.lab,.mod,.coinSheet,.zwTitle,#askPanel,#ziwei,#wishPage,#guideText,#resultPanel,#modePill,#status,.tourCard){font-family:Georgia,'Times New Roman',serif!important;letter-spacing:normal!important}
 html:lang(en) :is(.quickRow,.zwTabs,.zwModeTabs,.choiceBtns,.resultBtns,.catRow) button{min-width:0!important;padding-inline:5px!important;font-size:14px!important;overflow-wrap:anywhere}
 html:lang(en) .bzWxRow .bzWxName{width:45px}
@@ -1444,6 +1444,11 @@ html:lang(en) .bzGod,html:lang(en) .bzSub{font-size:11px;overflow-wrap:anywhere}
 html:lang(en) .zwPalace,html:lang(en) .zwSubPalace{font-size:12px;letter-spacing:normal!important}
 html:lang(en) #zwOne:before,html:lang(en) #bzOne:before{font-size:16px;margin-bottom:6px}
 html:lang(en) #modeTitle,html:lang(en) #modeQuestion{letter-spacing:normal!important}
+html:lang(en) button{line-height:1.25}
+html:lang(en) :is(.zwTabs,.zwModeTabs,.quickRow,.resultBtns,.choiceBtns) button{height:auto;min-height:40px;white-space:normal}
+html:lang(en) #gate .hint{max-width:92vw;text-align:center}
+html:lang(en) input::placeholder{font-size:14px}
+@media(max-width:430px){html:lang(en) .zwTitle{font-size:19px!important}html:lang(en) button{font-size:14px}}
 </style>
 </head>
 <body data-state="gate">
@@ -10487,18 +10492,15 @@ canvas.addEventListener('webglcontextrestored',()=>{if(visible)grove?.setVisible
  setInterval(sync,300);sync();
 })();
 </script>
-<select id="siteLanguage" aria-label="Language / 语言">
-<option value="zh">中文</option><option value="en">English</option><option value="auto">Auto · 自动</option>
-</select>
 <script>
 /* Q11 language control. No third-party location lookup. */
 (() => {
 'use strict';
 const root=document.documentElement, by=id=>document.getElementById(id);
 const pref='q11_display_language', legal=s=>s==='en'||s==='zh', url=new URL(location.href);
-const query=url.searchParams.get('lang'), pick=by('siteLanguage');
+const query=url.searchParams.get('lang');
 const read=()=>{try{return localStorage.getItem(pref)}catch{return null}};
-const browser=()=>/^zh\b/i.test(navigator.language)?'zh':'en';
+const browser=()=>{const list=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];for(const l of list){if(/^zh\b/i.test(l))return'zh';if(/^[a-z]{2,3}\b/i.test(l))return'en'}return'zh'};try{localStorage.removeItem(pref)}catch{}
 const choices={
  "玄灵问卦": "Xuanling",
  "铜钱卦": "Coins",
@@ -11066,7 +11068,7 @@ const roman=x=>x.replace(/紫微|天机|太阳|武曲|天同|廉贞|天府|太�
 function map(t,el){
  const s=t.trim(),id=el.id;
  if(!/[\u3400-\u9fff]/.test(s))return t;
- if(el.closest('#wishReadText,#wishReadName,#conclusion,#sitOut p:not(.sitFoot),textarea,script,style,svg,#siteLanguage'))return t;
+ if(el.closest('#wishReadText,#wishReadName,#conclusion,#sitOut p:not(.sitFoot),textarea,script,style,svg'))return t;
  if(id==='modeQuestion'||el.matches('#resultScroll .q'))return s.replace(/^(事业|感情|求财|日常) · /,(_,c)=>key(c)+' · ');
  if(id==='choiceQuestion')return s.replace('（示例问句）',' (example)');
  if(id==='shareNote')return 'The original question is omitted. Hold the image to save if needed.';
@@ -11147,7 +11149,7 @@ function translate(node){
   if(typeof next==='string'&&next!==old)node.data=next;
   return;
  }
- if(node.nodeType!==1||node.matches('script,style,textarea:not([placeholder]),svg,canvas,#siteLanguage'))return;
+ if(node.nodeType!==1||node.matches('script,style,textarea:not([placeholder]),svg,canvas'))return;
  for(const attr of ['aria-label','title','placeholder','alt']){
   const v=node.getAttribute(attr);if(!v)continue;
   const next=v.includes('人格卡')?roman(v.split('人格卡')[0])+' card':v.startsWith('卡通小神仙')?'Reading guide':v.startsWith('3D 八卦')?'Spin the dial or toss coins. Drag to rotate, pinch to zoom.':v.startsWith('透明底护身符')?'Charm preview. Hold to save.':key(v);
@@ -11168,7 +11170,6 @@ function translate(node){
 }
 function activate(lang,source){
  root.dataset.localeSource=source;root.lang=lang==='en'?'en':'zh-CN';
- pick.value=lang;
  const canonical=document.createElement('link');canonical.rel='canonical';canonical.href='https://xlwgua.com/?lang='+lang;document.head.append(canonical);
  if(lang!=='en')return;
  document.title='Xuanling · I Ching, Zi Wei & Ba Zi';
@@ -11186,21 +11187,12 @@ function activate(lang,source){
  });
  observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','aria-label','alt','title']});
 }
-pick.onchange=()=>{
- const u=new URL(location.href),v=pick.value;
- try{if(legal(v))localStorage.setItem(pref,v);else localStorage.removeItem(pref)}catch{}
- if(legal(v))u.searchParams.set('lang',v);else u.searchParams.delete('lang');
- location.replace(u.href);
-};
 async function start(){
  if(legal(query))return activate(query,'url');
- const saved=read();if(legal(saved))return activate(saved,'manual');
- const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),1200);
  try{
-   const r=await fetch('/api/region',{signal:controller.signal,cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'});
-   const cc=r.ok?String((await r.json()).country||'').trim().toUpperCase():'';
-   if(/^[A-Z]{2}$/.test(cc)&&!['XX','ZZ','EU','AP'].includes(cc))return activate(['CN','HK','MO','TW'].includes(cc)?'zh':'en','country');
- }catch{}finally{clearTimeout(timer)}
+   const cc=await window.__q11Region;
+   if(/^[A-Z]{2}$/.test(cc||'')&&!['XX','ZZ','EU','AP'].includes(cc))return activate(['CN','HK','MO','TW'].includes(cc)?'zh':'en','country');
+ }catch{}
  activate(browser(),'browser');
 }
 start().catch(()=>{root.lang='zh-CN';root.dataset.localeSource='fallback'});
