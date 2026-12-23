@@ -1,0 +1,16 @@
+# 玄灵问卦 Xuanling Wengua
+> 免费在线问卦与命理排盘网站，每天免费3卦。Free online I Ching divination, Ziwei Dou Shu and Bazi chart site; three free readings daily.
+
+- 主站 Home: https://xlwgua.com/
+- 介绍与FAQ About: https://xlwgua.com/about.html
+
+## 功能 Features
+- 铜钱起卦、数字起卦（周易六十四卦，结合自身情况解读）
+- 紫微斗数十二宫排盘、十四主星人格卡
+- 八字四柱排盘、五行喜用
+- 双人合盘（紫微+八字，契合指数，公历/农历）
+- 许愿树（写愿望挂红飘带）
+- 中英文按地区自动切换 English auto-detected by region
+
+## 免费额度
+每天免费3卦，合盘免费1次，紫微与八字每天可看2人，分享邀请好友得铜钱增加次数。
