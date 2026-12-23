@@ -7256,6 +7256,8 @@ zwGo=function(){
 
 /* ================= 同机合盘（本地算，不上传） ================= */
 var matchRel="姻缘", matchGender="男", matchData=null, matchCal="solar";
+function cnNum(n){var d="零一二三四五六七八九";n=Math.round(n);if(n>=100)return "一百";if(n<10)return d[n];var t=Math.floor(n/10),o=n%10;return (t>1?d[t]:"")+"十"+(o?d[o]:"");}
+function matchScoreText(n){return document.documentElement.lang==="en"?String(n):cnNum(n);}
 function matchSetCal(cal){if(matchCal!==cal)invalidateMatch(false);matchCal=cal;$("matchCalSolar").classList.toggle("on",cal==="solar");$("matchCalLunar").classList.toggle("on",cal==="lunar");$("matchCalSolar").setAttribute("aria-pressed",cal==="solar"?"true":"false");$("matchCalLunar").setAttribute("aria-pressed",cal==="lunar"?"true":"false");$("matchSolarField").style.display=cal==="solar"?"block":"none";$("matchLunarFields").style.display=cal==="lunar"?"flex":"none";matchError("");}
 var matchNeedsChart=false;
 function invalidateMatch(firstChanged){
@@ -7375,7 +7377,7 @@ function matchCompute(){
       (love?"缘分要靠经营，分数低不代表没戏。":"性格差异大，适合保持舒服的距离。");
     matchData={rel:matchRel,score:score,s1:s1,s2:s2,w1:w1,w2:w2,wxText:wxText,branchText:branchText,good:good,friction:friction,summary:summary};
     $("matchTitle").textContent=(love?"姻 缘 合 盘":"兄 弟 朋 友 合 盘");
-    $("matchScoreNum").textContent=score;
+    $("matchScoreNum").textContent=matchScoreText(score);
     $("matchStars").innerHTML="你 <b>"+(s1.join("·")||"空宫")+"</b> × 对方 <b>"+(s2.join("·")||"空宫")+"</b>";
     (function(){
       function msItem(stars,lab){
@@ -7408,7 +7410,7 @@ function matchCompute(){
 function buildMatchShare(){
   var r=chartPosterBase(),c=r[0],g=r[1],d=matchData;
   chartVText(g,d.rel==="姻缘"?"姻缘合盘":"兄弟朋友",300,74,46,"#ffeec4");
-  chartVText(g,"契合 "+d.score,228,62,34,"#f0d48a");
+  chartVText(g,"契合 "+cnNum(d.score),228,62,34,"#f0d48a");
   chartVText(g,(d.s1.join("·")||"空宫")+" × "+(d.s2.join("·")||"空宫"),172,62,26,"#fff3da");
   var one=d.summary.replace(/[，。；、]/g,"，"),per=13,cols=[];
   for(var k=0;k<one.length&&cols.length<2;k+=per)cols.push(one.slice(k,k+per));
@@ -7471,7 +7473,7 @@ $("matchCalLunar").addEventListener("click",function(){matchSetCal("lunar");});
 function matchAiLocal(d){
   if(document.documentElement.lang==="en"){var _st={"紫微":"Zi Wei","天机":"Tian Ji","太阳":"Tai Yang","武曲":"Wu Qu","天同":"Tian Tong","廉贞":"Lian Zhen","天府":"Tian Fu","太阴":"Tai Yin","贪狼":"Tan Lang","巨门":"Ju Men","天相":"Tian Xiang","天梁":"Tian Liang","七杀":"Qi Sha","破军":"Po Jun","空宫":"Empty"},_el={"木":"Wood","火":"Fire","土":"Earth","金":"Metal","水":"Water"},_rn=function(a){return (a||[]).map(function(x){return _st[x]||x}).join(", ")||"Empty"};return "Your compatibility score is "+d.score+". Zi Wei compares your Life-house stars ("+_rn(d.s1)+" and "+_rn(d.s2)+"); Ba Zi compares your day elements ("+(_el[d.w1]||d.w1)+" and "+(_el[d.w2]||d.w2)+"). Treat the score as a prompt for conversation, not a verdict: notice where you complement each other, name the friction early, and decide together how to handle it.";}
   var love=d.rel==="姻缘";
-  return "老君给你细讲：你们契合指数 "+d.score+" 分。紫微这边，"+d.starText+"八字这边，"+d.wxText+d.branchText+"互补上，"+d.compText+"要留意的是，"+d.friction+(love?"姻缘合盘看的是底子合不合，日子过得好不好，还得看两个人愿不愿意为对方改一点小习惯。":"朋友合盘看的是搭不搭，边界说清、账算明，关系就能长久。")+d.summary;
+  return "老君给你细讲：你们契合指数 "+cnNum(d.score)+" 分。紫微这边，"+d.starText+"八字这边，"+d.wxText+d.branchText+"互补上，"+d.compText+"要留意的是，"+d.friction+(love?"姻缘合盘看的是底子合不合，日子过得好不好，还得看两个人愿不愿意为对方改一点小习惯。":"朋友合盘看的是搭不搭，边界说清、账算明，关系就能长久。")+d.summary;
 }
 $("btnMatchAi").addEventListener("click",function(){
   if(!matchData)return;
