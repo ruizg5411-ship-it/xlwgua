@@ -527,7 +527,7 @@
   }
   #shareModal.show { display: flex; }
   #shareModal h3 { margin: 0; font-size: 16px; letter-spacing: .34em; color: #f3d48a; font-weight: 600; }
-  /* 棋盘格衬底只为看清透明边，保存的 PNG 本身是透明底、没有白底 */
+  /* 分享图由画布铺满底色。 */
   .sharePreview { padding: 0; border-radius: 20px; background: transparent; box-shadow: none; }
   #shareImg { display: block; max-height: 52vh; max-height: 52dvh; max-width: min(82vw, 380px); width: auto;
     -webkit-touch-callout: default; -webkit-user-select: auto; user-select: auto; }
@@ -996,6 +996,7 @@
     color: #3d0f2e; font-weight: 700; border-radius: 999px; padding: 4px 2px;
     background: #e3bdf2; margin-top: 2px;
   }
+  #matchAiOut .zwDim > b { width:auto; max-width:42%; padding-inline:9px; white-space:normal; word-break:normal; overflow-wrap:anywhere; border-radius:14px; }
   .zwDim span { flex: 1; min-width: 0; font-size: 15px; line-height: 1.75; color: #fdf3ff; }
   .zwDim.advice > b { background: #f0cd7e; }
   /* 命盘解读 / 八字解读：总评 + 逐项（结论 + 依据小字） */
@@ -1386,7 +1387,7 @@ body[data-state=ask] .cornerBtn,#ziwei .zwBack{min-height:44px}
  body[data-state=ask] #askPanel .catRow{margin:10px 0}
 }
 @media(prefers-reduced-motion:reduce){#gate .screen744 *{transition:none!important;animation:none!important}}
-</style><script>var _hmt=_hmt||[];(function(){var hm=document.createElement("script");hm.src="https://hm.baidu.com/hm.js?fef5de7d2577ee52b978017a675c30c9";document.head.appendChild(hm)})();window.Q11_AI="https://inherent-limpet-d3fgvoix6d53c796-1305609458.ap-shanghai.app.tcloudbase.com/ai-reading";</script><style>html,body{background:#2e123e!important}</style><style>#pfCalMark{display:none!important}#shareImg{border-radius:20px;overflow:hidden}
+</style><script>window.Q11_AI="https://inherent-limpet-d3fgvoix6d53c796-1305609458.ap-shanghai.app.tcloudbase.com/ai-reading";</script><style>html,body{background:#2e123e!important}</style><style>#pfCalMark{display:none!important}#shareImg{border-radius:20px;overflow:hidden}
 .zwModeTabs button{font-size:15px!important;letter-spacing:.12em!important;text-indent:.12em!important;padding:0 4px}
 .dateRow{display:flex;gap:8px}.dateRow select{flex:1;min-width:0}select{text-align:center;text-align-last:center;appearance:none;-webkit-appearance:none}
 .quickRow{display:flex;gap:8px;margin-top:14px}.quickRow button{flex:1;min-height:48px;border-radius:999px;border:1px solid #ffd98a;background:#f0cd7e;color:#3d0f2e;font-size:15px;font-weight:700;letter-spacing:.08em}
@@ -1821,7 +1822,7 @@ html:lang(en) input::placeholder{font-size:14px}
 
 <div id="shareModal" role="dialog" aria-label="护身符分享图预览">
   <h3>护 身 符</h3>
-  <div class="sharePreview"><img id="shareImg" alt="透明底护身符图片：卦象、结论与小神仙，护身符以外是透明的，可长按保存"></div>
+  <div class="sharePreview"><img id="shareImg" alt="护身符分享图，可长按保存"></div>
   <p id="shareNote" aria-live="polite"></p>
   <div class="shareBtns">
     <button id="btnShareDownload" type="button">保存护身符</button>
@@ -1831,12 +1832,8 @@ html:lang(en) input::placeholder{font-size:14px}
 
 <div id="chartShareModal" role="dialog" aria-label="命盘分享图预览">
   <h3 id="chartShareTitle">命 盘 分 享 图</h3>
-  <div class="sharePreview"><img id="chartShareImg" alt="分享图预览，卡片以外默认透明，可长按保存"></div>
+  <div class="sharePreview"><img id="chartShareImg" alt="分享图预览，可长按保存"></div>
   <p id="chartShareNote" aria-live="polite"></p>
-  <div class="shareBtns">
-    <button id="btnChartBirth" type="button" class="ghost" aria-pressed="false">带出生资料：关</button>
-    <button id="btnChartSolid" type="button" class="ghost" aria-pressed="false">底色：透明</button>
-  </div>
   <div class="shareBtns">
     <button id="btnChartDownload" type="button">保存分享图</button>
     <button id="btnChartClose" type="button" class="ghost">关闭</button>
@@ -4136,7 +4133,8 @@ function aiReading(tier,ben,bian,prim,done){
    .then(function(j){
      if(timer)clearTimeout(timer);
      if(result!==myResult){if(done)done(null);return;}
-     if(!j||j.ok!==true||typeof j.text!=='string'||!j.text.trim()){if(done)done(null);return;}
+     if(!j||j.ok!==true||typeof j.text!=='string'||!j.text.trim()||
+        (payload.locale==='en'&&/[\u3400-\u9fff]/.test(j.text))){if(done)done(null);return;}
      if(done){done(j.text);return;}
      var el=$("conclusion");if(el)el.textContent=j.text;
      var tag=$("aiTag");if(tag)tag.textContent=(myResult.godName||"老君")+"结合你的问题解卦";
@@ -4687,10 +4685,9 @@ function downloadShare(){
   try{blob=shareBlob();
     file=new File([blob],"护身符-"+result.ben.short+".png",{type:"image/png"});
   }catch(e){}
-  var coarse=window.matchMedia&&window.matchMedia("(pointer: coarse)").matches;
   var canFileShare=false;
   try{canFileShare=!!(file&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]}));}catch(e){}
-  if(coarse&&canFileShare){
+  if(canFileShare){
     navigator.share({files:[file],title:"护身符"}).then(function(){
       note.textContent="已打开系统分享，可在分享面板里保存图片。";
     }).catch(function(err){
@@ -6224,20 +6221,9 @@ function renderChartShare(){
   $("chartShareImg").src=chartShare.dataURL;
   $("chartShareImg").classList.remove("attn");
   $("chartShareTitle").textContent=chartShare.kind==="ziwei"?"命 盘 分 享 图":"八 字 分 享 图";
-  var bb=$("btnChartBirth"),sb=$("btnChartSolid");
-  bb.textContent="带出生资料："+(chartShare.includeBirth?"开":"关");
-  bb.setAttribute("aria-pressed",chartShare.includeBirth?"true":"false");
-  sb.textContent="底色："+(chartShare.solid?(chartShare.kind==="ziwei"?"深色":"米白"):"透明");
-  sb.setAttribute("aria-pressed",chartShare.solid?"true":"false");
-  $("chartShareNote").textContent=
-    (chartShare.includeBirth?"已带上出生年月日时，分享前请确认不介意被看到。"
-      :"默认不带出生年月日时等私人信息。")+
-    (chartShare.solid?"当前是整图底色。"
-      :"长按上方图片也可保存。")+
-    "若保存没反应，请长按上方图片保存。";
+  $("chartShareNote").textContent="分享图不含出生资料、命盘和四柱。若保存没反应，请长按上方图片保存。";
 }
 function openChartShare(kind){
-  $("btnChartBirth").style.display="";$("btnChartSolid").style.display="";
   if(kind==="ziwei"&&!zwChart)return;
   if(kind==="bazi"&&!bzChart)return;
   chartShare.kind=kind;
@@ -6267,11 +6253,10 @@ function downloadChartShare(){
     blob=new Blob([arr],{type:"image/png"});
     file=new File([blob],name,{type:"image/png"});
   }catch(e){}
-  var coarse=window.matchMedia&&window.matchMedia("(pointer: coarse)").matches;
   var canFileShare=false;
   try{canFileShare=!!(file&&navigator.share&&navigator.canShare&&
     navigator.canShare({files:[file]}));}catch(e){}
-  if(coarse&&canFileShare){
+  if(canFileShare){
     navigator.share({files:[file],title:name}).then(function(){
       note.textContent="已打开系统分享，可在分享面板里保存图片。";
     }).catch(function(err){
@@ -6500,10 +6485,6 @@ window.addEventListener("resize",function(){
 });
 $("btnZwShare").addEventListener("click",function(){openChartShare("ziwei");});
 $("btnBzShare").addEventListener("click",function(){openChartShare("bazi");});
-$("btnChartBirth").addEventListener("click",function(){
-  chartShare.includeBirth=!chartShare.includeBirth;renderChartShare();});
-$("btnChartSolid").addEventListener("click",function(){
-  chartShare.solid=!chartShare.solid;renderChartShare();});
 $("btnChartDownload").addEventListener("click",function(){downloadChartShare();});
 $("btnChartClose").addEventListener("click",function(){
   $("chartShareModal").classList.remove("show");});
@@ -7459,6 +7440,8 @@ function fillDateSelects(yId,mId,dId,hiddenId){
 }
 fillDateSelects('zwY','zwM','zwD','zwDate');
 window.syncDateSelects=function(){var b='';try{b=localStorage.getItem('q11_birth')||''}catch(e){}var p=b.split('-');if(p.length!==3)return;var y=$('zwY'),m=$('zwM'),d=$('zwD');if(!y)return;y.value=p[0];m.value=String(+p[1]);m.dispatchEvent(new Event('change'));d.value=String(+p[2]);d.dispatchEvent(new Event('change'));};
+// Refill the shared solar selectors before attaching the match invalidation listeners.
+try{if(localStorage.getItem('q11_birth_cal')!=='lunar'&&validSolarBirth(localStorage.getItem('q11_birth')||''))window.syncDateSelects();}catch(_){}
 fillDateSelects('matchY','matchM','matchD','matchDate');
 function observeMatchInputs(ids,firstChanged){
   ids.forEach(function(id){
@@ -7519,7 +7502,6 @@ $("btnMatchShare").addEventListener("click",function(){
   chartShare.dataURL=c.toDataURL("image/png");
   $("chartShareImg").src=chartShare.dataURL;
   $("chartShareTitle").textContent="双 人 合 盘 卡";
-  $("btnChartBirth").style.display="none";$("btnChartSolid").style.display="none";
   $("chartShareNote").textContent="双人卡不带出生资料、命盘和四柱。若保存没反应，请长按上方图片保存。";
   $("chartShareModal").classList.add("show");
   });
@@ -7595,7 +7577,7 @@ document.getElementById('pfClose').onclick=function(){document.getElementById('p
 </script>
 <style id="ui744">#gate .screen744{&{--ink:#f7d98d;--chalk:#fff0cf;--orb:clamp(250px,min(29vw,42vh),380px);--logo:clamp(206px,21vw,302px);isolation:isolate; min-height:100dvh;display:grid;place-items:center;position:relative;overflow:hidden;
 background:radial-gradient(ellipse 63% 92% at 76% 53%,#65296388,transparent 74%),radial-gradient(ellipse 81% 105% at 20% 37%,#ec554475,transparent 71%),linear-gradient(108deg,#b12b31 3%,#9e1f31 27%,#681a37 51%,#401538 70%,#251036 100%)}
-&:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 74% 86% at 50% 43%,transparent 40%,#14041154);pointer-events:none}
+&:before{content:"";position:absolute;inset:0;background:linear-gradient(#2e123e00 74%,#2e123e 96%,#2e123e 100%),radial-gradient(ellipse 74% 86% at 50% 43%,transparent 40%,#14041154);pointer-events:none}
 .grain,.dust{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .grain{opacity:.018;mix-blend-mode:screen}
 .stage{position:relative;width:min(91vw,1280px);display:grid;grid-template-columns:1fr var(--orb) 1fr;justify-items:center;align-items:center;column-gap:clamp(12px,2.4vw,36px)}
@@ -7614,6 +7596,7 @@ button:focus-visible{outline:2px solid var(--chalk);outline-offset:4px}
 .axis{position:absolute;left:50%;top:50%;height:100dvh;transform:translate(-50%,-50%);width:1px;pointer-events:none;display:flex;justify-content:space-between;flex-direction:column}
 .axis span{height:calc((100% - var(--orb)) / 2 - 18px);position:relative;background:linear-gradient(transparent,#eec28563)}
 .axis span+span{transform:rotate(180deg)}
+@media(min-width:900px){.axis span+span{background:linear-gradient(transparent 24%,#eec28563)}}
 .axis span:after{content:"";position:absolute;width:6px;height:6px;bottom:0;left:-2.5px;background:var(--ink);transform:rotate(45deg);box-shadow:0 0 12px #ffca68}
 @media(max-height:620px){&{--orb:clamp(250px,28vw,255px);--logo:215px}}
 }
@@ -8199,7 +8182,7 @@ for(let item of ['.zwLead','.zwModeTabs','.zwWrap>.funcNote'])box.append(documen
  document.getElementById('mmSave').onclick=function(){
    var name=mmName.value.trim(),birth=mmY.value+'-'+String(mmM.value).padStart(2,'0')+'-'+String(mmD.value).padStart(2,'0');
    try{
-     apply(name?{q11_account:name,q11_birth:birth}:{q11_birth:birth});
+     apply(name?{q11_account:name,q11_birth:birth,q11_birth_cal:'solar'}:{q11_birth:birth,q11_birth_cal:'solar'});
      dirty=false;syncName();
    }catch(e){this.textContent='无法保存，请重试';return}
    var pf=document.getElementById('pfName');if(pf&&name)pf.value=name;
@@ -8230,7 +8213,7 @@ for(let item of ['.zwLead','.zwModeTabs','.zwWrap>.funcNote'])box.append(documen
   user-select:none;-webkit-user-select:none;touch-action:pan-y;overscroll-behavior:none;
 }
 /* Leave the uncovered part of a short viewport the same color as the water. */
-html[data-wish-open]{--wish-end:#0f1827}
+html[data-wish-open]{--wish-end:#30465d}
 html[data-wish-open]:root,html[data-wish-open] body{background:var(--wish-end)!important}
 html[data-wish-open] :is(#gate,#scene,#btnMember,#btnFeedback){visibility:hidden!important;opacity:0!important;pointer-events:none!important}
 #wishPage *{box-sizing:border-box;text-shadow:none;box-shadow:none}
@@ -8240,20 +8223,21 @@ html[data-wish-open] :is(#gate,#scene,#btnMember,#btnFeedback){visibility:hidden
 #wishPage .wSilk button:focus-visible{outline-color:var(--wine)}
 #wishCanvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;touch-action:none;cursor:grab;transform:none!important;mask-image:none!important;-webkit-mask-image:none!important}
 #wishCanvas:active{cursor:grabbing}
-#wishPage #wishReset{display:flex;position:absolute;align-items:center;justify-content:center;gap:5px;left:max(16px,env(safe-area-inset-left));top:calc(17px + env(safe-area-inset-top));z-index:3;min-height:43px;padding:0 16px 0 13px;color:var(--paper);background:#27394f;border:0;border-radius:24px;font:15px var(--song)}
-#wishPage.wZoom #wishHint{display:inline-block;border-radius:18px;padding:6px 12px;background:#27394f;color:var(--paper);margin:0}
+#wishPage #wishReset{display:flex;position:absolute;align-items:center;justify-content:center;gap:5px;left:max(16px,env(safe-area-inset-left));top:calc(17px + env(safe-area-inset-top));z-index:3;min-height:43px;padding:0 16px 0 13px;color:var(--paper);background:#844533;border:0;border-radius:24px;font:15px var(--song)}
+#wishPage.wZoom #wishHint{display:inline-block;border-radius:18px;padding:6px 12px;background:#844533;color:var(--paper);margin:0}
 #wishPage.wZoom #wishWrite{display:none}
 @media(max-height:480px){#wishPage.wZoom #wishHint{display:none}}
-#wishPage .wClose{padding:0;border-radius:50%;height:43px;width:43px;display:grid;place-items:center;color:var(--paper);border:0;background:#27394f;font:19px/1 var(--song)}
+#wishPage .wClose{padding:0;border-radius:50%;height:43px;width:43px;display:grid;place-items:center;color:var(--paper);border:0;background:#844533;font:19px/1 var(--song)}
 #wishPage .wClose svg{width:20px;height:20px;display:block}
 #wishClose{position:absolute;right:max(16px,env(safe-area-inset-right));top:calc(17px + env(safe-area-inset-top));z-index:3}
 #wishPage .wFoot{position:absolute;left:0;right:0;bottom:calc(clamp(15px,3vh,32px) + env(safe-area-inset-bottom,0px));text-align:center;pointer-events:none;z-index:2}
 #wishPage .wFoot button{pointer-events:auto}
 #wishPage .wButton{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:49px;min-width:184px;padding:10px 28px 11px;background:var(--gold);border:0;border-radius:25px;color:var(--wine);font:400 22px/1.2 var(--script);letter-spacing:.11em;text-indent:.1em}
-#wishPage #wishWrite{color:#b41421;min-width:150px;min-height:40px;padding:7px 22px 8px;font-size:17px;border-radius:20px}
+#wishPage #wishWrite{color:#fff9e9;background:#c43c2d;min-width:150px;min-height:40px;padding:7px 22px 8px;font-size:17px;border-radius:20px}
 #wishPage .wButton:disabled{background:#ac6b63;cursor:wait}
 #wishPage .wButton:active:not(:disabled){background:#ffd07d}
-#wishHint{font-size:13px;letter-spacing:.1em;line-height:1.5;margin:13px auto 0;color:#fff4dc;pointer-events:none}
+#wishPage #wishWrite:active{background:#a73223}
+#wishHint{font-size:13px;letter-spacing:.1em;line-height:1.5;margin:13px auto 0;color:#e7eef4;pointer-events:none}
 #wishPage .wMessage{position:absolute;inset:calc(env(safe-area-inset-top,0px) + max(65px,13vh)) 5% auto;text-align:center;pointer-events:none;z-index:3}
 #wishPage .wMessage span{display:inline-block;background:var(--wine);color:#fff3d2;padding:7px 16px;font-size:14px;border-radius:20px}
 #wishPage .wCurtain{display:flex;position:absolute;inset:var(--wTop,0) 0 auto;height:var(--wH,100%);z-index:6;align-items:center;justify-content:center;padding:18px max(14px,env(safe-area-inset-left));overflow:auto;background:rgba(11,23,40,.68);touch-action:pan-y}
@@ -8523,7 +8507,7 @@ function makeGrove(T, canvas) {
     const q=attach(new T.PlaneGeometry(2,2),shader(vsScreen,frag,data,{depthWrite:false,depthTest:false,...opt}),parent,order);
     q.frustumCulled=false;return q;
   }
-  // An original painted mist field and distant pavilions, regenerated for the viewport.
+  // Layers of blue-grey mist, regenerated for the viewport.
   // The water is composited from this frame's actual geometry at the end of the light pass.
   const stage=U(new T.Vector4(390,844,551,163)),viewRect=U(new T.Vector4(0,0,1,1));
   const foot=U(new T.Vector2(0,0)),screenDensity=U(1);
@@ -8555,13 +8539,13 @@ function makeGrove(T, canvas) {
     const key=Math.round(w/h*512);
     if(painted===key)return;
     painted=key;
-    const c=horizonMap.image.getContext('2d'),unit=min(w,h);
+    const c=horizonMap.image.getContext('2d');
     c.save();c.scale(c.canvas.width/w,c.canvas.height/h);
     const gradient=(a,b,stops)=>{
       const g=c.createLinearGradient(0,a,0,b);for(let i=0;i<stops.length;i+=2)g.addColorStop(stops[i],stops[i+1]);
       return g;
     };
-    c.fillStyle=gradient(0,h,[0,'#354e66',.156,'#62829a',.29,'#8ca4b5',.442,'#b9bcc3',.576,'#75889c',.67,'#384e69',.87,'#152539',1,'#101b29']);
+    c.fillStyle=gradient(0,h,[0,'#607e99',.21,'#819ab2',.36,'#98aec2',.49,'#b5c5d5',.58,'#adbdcc',.66,'#859ab1',.752,'#5a728a',.853,'#435a72',.944,'#30465d',1,'#30465d']);
     c.fillRect(0,0,w,h);
     function wash(x,y,rx,ry,color,weight,angle=0){
       c.save();c.translate(x*w,y*h);c.rotate(angle);c.scale(rx*w,ry*h);c.globalAlpha*=weight;
@@ -8570,99 +8554,16 @@ function makeGrove(T, canvas) {
       g.addColorStop(.79,color+'28');g.addColorStop(1,color+'00');
       c.fillStyle=g;c.fillRect(-1,-1,2,2);c.restore();
     }
-    wash(.06,.03,.65,.32,'#91afbf',.38,-.28);
-    wash(.82,.095,.64,.38,'#304866',.54,.11);
-    wash(.17,.343,.66,.166,'#cee0ec',.65,.025);
-    wash(.64,.471,.69,.336,'#e49c8d',.78,-.65);
-    wash(1.01,.27,.357,.221,'#ffa879',.71,-.43);
-    wash(.815,.365,.369,.19,'#fdd6bb',.96,-.27);
-    wash(.825,.505,.41,.246,'#ff8154',.9,-.51);
-    wash(.06,.522,.46,.21,'#5a748f',.82,.31);
-    wash(.03,.672,.58,.236,'#233955',.72,.11);
-    // One continuous roof stroke, with lifted corners, end ornaments and a fine tile line.
-    function pavilion(x,y,r,opacity,double,ember,far){
-      c.save();c.translate(w*x,h*y);c.scale(r,r);c.globalAlpha=opacity;
-      if('filter' in c)c.filter='blur('+(far?3.7:double ? .635:1.468)+'px)';
-      function roof(top,span,lift){
-        c.save();c.translate(0,top);c.scale(span,span*lift);
-        // Narrow finials break the outline before the ink descends to the eaves.
-        if(!double){
-          c.fillStyle='#283e57';c.beginPath();c.moveTo(0,-.706);c.lineTo(.058,-.552);
-          c.quadraticCurveTo(.193,-.412,.454,-.326);c.lineTo(-.451,-.334);
-          c.quadraticCurveTo(-.127,-.458,-.046,-.563);c.fill();
-          c.beginPath();c.arc(0,-.607,.047,0,TAU);c.fill();
-        }
-        c.beginPath();c.moveTo(-1.03,-.278);
-        c.bezierCurveTo(-.864,-.037,-.648,-.136,-.403,-.387);
-        c.quadraticCurveTo(-.356,-.444,-.308,-.499);
-        c.bezierCurveTo(-.243,-.461,.252,-.454,.307,-.499);
-        c.quadraticCurveTo(.346,-.45,.416,-.386);
-        c.bezierCurveTo(.651,-.138,.887,-.034,1.03,-.306);
-        c.quadraticCurveTo(.962,-.05,.754,-.019);
-        c.bezierCurveTo(.435,.031,-.397,.032,-.752,-.014);
-        c.quadraticCurveTo(-.949,-.061,-1.03,-.278);
-        c.fillStyle='#263e57';c.fill();
-        c.lineJoin='round';c.strokeStyle='#2c435a';c.lineWidth=.018;c.stroke();
-        c.beginPath();c.moveTo(-.914,-.103);c.quadraticCurveTo(0,.026,.918,-.123);
-        c.lineWidth=.012;c.strokeStyle='#4e677c';c.stroke();
-        c.strokeStyle='#43556a';c.lineWidth=.009;
-        for(let k=-12;k<=12;k++){
-          let a=k/12;c.beginPath();c.moveTo(a*.315,-.47);
-          c.quadraticCurveTo(a*.436,-.176,a*.793,-.049-a*a*.036);c.stroke();
-        }
-        c.fillStyle='#273b52';
-        for(let k=-15;k<16;k++){
-          c.fillRect(k*.046,.011-.047*k*k/225,.019,.034);
-        }
-
-        for(const a of [-1,1]){
-          c.save();c.scale(a,1);c.lineWidth=.012;c.strokeStyle='#23394f';
-          c.beginPath();c.moveTo(.305,-.479);c.lineTo(.337,-.581);c.lineTo(.293,-.535);
-          c.moveTo(1.,-.231);c.lineTo(1.074,-.404);c.lineTo(1.018,-.342);
-          c.moveTo(.874,-.117);c.lineTo(.954,-.218);c.lineTo(.934,-.203);c.stroke();c.restore();
-        }
-        c.restore();
-      }
-      c.fillStyle=gradient(.068,1.356,[0,'#30455c',.307,ember?'#805157':'#344f69',.67,ember?'#e57c5e61':'#60789275',1,'#a2a3b000']);
-      c.fillRect(-.614,.011,1.228,1.376);
-      if(ember){
-        c.fillStyle=gradient(.071,.969,[0,'#562d34c7',.594,'#ff714686',1,'#ff894500']);
-        c.fillRect(-.534,.063,1.068,.922);
-        for(let j=-3;j<4;j++){
-          c.fillStyle=gradient(0,.812,[0,'#2e223879',1,'#f2674100']);
-          c.fillRect(j*.165-.019,0,.036,.759);
-        }
-      }
-      if(double){
-        c.fillStyle='#30435b';c.fillRect(-.474,-.298,.948,.326);
-        roof(-.291,.857,.88);
-      }
-      roof(.078,1,double ? .821 : 1.18);
-      if(!far){
-        c.fillStyle=gradient(.08,.73,[0,'#263b55e0',.51,'#394b6523',1,'#32527500']);
-        c.fillRect(-.651,.066,1.302,.699);
-        for(let k=-2;k<=2;k++){
-          c.fillStyle=gradient(.13,.62,[0,'#222f4588',1,'#50587400']);
-          c.fillRect(k*.283-.024,.105,.048,.56);
-        }
-      }
-      c.restore();
-    }
-    const wide=clamp((w/h-.548)/.794);
-    pavilion(mix(.039,.087,wide),mix(.33,.413,wide),unit*.059,.345,false,false,true);
-    pavilion(mix(.247,.252,wide),mix(.246,.293,wide),unit*.094,.568,false,false,false);
-    wash(.211,.313,.253,.116,'#b2c7d5',.696,-.149);
-    wash(.148,.377,.393,.089,'#e3e2de',.543,.158);
-    pavilion(mix(.781,.793,wide),mix(.311,.336,wide),unit*.148,.78,true,true,false);
-    wash(mix(.78,.79,wide),.371,.174,.087,'#ed442c',.73,-.123);
-    wash(.78,.426,.315,.112,'#ffd9b8',.846,-.169);
-    wash(.632,.458,.402,.137,'#fff2da',.806,-.381);
-    wash(.742,.606,.424,.12,'#39405e',.681,-.091);
-    wash(.913,.537,.364,.142,'#e46141',.417,.19);
-    wash(.547,.658,.548,.038,'#ff8160',.581,-.031);
-    wash(.424,.703,.409,.101,'#40506a',.632,-.081);
-    wash(.901,.687,.298,.106,'#e77651',.454,-.282);
-    wash(.054,.723,.37,.121,'#254461',.58,.135);
+    // The distant air is cool. The right bank catches the last light through the mist.
+    wash(.06,.18,.71,.41,'#c6d3df',.43,-.3);
+    wash(.84,.12,.53,.47,'#465e7b',.53,.24);
+    wash(.04,.49,.53,.26,'#536e8f',.69,.18);
+    wash(.24,.30,.52,.23,'#d7dfe8',.34,.35);
+    wash(.86,.36,.46,.28,'#d0d9e6',.32,-.61);
+    wash(.1,.68,.43,.24,'#354c68',.71,-.26);
+    wash(.81,.60,.57,.243,'#ead3cf',.53,.33);
+    wash(.99,.682,.41,.206,'#ecc9b9',.28,.4);
+    wash(.18,.79,.58,.18,'#344d69',.47,-.22);
     c.restore();horizonMap.needsUpdate=true;
   }
   const backdrop=quad({stage,viewRect,foot,hazeTex,grainTex},`
@@ -8675,28 +8576,46 @@ function makeGrove(T, canvas) {
       vec2 uv=viewRect.xy+vec2(vUv.x,1.-vUv.y)*viewRect.zw;
       vec2 xy=vec2((uv.x-.5)*stage.x,uv.y*stage.y-stage.z)/stage.w;
       vec2 ref=vec2(uv.x,1.-uv.y);
-      vec3 field=texture2D(hazeTex,ref).rgb;
       vec2 drift=vec2(uTime*.00381,-uTime*.00212);
-      float mist=texture2D(grainTex,xy*vec2(.232,.714)+drift).x;
-      float low=texture2D(grainTex,ref*vec2(.742,1.34)-drift*.74).x;
-      float fog=smoothstep(.185,.35,uv.y)*(1.-smoothstep(.4,.723,uv.y));
-      field+=vec3(.156,.151,.166)*((mist-.5)*(.175+fog)+(low-.5)*.53);
-      field=mix(field,vec3(.926,.878,.834),fog*.294*smoothstep(.47,.76,low));
-      float fire=length((xy-vec2(.32,-.484))*vec2(.694,1.56));
-      field+=vec3(.115,.054,.019)*max(0.,1.-fire)*(.947+.053*cos(uTime*.693));
+      // Two scales of advected vapor. Displace their sampling positions to avoid straight bands.
+      vec2 air=vec2(uv.x*mix(.53,1.,smoothstep(.45,1.8,stage.x/stage.y)),uv.y);
+      float farMist=texture2D(grainTex,air*vec2(.57,.74)+drift).r-.5;
+      float nearMist=texture2D(grainTex,air*vec2(1.23,2.03)+vec2(.32,.69)+vec2(.19,.27)*farMist-drift).r-.5;
+      float eddy=texture2D(grainTex,vec2(air.x-.33*air.y,air.y+.26*air.x)*vec2(.61,1.08)-.47*drift).r-.5;
+      float fold=farMist*.072+nearMist*.028+eddy*.074;
+      float airY=uv.y+fold;
+      vec2 skyUV=clamp(ref+vec2(.096*eddy+.025*nearMist,-fold),0.,1.);
+      vec3 field=texture2D(hazeTex,skyUV).rgb;
+      float volume=smoothstep(.08,.37,uv.y)*(1.-smoothstep(.61,.82,uv.y));
+      field+=vec3(.127,.117,.102)*(farMist+.37*nearMist)*(.38+volume);
+      // Broad veils at different depths. Vapor density shapes both the edges and the light.
+      // Veils meet and part in opposing currents with no shared direction.
+      vec2 curl=vec2(eddy+.47*nearMist,farMist-.63*eddy);
+      float crossFlow=texture2D(grainTex,vec2(.61*air.x+.43*air.y,.72*air.y-.59*air.x)+.24*curl+drift.yx).r-.5;
+      float veil=airY-.29+.21*crossFlow+.083*eddy;
+      float lint=smoothstep(-.19,.29,.63*nearMist+eddy-.7*crossFlow);
+      field=mix(field,vec3(.91,.928,.97),exp(-36.*veil*veil)*(.09+.29*lint));
+      float wisp=airY-.5-.19*farMist+.12*nearMist+.11*crossFlow;
+      field=mix(field,vec3(.86,.892,.96),exp(-59.*wisp*wisp)*(.13+.42*smoothstep(-.28,.31,farMist+crossFlow-.37*nearMist)));
+      float dist=xy.x-.49+.44*eddy+.19*farMist;
+      float lift=xy.y+.415-.24*dist+fold*3.1;
+      float scatter=exp(-.68*dist*dist-1.65*lift*lift);
+      float litMist=smoothstep(-.34,.39,eddy+.42*nearMist+.14*farMist);
+      float warmth=scatter*(.54+.23*litMist+.045*sin(uTime*.22))*smoothstep(-1.56,-.28,dist);
+      field=mix(field,vec3(1.,.842,.782),warmth);
+      float shore=xy.y+fold*1.45+.12*eddy;
+      float haze=exp(-shore*shore*8.8)*(1.-smoothstep(.44,2.1,abs(xy.x)));
+      field=mix(field,vec3(.9,.91,.932),haze*(.43+nearMist*.31));
       vec2 delta=xy-foot;
-      float bloom=length(delta*vec2(.69,5.56));
-      float under=1.-smoothstep(.036,.48,abs(xy.y+.453));
-      field=mix(field,vec3(.111,.182,.279),under*smoothstep(.099,1.13,abs(xy.x))*.306);
-      float lineFog=texture2D(grainTex,xy*vec2(.465,8.3)+drift).x;
-      float surface=smoothstep(-.23,0.,xy.y);
-      field+=vec3(.186,.042,.009)*max(0.,1.-bloom)*(.21+1.23*lineFog)*surface;
-      field+=vec3(.172,.116,.065)*max(0.,1.-abs(xy.y)*7.5)*smoothstep(.36,.712,lineFog);
-      field*=1.-vec3(.326,.437,.451)*max(0.,1.-length(delta*vec2(2.05,15.7)));
-      field=mix(field,vec3(.056,.092,.147),smoothstep(.804,1.,uv.y));
-      field=mix(field,vec3(.11,.193,.28),.283*(1.-smoothstep(.078,.191,uv.y)));
-      float grain=texture2D(grainTex,gl_FragCoord.xy/256.).g;
-      field+=.062*(grain-.5);
+      float lineFog=texture2D(grainTex,xy*vec2(.465,8.3)+drift).r;
+      float path=xy.x-.48-.28*xy.y+.19*(lineFog-.5);
+      field+=vec3(.067,.053,.045)*exp(-path*path*3.3-shore*shore*2.2)*(.41+lineFog);
+      field*=1.-vec3(.255,.298,.321)*max(0.,1.-length(delta*vec2(2.05,15.7)));
+      vec2 paper=gl_FragCoord.xy/256.;
+      float grain=texture2D(grainTex,paper).g-.5;
+      float fiber=texture2D(grainTex,paper*vec2(.34,.69)).b-.5;
+      field+=(.07*grain+.039*fiber)*(.74+.26*volume);
+      field=mix(field,vec3(48.,70.,93.)/255.,smoothstep(.798,.956,uv.y));
       // A distinct alpha code prevents the water composite from appearing over a root.
       gl_FragColor=vec4(field,248./255.);
     }`);
@@ -8728,7 +8647,7 @@ function makeGrove(T, canvas) {
       float envelope=smoothstep(.041,.217,pos)*(1.-smoothstep(.858,.994,pos));
       float head=1.-.885*(1.-smoothstep(.063,.162,uv.y))*max(0.,1.-abs(uv.x-.5)*3.);
       float f=pulse*envelope*head*(1.-.49*smoothstep(.724,.86,uv.y));
-      vLight=f*(.401+.531*depth);
+      vLight=f*(.092+.59*depth*depth)*(.37+.63*smoothstep(.24,.56,uv.y));
       vKind=kind;vDepth=depth;
       float size=mix(3.83,10.7,depth*depth);
       if(kind>1.5){size=13.+9.*sparkle;vLight*=.86+.91*sparkle;}
@@ -8793,21 +8712,21 @@ function makeGrove(T, canvas) {
   function dip(knots){
     const pts=knots.map(([x,y,z,r])=>{
       const f=clamp((Math.hypot(x+13.25,z)-3)/14);
-      const reach=1.+.134*f;
-      return [-13.25+(x+13.25)*reach,y,z*(1.+.231*f),r*(1.+.042*f)];
+      const reach=1.+.29*f;
+      return [-13.25+(x+13.25)*reach,y,z*(1.+.39*f),r*(1.+.042*f)];
     });
     const [x,h,z,r]=pts.pop(),k=pts.length-1;
     const [ax,ay,az,ar]=pts[k],dx=x-ax,dz=z-az;
     const a=Math.atan2(dz,dx),turn=a+.414*sin(.41*z+.19*x);
-    const reach=1.94+.63*cos(.57*x-.19*z),s=clamp((ar+.42)*.47,.321,.733);
-    pts[k][1]=max(.483,ay);
+    const reach=2.66+.76*cos(.57*x-.19*z),s=clamp((ar+.42)*.47,.321,.733);
+    pts[k][1]=max(.76,ay);
     if(ar>.49&&Math.hypot(dx,dz)>4.1){
       const bend=.77*cos(.314*z-.63*x);
       pts.push([ax+dx*.6-bend*sin(a),mix(pts[k][1],.308,.56),az+dz*.6+bend*cos(a),mix(ar,s,.58)]);
     }
-    pts.push([x,max(.094,h),z,max(s,r)],
-      [x+reach*cos(turn),-1.59,z+reach*sin(turn),s*.76],
-      [x+2.13*reach*cos(turn),-4.11,z+2.13*reach*sin(turn),.153]);
+    pts.push([x,max(.45,h),z,max(s,r)],
+      [x+reach*cos(turn),-1.84,z+reach*sin(turn),s*.76],
+      [x+2.13*reach*cos(turn),-5.36,z+2.13*reach*sin(turn),.153]);
     return pts;
   }
   // Sweep each tapered limb through parallel-transported cross sections.
@@ -9003,7 +8922,7 @@ function makeGrove(T, canvas) {
       float edge=shore.y+swell;
       if(edge<0.)discard;
       float wet=1.-smoothstep(.019,.234,edge);
-      color=mix(color,vec3(.081,.071,.124)+color*.26,wet);
+      color=mix(color,vec3(.154,.086,.066)+color*.31,wet);
       float glint=.5+.5*sin(shore.x*21.-shore.z*11.+uTime*1.63);
       float feather=max(fwidth(edge)*.84,.002);
       color+=vec3(.87,.473,.249)*(.311+.664*glint)*(1.-smoothstep(.003,.021+feather,edge));
@@ -9041,7 +8960,7 @@ function makeGrove(T, canvas) {
       float drift=1.-smoothstep(.059,.108+min(.272,w*1.74),band);
       float ring=drift*smoothstep(-.951,.714,lit)*smoothstep(.095,.219,d);
       float a=1.-smoothstep(.177,.99,d);
-      vec3 light=vec3(.94,.579,.322)*(.719*ring+.051)+vec3(.135,.191,.257)*.34;
+      vec3 light=vec3(1.,.907,.666)*(.476*ring+.051)+vec3(.41,.309,.161)*.34;
       gl_FragColor=vec4(a*light,a*.371);
     }`,{level:U(waterLevel)},{side:T.DoubleSide,depthWrite:false,transparent:true,
     blending:T.CustomBlending,blendEquation:T.AddEquation,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor,
@@ -9149,6 +9068,8 @@ function makeGrove(T, canvas) {
       float edge=1.-smoothstep(.49,.789,t.a);
       float vein=smoothstep(.12,.58,fwidth(t.r));
       col+=vec3(.177,.168,.121)*max(edge,vein*.39);
+      float value=dot(col,vec3(.26,.62,.12));
+      col=mix(col,vec3(value),.323)*vec3(.966,.935,.91)+vec3(.014,.029,.062);
       gl_FragColor=vec4(col,112./255.);
     }`,{pigment:U(blossomMap)},{side:T.DoubleSide});
   // Individual boughs carry overlapping banks of blush and ivory. The centre stays open.
@@ -9172,6 +9093,19 @@ function makeGrove(T, canvas) {
     }
     const m={base,kind:kind===undefined?Math.floor(petalSeed(0,8)):kind,
       roll:roll===undefined?petalSeed(-.49,.49):roll,size:w*unit*(h<22?.92:h>54||abs(x)>37?.86:.918),tint:tint-.024,phase:petalSeed(0,TAU)};
+    // Thin whole sprays along the forks, keeping the seeded outline and the tips of the boughs.
+    const thinning=clamp((48-h)/14);
+    const opening=sin(.236*x+.16*h)+.72*cos(.35*h-.12*x)+.35*sin(.31*z);
+    if(opening>1.05-.47*thinning&&m.phase<5.51&&h<60.9)return;
+    m.size*=kind===8?.89:.706-.135*thinning+.075*cos(.37*x+.41*h);
+    // The seeded lower branches keep their original spacing. Open small skylights above them.
+    if(h>45){
+      const top=clamp((h-45)/10);
+      const gap=sin(.327*x+.126*h)+.49*cos(.283*h-.14*x)+.27*sin(.29*z);
+      const seam=abs(x+14.4-.16*(h-53))<2.8+.62*sin(.41*z)||abs(x-8.1+.34*(h-54))<2.45+.51*cos(.29*z);
+      if((seam&&h>51&&m.phase<5.89)||(h>62.5&&x< -4)||m.phase<top*(1.02+3.52*clamp(gap+.32)))return;
+      m.size*=1.-top*(.246+.079*cos(.41*x));
+    }
     if(kind===8)details.push(m);else leaves.push(m);
   }
   function bankOfFlowers(x,h,z,w,r,d,n,tint){
@@ -9351,7 +9285,7 @@ function makeGrove(T, canvas) {
     }
     const cross=V(cos(a),0,-sin(a));
     const length=(y-end)*unit;
-    width*=unit*(j<10?1.58:1.56);
+    width*=unit*(j<10?2.34:1.89);
     const left=b.clone().addScaledVector(cross,-width*.48),right=b.clone().addScaledVector(cross,width*.48);
     thread(p,b,.0068,knotDark,knotRed);
     thread(left,right,.0095,knotDark,knotGold);
@@ -9454,18 +9388,18 @@ function makeGrove(T, canvas) {
       vec3 result=mix(texel,vec3(.925,.012,.047),.671)*shade*(.921+.137*front);
       // Analytic piping keeps the fine gold thread legible along twisting silk.
       float coverage=min(.46,fwidth(u)),aa=.54*coverage;
-      float thread=clamp(.51*coverage,.068,.133);
+      float thread=clamp(.36*coverage,.051,.095);
       float hem=1.-smoothstep(thread-aa,thread+aa+.011,min(u,1.-u));
       hem=max(hem,1.-smoothstep(0.,max(.011,1.4*fwidth(t)),1.-t));
       vec3 piping=mix(vec3(1.,.652,.158),vec3(1.,.944,.604),front*.68+.149*turn+.135);
       result=mix(result,piping,.91*hem);
       float id=floor(sInfo.z+.5);
       if(id<hasPrint){
-        vec3 base=mix(vec3(.793,.032,.082),vec3(.632,.014,.101),.82*smoothstep(.27,.52,abs(u-.51)));
+        vec3 base=mix(vec3(.846,.018,.054),vec3(.623,.008,.061),.82*smoothstep(.27,.52,abs(u-.51)));
         result=mix(base*shade*(.94+.097*front),piping,.91*hem);
         vec2 tile=vec2(mod(id,12.),floor(id/12.));
         vec2 at=(tile+vec2(.025+.95*u,.014+.972*t))/vec2(12.,3.);
-        vec4 glyph=texture2D(printed,vec2(at.x,1.-at.y),-.68);
+        vec4 glyph=texture2D(printed,vec2(at.x,1.-at.y),-.85);
         result=mix(result,glyph.rgb,min(1.,glyph.a*1.16));
       }
       if(abs(sInfo.z-selected)<.1)result+=vec3(.52,.32,.08)*max(0.,1.-(uTime-firstLight)*.34);
@@ -9530,23 +9464,25 @@ function makeGrove(T, canvas) {
         }
       }
     }
-    function radius(u){return (.167-.141*u)*sqrt(max(0,4*u*(1-u)))+.017*pow(u,5);}
+    function radius(u){return (.18-.149*u)*sqrt(max(0,4*u*(1-u)))+.019*pow(u,5);}
     patch(31,20,0,(u,v)=>{
       const a=v*TAU,r=radius(u);
-      return V(.56-.874*u,r*sin(a),r*.71*cos(a));
+      return V(.56-.874*u,r*sin(a),r*.78*cos(a));
     });
     // Paired cupped fins and two spreading lobes meeting at a narrow peduncle.
     for(const sign of [-1,1]){
       patch(11,6,1,(u,v)=>{
-        const breadth=pow(max(0,sin(u*PI)),.72)*.110+.017*(1.-u);
-        return V(.294-.272*u+.032*sin(PI*u)+.076*v*(1.-u),
-          sign*(.072+.162*u+(.01+v*.95)*breadth),-.014+.035*sin(u*PI)*sin(v*PI));
+        const breadth=pow(max(0,sin(u*PI)),.57)*.109+.019*(1.-u);
+        return V(.27-.296*u+.036*v*(1.-u),
+          sign*(.068+.092*u+v*breadth),-.014+.035*sin(u*PI)*sin(v*PI));
       });
-      patch(11,6,2,(u,v)=>{
-        const h=(.019+.168*pow(u,1.52))*v;
-        return V(-.279-(.24+.128*v*v)*u,sign*h,.013*sin(u*PI)*cos(v*PI));
+      // Two soft lobes with a rounded trailing edge and a notch at the fork.
+      patch(17,12,2,(u,v)=>{
+        const lobe=.5-.5*cos(PI*v);
+        const len=.242+.105*sin(PI*lobe*.94)+.024*lobe;
+        const h=.018*lobe+(.033+.151*lobe)*pow(u,1.3);
+        return V(-.292-len*u,sign*h,.013*sin(u*PI)*cos(v*PI));
       });
-      patch(6,1,3,(u,v)=>V(.536+.022*sin(PI*u)-.072*u*u,sign*(.046+u*.076+.009*v),.022));
     }
     return geo(P,UV,I,{aPart:[K,1]});
   }
@@ -9557,8 +9493,11 @@ function makeGrove(T, canvas) {
     [0,1.65,.13,.36,1],[0,1.86,-.064,.39,0],
     [0,1.91,-.271,.385,1],[0,2.16,.162,.465,0],
     [1,0,0,1.02,1],[1,.55,-.193,.67,0],[1,.772,.135,.51,1],[1,1.16,-.06,.35,1],
-    [1,1.357,.185,.47,0],[1,1.61,-.139,.44,1]
-  ].map(([g,lag,off,s,cap])=>[g,lag,off,s*.68*.76*.812*.856,cap]);
+    [1,1.357,.185,.47,0],[1,1.61,-.139,.44,1],
+    [2,0,.04,1.16,0],[2,.56,-.18,.78,1],[2,.75,.24,.69,0],
+    [2,1.21,.09,.59,1],[2,1.55,-.24,.51,0],
+    [3,0,-.08,1.08,1],[3,.45,.22,.74,0],[3,.97,-.26,.81,1],[3,1.19,.09,.55,1]
+  ].map(([g,lag,off,s,cap])=>[g,lag,off,s*(g<2?.386:.548),cap]);
   let swimOrigin=1.454;
   const shoal=new T.Group();scene.add(shoal);
   const koiGeo=carpGeometry();
@@ -9571,83 +9510,61 @@ function makeGrove(T, canvas) {
   koiGeo.setAttribute('aFish',new T.InstancedBufferAttribute(fishData,3));
   const koiVS=`
     attribute vec3 aFish;attribute float aPart;uniform float uTime;
-    varying vec3 vFish;varying float vPart;varying vec2 vUV;
+    varying vec3 vFish;varying float vPart,vNear;varying vec2 vUV;
     void main(){
       vec3 p=position;
       float s=clamp((.56-p.x)/1.281,0.,1.),phase=aFish.x;
       float phi=uTime*(3.05+.46*sin(phase))-5.73*s+phase;
-      float amp=.008+.203*s*s+.023*sin(3.14159*s);
-      float bend=.108*sin(uTime*.82+phase);
+      float amp=.008+.126*s*s+.019*sin(3.14159*s);
+      float bend=.078*sin(uTime*.82+phase);
       float dy=amp*sin(phi)+bend*s*s;
-      float slope=(-( .406*s+.072*cos(3.14159*s))*sin(phi)+amp*5.73*cos(phi)-2.*bend*s)/1.281;
+      float slope=(-( .252*s+.060*cos(3.14159*s))*sin(phi)+amp*5.73*cos(phi)-2.*bend*s)/1.281;
       float a=atan(slope);
       vec2 edge=vec2(-sin(a)*p.y,cos(a)*p.y);
       p.x+=edge.x+.041*s*s*abs(sin(phi));
       p.y=edge.y+dy;
       p.z+=(.016+.08*s*s)*cos(phi*.83);
       if(aPart>.5)p.z+=.033*sin(uTime*4.5+phase+uv.y*2.)*uv.x;
+      p.x*=1.22;
       vFish=aFish;vUV=uv;vPart=aPart;
+      vNear=smoothstep(-1.8,1.8,(modelViewMatrix*instanceMatrix[3]).z-modelViewMatrix[3].z);
       gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(p,1.);
+      // Keep the shoal in the water layer behind roots and wishes, preserving relative fish depth.
+      gl_Position.z=mix(gl_Position.z,gl_Position.w,.66);
     }`;
   const koiFS=`
-    varying vec3 vFish;varying float vPart;varying vec2 vUV;
+    varying vec3 vFish;varying float vPart,vNear;varying vec2 vUV;
     uniform float uTime;
-    float line(float d,float w,float a){return 1.-smoothstep(w-a,w+a,abs(d));}
-    float grain(vec2 p){
-      vec3 q=fract(p.xyx*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);
-    }
     void main(){
       float u=vUV.x,v=vUV.y;
-      float phase=vFish.x,cap=vFish.y,sz=vFish.z;
-      float glint=pow(max(0.,cos(9.*u+phase-2.53*uTime)),12.);
-      vec3 gold=vec3(1.,.83,.41)+vec3(0.,.15,.38)*(.33+.67*glint);
-      vec3 lineGold=mix(vec3(1.,.64,.19),gold,.82);
-      float small=1.-smoothstep(.177,.45,sz);
-      vec3 base=vec3(.426,.034,.014)+vec3(.067,.034,.008)*sin(phase);
-      vec3 col=gold;
+      float cap=vFish.y,phase=vFish.x;
+      float glint=.5+.5*cos(6.3*u+phase-uTime*1.68);
+      vec3 pearl=vec3(1.,.952,.817),honey=vec3(.91,.693,.424);
+      vec3 col;
       if(vPart<.5){
-        float d=sin(6.283185*v),h=abs(d);
-        float edge=max(.001,min(.27,.67*fwidth(d)));
-        float du=min(.032,max(.001,.78*fwidth(u)));
-        float rim=max(smoothstep(.762-edge-.122*small,.915+edge-.073*small,h),1.-smoothstep(0.,.018+du,u));
-        float gill=u+.075*d*d;
-        float arc=line(gill-.279,.013,du);
-        float cheeks=line(gill-.243,.011,du);
-        float head=1.-smoothstep(.228,.254,gill);
-        float glitter=grain(floor(vec2(u*140.,d*31.)));
-        float column=(u-.296)*9.31,row=(d+1.)*1.28;
-        float strength=0.;
-        // Alternating, overlapping scallops follow the taper of the back.
-        for(int i=0;i<2;i++){
-          float x=floor(column)-float(i);
-          float y=fract(row+.5*mod(x,2.))-.5;
-          float curve=column-x-(1.22-3.88*y*y);
-          float stroke=line(curve,.136+.035*small,clamp(du*8.96,.036,.35));
-          strength=max(strength,stroke*step(-1.1,x));
-        }
-        strength*=smoothstep(.26,.32,gill)*(1.-smoothstep(.77,.98,u));
-        float dust=smoothstep(.899,.997,glitter)*(.17+.53*glint)*(1.-small);
-        vec3 body=mix(base,vec3(1.,.59,.12),.18+.13*glint+.15*cap+.21*small);
-        body=mix(body,lineGold,strength*(.70+.25*smoothstep(.19,.53,sz)));
-        body+=dust*vec3(.59,.54,.36)*(1.-head);
-        body=mix(body,gold*(.896+.089*glitter),(.255+.745*cap)*head);
-        body=mix(body,gold,max(rim,max(arc,cheeks)));
-        float eye=length(vec2((u-.116)*6.82,d-.406));
-        body=mix(body,gold,1.-smoothstep(.158,.237,eye));
-        body=mix(body,vec3(.50,.055,.003),1.-smoothstep(.084,.165,eye));
-        body+=vec3(.183,.146,.08)*glint*max(.22,cap)*(1.-h);
-        // A narrow vermilion keyline keeps the gold rim legible against the plain red background.
-        col=mix(body,vec3(.544,.077,.021),(.59-.26*small)*smoothstep(.973-edge*.13,1.,h));
-      }else if(vPart<2.5){
-        float edge=vPart>1.5?1.-v:min(1.-v,v);
-        float aa=min(.232,.78*fwidth(v));
-        float rim=max(1.-smoothstep(.09-aa,.125+aa,edge),smoothstep(.91,.997,u));
-        float rays=.5+.5*cos((v+.036*sin(4.*u))*(vPart<1.5?18.85:14.45));
-        col=mix(base,gold,max(rim,.145+.169*small+(.805-.124*small)*pow(rays,2.1)));
+        float side=abs(sin(6.283185*v));
+        float head=1.-smoothstep(.14,.33,u+.047*side);
+        float rim=smoothstep(.56,1.,side);
+        float back=.46+.21*glint+.11*cos(14.*u+phase)-.25*rim;
+        col=mix(honey,pearl,back);
+        col=mix(col,mix(pearl,honey,cap*.78),head);
+        col+=vec3(.077,.064,.045)*smoothstep(.75,.99,side);
+        float eye=length(vec2((u-.133)*5.35,side-.52));
+        col=mix(col,vec3(.374,.252,.141),1.-smoothstep(.055,.18,eye));
+      }else{
+        float fin=.42+.18*glint+.12*cos(9.42*v)+.13*(1.-u);
+        col=mix(vec3(.717,.658,.561),pearl,fin);
       }
-      gl_FragColor=vec4(col*vec3(1.112,1.107,1.014),216./255.);
+      vec3 veil=vec3(.649,.699,.746);
+      col=mix(veil,col,.59+.41*vNear);
+      gl_FragColor=vec4(col,216./255.);
     }`;
-  const fishBatch=new T.InstancedMesh(koiGeo,shader(koiVS,koiFS,{},{side:T.DoubleSide}),school.length);
+  // Blend RGB into the lake, retaining the exact fish ID in alpha for picking and reflected light.
+  const fishBatch=new T.InstancedMesh(koiGeo,shader(koiVS,koiFS,{},{
+    side:T.DoubleSide,blending:T.CustomBlending,blendEquation:T.AddEquation,
+    blendSrc:T.SrcAlphaFactor,blendDst:T.OneMinusSrcAlphaFactor,
+    blendSrcAlpha:T.OneFactor,blendDstAlpha:T.ZeroFactor
+  }),school.length);
   fishBatch.name='金线锦鲤群';fishBatch.frustumCulled=false;
   fishBatch.instanceMatrix.setUsage(T.DynamicDrawUsage);shoal.add(fishBatch);
   // Two staggered shoals travel round both faces of the tree on gently rising circuits.
@@ -9658,6 +9575,15 @@ function makeGrove(T, canvas) {
   const flowProbe=V(),behind=V();
   function koiPoint(dest,i,t){
     const [g,lag,off]=school[i],r=routes[g];
+    // Two loose groups near the surface, below the ribbons and beyond the roots.
+    if(g>=2){
+      const side=g===2?-1:1,wide=clamp((camera.aspect-.53)/1.09);
+      const angle=.249*t-lag*1.19+(g===2?.26:2.71);
+      const x=side*(1.29+.946*sin(angle)+off*.76)*(1.+wide*.68);
+      const z=(3.26+1.09*cos(angle)+1.07*off+.142*sin(.74*t+i))/max(.92,shoal.scale.z);
+      const y=1.19+.043*sin(.57*t+i*2.4)-off*.82+.57*clamp((12.67-worldHeight)/1.82);
+      return dest.set(x,y,z);
+    }
     const a=r.start-TAU*t/24+.046*sin(t*.842+g*.91)+lag/2.37+.012*sin(t*1.5+i*1.745);
     const spread=.078*sin(2.*a+g)+off*.68+.063*sin(1.13*t+i*2.43);
     const z=.251+(r.rz+spread)*cos(a);
@@ -9666,7 +9592,9 @@ function makeGrove(T, canvas) {
     const rise=r.up+.132*sin(2.*a+3.17)+.061*sin(3.*a+1.41)+off+.041*sin(t*1.44+i*2.471)+.073*z;
     const near=clamp((z-.53)/1.74);
     const depth=.992+.354*Math.tanh((rise-.992)/.346)+.124*near*near*(3.-2.*near);
-    const y=swimOrigin+(.154+depth)*.834*scale;
+    // Keep the highest part of the near orbit clear of hanging wishes.
+    const level=depth-.095;
+    const y=swimOrigin+(level-.42*max(0,level-.63))*.834*scale;
     return dest.set(x,y,z);
   }
   function orbit(dest,i,t,axis){
@@ -9710,7 +9638,7 @@ function makeGrove(T, canvas) {
       vec4 c=texture2D(surface,p);
       float key=floor(c.a*255.+.5);
       float leaf=1.-step(.5,abs(key-112.)),fish=1.-step(.5,abs(key-216.));
-      return vec2(leaf*(.29+.71*smoothstep(.27,.91,c.g)),fish*(.38+.62*smoothstep(.14,.76,c.g)));
+      return vec2(leaf*(.29+.71*smoothstep(.27,.91,c.g)),fish*(.19+.82*smoothstep(.66,.98,c.r)));
     }
     void main(){
       vec2 light=vec2(0.);
@@ -9745,9 +9673,9 @@ function makeGrove(T, canvas) {
       float id=floor(ink.a*255.+.5);
       float cover=1.-step(.5,abs(id-248.));
       float carp=1.-step(.5,abs(id-216.));
-      vec3 wet=ink.rgb*vec3(.877,.632,.49)+vec3(.103,.112,.186);
+      vec3 wet=ink.rgb*vec3(.686,.612,.51)+vec3(.119,.174,.226);
       wet+=vec3(.23,.146,.031)*carp;
-      return mix(water,wet,weight*inside*mix(1.,.19,cover));
+      return mix(water,wet,weight*inside*mix(1.,.084,cover));
     }
     vec3 lake(vec2 uv,vec3 color){
       vec2 q=vec2((uv.x-.5)*stage.x,uv.y*stage.y-stage.z)/stage.w;
@@ -9765,7 +9693,7 @@ function makeGrove(T, canvas) {
       vec2 reflected=vec2(uv.x,(stage.z-d*stage.w*1.885)/stage.y);
       vec2 warp=vec2(((w-.5)*.337+(s-.5)*.272+.009*pulse)*stage.w/stage.x,
          ((s-.5)*.248+(w-.5)*.186+.013*pulse)*stage.w/stage.y)*min(.88,.056+d*1.91);
-      float rays=u*fade*(.116+.28*smoothstep(.231,.756,s));
+      float rays=u*fade*(.145+.34*smoothstep(.231,.756,s));
       color=reflectInk(reflected+warp,color,rays);
       color=reflectInk(reflected+warp*.513,color,.096*u*fade);
       // Short streaks follow the irregular current instead of tracing a solid ellipse.
@@ -9777,10 +9705,16 @@ function makeGrove(T, canvas) {
       float band=.5+.5*cos(47.*wake-t*1.419+.47*pulse);
       rim+=smoothstep(.902,.994,band)*smoothstep(.374,.694,m)*(1.-smoothstep(.41,1.12,wake))*.805;
       float shine=smoothstep(.364,.763,w)*line;
-      float attenuation=1.-smoothstep(.021,.64,d);
-      vec3 hue=mix(vec3(.452,.111,.042),vec3(.97,.807,.48),smoothstep(.501,.789,s));
-      color+=hue*(rim*.519+shine*.72*attenuation);
-      color+=vec3(.303,.064,.022)*attenuation*smoothstep(.479,.778,m)*(.801+.192*pulse);
+      float attenuation=1.-smoothstep(.06,1.03,d);
+      vec3 hue=mix(vec3(.126,.139,.127),vec3(.602,.62,.553),smoothstep(.501,.789,s));
+      float glints=smoothstep(.619,.825,m+.085*pulse);
+      float outerRing=length(vec2(delta.x*.83,delta.y*2.4))+.024*(s-.5)+.009*pulse;
+      float edge=smoothstep(.96,.999,.5+.5*cos(39.*outerRing-t*1.26));
+      rim+=.58*edge*smoothstep(.43,.7,m)*smoothstep(.52,.74,outerRing)*(1.-smoothstep(.87,1.36,outerRing));
+      float path=exp(-4.*pow(abs(q.x-.47+.26*(w-.5)),2.));
+      color+=hue*(rim*.78+shine*.62*attenuation);
+      color+=vec3(.558,.424,.296)*glints*path*fade*u;
+      color+=vec3(.088,.103,.096)*attenuation*smoothstep(.479,.778,m)*(.801+.192*pulse);
       return color;
     }
 
@@ -9808,15 +9742,15 @@ function makeGrove(T, canvas) {
         color*=vec3(1.)-vec3(.49,.61,.38)*shade;
         float outer=clamp(1.-leaf-fish,0.,1.);
         // Add gold to the contour. Preserve the ochre shadow planes within the crown.
-        vec3 light=vec3(.68,.38,.038)*h.r*(outer+.036*leaf);
-        light+=vec3(.38,.264,.046)*max(0.,core.r-.30*h.r)*(outer+.106*leaf);
-        light+=vec3(1.003,.589,.099)*h.g*(outer+.071*fish);
-        light+=vec3(.405,.331,.107)*core.g*(outer+.073*fish);
+        vec3 light=vec3(.458,.326,.132)*h.r*(outer+.036*leaf);
+        light+=vec3(.259,.211,.092)*max(0.,core.r-.30*h.r)*(outer+.106*leaf);
+        // Only the soft filtered halo is emitted into the water. Do not trace the fins.
+        light+=vec3(.902,.716,.436)*h.g*(outer+.038*fish);
         color+=light*(1.-.60*color);
         if(leaf>.5)color+=vec3(.018,.032,.041)*smoothstep(.78,1.,raw.g);
       }
       // Screen space, independent of the camera crop. The last 4% matches --wish-end.
-      color=mix(vec3(15.,24.,39.)/255.,color,smoothstep(.04,.115,vUv.y));
+      color=mix(vec3(48.,70.,93.)/255.,color,smoothstep(.04,.115,vUv.y));
       gl_FragColor=vec4(color,1.);
     }`,{},finish);
   function illuminate(){
@@ -9846,7 +9780,7 @@ function makeGrove(T, canvas) {
     function imprint(str,x,y,size,span){
       ctx.strokeStyle='#5c0012';ctx.lineWidth=size*.146;
       ctx.strokeText(str,x,y,span);
-      ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=size*.022;
+      ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=size*.038;
       ctx.strokeText(str,x,y,span);ctx.fillText(str,x,y,span);
     }
     ctx.lineJoin='round';
@@ -10859,7 +10793,8 @@ const choices={
  "主星相同，优点缺点都像，照镜子时别只挑对方毛病。": "You share the same major stars. Look for shared blind spots too.",
  "节奏偶尔不在一个频道，重要事提前对表，别靠猜。": "Compare expectations before making plans.",
  "双人卡不带出生资料、命盘和四柱。若保存没反应，请长按上方图片保存。": "The card excludes birth details and charts. Hold the image to save.",
- "分享图预览，卡片以外默认透明，可长按保存": "Card preview. Hold to save.",
+ "护身符分享图，可长按保存": "Reading card. Hold to save.",
+ "分享图预览，可长按保存": "Card preview. Hold to save.",
  "命盘按传统安星诀排：安命身宫、定五行局、布十四主星与四化。": "The traditional chart uses twelve houses, fourteen major stars and four transformations.",
  "八字分享图": "Ba Zi card",
  "双人合盘卡": "Pair card",
@@ -11091,7 +11026,7 @@ function map(t,el){
  if(id==='modeQuestion'||el.matches('#resultScroll .q'))return s.replace(/^(事业|感情|求财|日常) · /,(_,c)=>key(c)+' · ');
  if(id==='choiceQuestion')return s.replace('（示例问句）',' (example)');
  if(id==='shareNote')return 'The original question is omitted. Hold the image to save if needed.';
- if(id==='chartShareNote')return (s.startsWith('已带上')?'Check the birth details before sharing. ':s.startsWith('双人卡')?'No birth details or charts. ':'Birth details off by default. ')+'Hold the image to save.';
+ if(id==='chartShareNote')return 'No birth details or charts. Hold the image to save.';
  if(id==='tourStepLab')return 'Guide '+(s.match(/\d+\s*\/\s*\d+/)||[''])[0];
  if(id==='tourTitle')return hints[s]?.[0]||s;
  if(id==='srStatus'){const first=s.split('。')[0];if(hints[first])return hints[first].join('. ')}
@@ -11189,7 +11124,7 @@ function translate(node){
 }
 function activate(lang,source){
  root.dataset.localeSource=source;root.lang=lang==='en'?'en':'zh-CN';
- const canonical=document.createElement('link');canonical.rel='canonical';canonical.href='https://xlwgua.com/?lang='+lang;document.head.append(canonical);
+ if(source==='url')document.querySelector('link[rel=canonical]').href='https://xlwgua.com/?lang='+lang;
  if(lang!=='en')return;
  document.title='Xuanling · I Ching, Zi Wei & Ba Zi';
  document.querySelector('meta[name=description]').content='Explore an I Ching reading, chart your birth time with Zi Wei and Ba Zi, or leave a wish on the tree. For reflection only.';
