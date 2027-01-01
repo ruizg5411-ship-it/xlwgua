@@ -11644,6 +11644,43 @@ html:lang(en) #gate .screen744 .entry .hint::before{content:"Tap to enter";lette
 })();
 </script>
 <script src="/google-login.js" defer></script>
+<style id="ui763">
+/* 763 UI边距字号统一: 安全边距16-32, 字号 提示13/正文15/按钮15, 不贴边 */
+:root{--edge:clamp(16px,4vw,32px)}
+.corner{top:calc(var(--edge) + env(safe-area-inset-top,0px))!important}
+.cornerTL{left:var(--edge)!important}.cornerTR{right:var(--edge)!important}
+.cornerBtn{font-size:13px!important;padding:0 14px!important;min-height:44px}
+#btnMember,#btnFeedback{width:54px!important;height:56px!important}
+#btnMember span,#btnFeedback span{font-size:11px!important;padding:0 4px;white-space:nowrap}
+@media(min-width:900px){
+ #btnMember{left:24px!important;bottom:calc(24px + env(safe-area-inset-bottom))!important}
+ #btnFeedback{right:24px!important;bottom:calc(24px + env(safe-area-inset-bottom))!important}
+ #gate .screen744 .hint{font-size:14px!important}
+}
+@media(max-width:899px){
+ #btnMember{left:calc(50% - 152px)!important}
+ #btnFeedback{right:calc(50% - 152px)!important}
+ #gate .screen744 .hint{font-size:13px!important;max-width:88vw}
+ #gate .screen744 .entry{padding-inline:20px;box-sizing:border-box}
+ #ziwei .zwWrap,#askPanel{margin-inline:16px!important;box-sizing:border-box}
+ #memberModal .coinSheet{width:min(calc(100vw - 40px),356px)!important}
+ #memberModal .coinInfo{padding-inline:4px;font-size:14px!important;line-height:1.65!important}
+ .tourCard{margin-inline:16px!important;box-sizing:border-box}
+}
+#ziwei .zwModeTabs button,.zwModeTabs button{font-size:15px!important}
+button{font-size:15px}
+.coinInfo,.funcNote{font-size:13.5px;line-height:1.6}
+</style>
+<style id="ui763b">
+/* 清晰度: 小字提亮对比, 去灰 */
+#gate .screen744 .hint{color:#fff8e2!important;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+#gate .screen744 .little{color:#fff3d6!important;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.cornerBtn{color:#fff0cf!important;border-color:rgba(255,223,158,.85)!important}
+.coinInfo,.funcNote{color:#5a3410!important}
+#ziwei .zwLead,#ziwei p{color:#f3e2c8}
+.tourCard p{color:#f7ead2!important;line-height:1.65}
+img.title{filter:drop-shadow(0 2px 10px rgba(0,0,0,.35))}
+</style>
 </body>
 
 </html>
