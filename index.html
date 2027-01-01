@@ -7886,7 +7886,7 @@ for(let item of ['.zwLead','.zwModeTabs','.zwWrap>.funcNote'])box.append(documen
    <details class="coinRules"><summary>规则说明</summary><p class="coinInfo">新账号送 3 枚铜钱，每天补满到 3 枚。问卦起卦、紫微、八字、合盘、许愿，一个完整功能扣 1 枚，老君详解含在问卦内不另扣。<b>分享一次送 1 枚，每天最多 3 枚，分享铜钱当天有效、次日清零只补满到 3 枚。铜钱用完可分享得铜钱，或等会员开通。</b></p></details>
   </div>
   <div class="memberBlock">
-   <button id="memberSoon" type="button"><span>开通会员 · ¥29.9/月</span><small>无限铜钱 · 全部功能不限次</small></button><p id="memberPayTip">付款时请用登录邮箱，付款后自动开通。</p><div id="manualActivate"><input id="payEmail" type="email" placeholder="付款邮箱" aria-label="付款邮箱"><button id="btnManualActivate" type="button">手动激活</button></div>
+   <button id="memberSoon" type="button"><span>开通会员 · ¥29.9/月</span><small>无限铜钱 · 全部功能不限次</small></button><p id="memberPayTip">先登录谷歌账号，付款后自动开通。</p>
   </div>
   <button id="memberClose" type="button" aria-label="关闭">×</button>
  </div>
@@ -8155,10 +8155,10 @@ for(let item of ['.zwLead','.zwModeTabs','.zwWrap>.funcNote'])box.append(documen
  const soon=el('memberSoon'); if(soon)soon.onclick=()=>{
    if(member()){el('memberNote').textContent=document.documentElement.lang==='en'?'Membership is active. Enjoy unlimited readings.':'会员已开通，全部功能不限次。';return;}
    var en=document.documentElement.lang==='en';
+   if(!read('q11_google_sub')){el('memberNote').textContent=en?'Please sign in with Google first, then pay to activate automatically.':'请先登录谷歌账号，再付款自动开通。';var am=el('acctModal');if(am){am.style.display='flex';}return;}
    window.open(en?'https://ruizg.gumroad.com/l/yswuek':'https://ifdian.net/a/xuanlingwengua','_blank','noopener');
    el('memberNote').textContent=en?'Pay with your login email. After payment, return here to activate automatically.':'请用登录邮箱付款，付款后回来自动开通。';
  };
- var ma=el('btnManualActivate'); if(ma)ma.onclick=async()=>{var em=(el('payEmail').value||'').trim().toLowerCase();var en=document.documentElement.lang==='en';if(!em){el('memberNote').textContent=en?'Enter the email you paid with.':'请输入付款邮箱。';return;}try{var r=await fetch('/api/member/status?email='+encodeURIComponent(em),{cache:'no-store'});var d=await r.json();if(d&&d.member_until>Date.now()){localStorage.setItem('q11_email',em);localStorage.setItem('q11_member_until',String(d.member_until));paint();el('memberNote').textContent=en?'Membership activated.':'会员已激活。';}else el('memberNote').textContent=en?'No active membership for this email yet. Check the payment email or wait a minute.':'该邮箱暂无会员，请核对付款邮箱或稍等一分钟。';}catch(_){el('memberNote').textContent=en?'Network error, try again later.':'网络异常，稍后再试。';}};
  /* 付款后查服务端会员状态（Gumroad Ping / 爱发电 webhook 落账） */
  (async()=>{try{
    var email=read('q11_email')||''; if(!email)return;
@@ -10519,7 +10519,7 @@ const choices={
  "敢问道友姓名": "Your name",
  "枚": "coins",
  "规则说明": "Rules",
- "付款时请用登录邮箱，付款后自动开通。": "Pay with your login email. Membership activates automatically after payment.",
+ "先登录谷歌账号，付款后自动开通。": "Pay with your login email. Membership activates automatically after payment.",
  "付款邮箱": "Payment email",
  "手动激活": "Activate",
  "出生日期": "Birth date",
