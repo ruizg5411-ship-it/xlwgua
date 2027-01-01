@@ -34,6 +34,8 @@
         localStorage.setItem("q11_account", d.display_name);
         localStorage.setItem("q11_google_sub", d.sub);
         localStorage.setItem("q11_session", d.session);
+        if (d.email) localStorage.setItem("q11_email", d.email);
+        if (d.member_until) localStorage.setItem("q11_member_until", String(d.member_until));
       } catch (e) {}
       var m = document.getElementById("acctModal"); if (m) m.style.display = "none";
       if (window.__acctGate) window.__acctGate.remove();

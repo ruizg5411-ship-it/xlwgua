@@ -47,9 +47,50 @@ def handle_google_login(payload):
     acct["session_hash"] = hashlib.sha256(session.encode()).hexdigest()
     accounts[sub] = acct
     save_accounts(accounts)
-    return {"ok": True, "sub": sub,
+    return {"ok": True, "sub": sub, "email": email,
+            "member_until": int(acct.get("member_until", 0)) * 1000,
             "display_name": acct.get("legacy_name") or info.get("name") or email.split("@")[0],
             "session": session}
+
+MEMBERS_PATH = os.environ.get("Q11_MEMBERS", "/var/www/xlwgua-data/members.json")
+GUMROAD_SELLER_ID = os.environ.get("GUMROAD_SELLER_ID", "uq9GIZzoOUGo26WqpI1pFA==")
+GUMROAD_PERMALINK = os.environ.get("GUMROAD_PERMALINK", "yswuek")
+
+def load_members():
+    try:
+        with open(MEMBERS_PATH, encoding="utf-8") as f: return json.load(f)
+    except Exception:
+        return {}
+
+def save_members(data):
+    os.makedirs(os.path.dirname(MEMBERS_PATH), exist_ok=True)
+    tmp = MEMBERS_PATH + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f: json.dump(data, f, ensure_ascii=False)
+    os.replace(tmp, MEMBERS_PATH)
+
+def grant_member(email, days=35, source="gumroad"):
+    email = (email or "").strip().lower()
+    if not email: return False
+    members = load_members()
+    now = int(time.time())
+    cur = int(members.get(email, {}).get("member_until", 0))
+    members[email] = {"member_until": max(cur, now) + days * 86400, "source": source, "updated": now}
+    save_members(members)
+    return True
+
+def handle_gumroad_ping(form):
+    # Gumroad Ping: sale / subscription_restarted 开通，subscription_ended/cancelled 到期停
+    if form.get("seller_id") != GUMROAD_SELLER_ID: raise ValueError("seller")
+    if form.get("product_permalink") not in (GUMROAD_PERMALINK, None, ""): raise ValueError("product")
+    email = form.get("email", "")
+    kind = form.get("resource_name") or ("sale" if form.get("sale_id") else "")
+    if kind in ("sale", "subscription_restarted", ""):
+        grant_member(email, 35, "gumroad")
+    elif kind in ("subscription_ended", "subscription_cancelled"):
+        members = load_members(); e = email.strip().lower()
+        if e in members:
+            members[e]["member_until"] = int(time.time()); save_members(members)
+    return {"ok": True}
 
 class H(BaseHTTPRequestHandler):
     def sendj(self, o, c=200):
@@ -58,14 +99,33 @@ class H(BaseHTTPRequestHandler):
         self.send_header('Content-Type', 'application/json; charset=utf-8')
         self.send_header('Content-Length', str(len(b))); self.end_headers()
         self.wfile.write(b)
+    def do_GET(self):
+        if self.path.startswith('/api/member/status'):
+            q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
+            email = (q.get('email') or [''])[0].strip().lower()
+            m = load_members().get(email, {})
+            return self.sendj({'ok': True, 'member_until': int(m.get('member_until', 0)) * 1000})
+        return self.sendj({'ok': False, 'error': 'not found'}, 404)
     def do_POST(self):
-        if not self.path.startswith('/api/auth/google'):
-            return self.sendj({'ok': False, 'error': 'not found'}, 404)
+        raw = self.rfile.read(int(self.headers.get('Content-Length', 0)))
         try:
-            d = json.loads(self.rfile.read(int(self.headers.get('Content-Length', 0))) or b'{}')
+            if self.path.startswith('/api/member/gumroad-ping'):
+                form = {k: v[0] for k, v in urllib.parse.parse_qs(raw.decode()).items()}
+                return self.sendj(handle_gumroad_ping(form))
+            if self.path.startswith('/api/member/afdian'):
+                # 爱发电 webhook：需环境变量 AFDIAN_TOKEN 校验，订单含用户邮箱/备注时开通
+                d = json.loads(raw or b'{}')
+                token = os.environ.get('AFDIAN_TOKEN', '')
+                if not token or d.get('token') != token:
+                    return self.sendj({'ok': False, 'error': 'token'}, 401)
+                grant_member(d.get('email', ''), 35, 'afdian')
+                return self.sendj({'ok': True})
+            if not self.path.startswith('/api/auth/google'):
+                return self.sendj({'ok': False, 'error': 'not found'}, 404)
+            d = json.loads(raw or b'{}')
             self.sendj(handle_google_login(d))
         except Exception:
-            self.sendj({'ok': False, 'error': 'google login failed'}, 401)
+            self.sendj({'ok': False, 'error': 'request failed'}, 401)
     def log_message(self, *a): pass
 
 if __name__ == '__main__':

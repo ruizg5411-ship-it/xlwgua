@@ -7866,6 +7866,7 @@ for(let item of ['.zwLead','.zwModeTabs','.zwWrap>.funcNote'])box.append(documen
    <div class="mmSec">账号</div>
    <div class="coinRow">
     <input id="mmName" type="text" maxlength="12" placeholder="输入姓名" aria-label="姓名">
+    <span id="memberBadge" hidden>会员</span>
     <div class="coinNow" aria-live="polite"><i aria-hidden="true"></i><b id="coinNum">0</b> 枚</div>
    </div>
    <div class="coinBirth" id="coinBirth">出生日期</div>
@@ -7883,8 +7884,9 @@ for(let item of ['.zwLead','.zwModeTabs','.zwWrap>.funcNote'])box.append(documen
     <input id="inviteLink" readonly aria-label="邀请链接">
    </label>
    <p class="coinInfo">新账号送 3 枚铜钱，每天补满到 3 枚。问卦起卦、紫微、八字、合盘、许愿，一个完整功能扣 1 枚，老君详解含在问卦内不另扣。<b>分享一次送 1 枚，每天最多 3 枚，分享铜钱当天有效、次日清零只补满到 3 枚。铜钱用完可分享得铜钱，或等会员开通。</b></p>
-   <div class="mmSec light">会员</div>
-   <button id="memberSoon" type="button" style="padding:11px 24px;border:1px solid rgba(232,190,106,.55);border-radius:28px;background:transparent;color:#f3d48a;font-family:inherit;font-size:16px">会员即将开通</button>
+  </div>
+  <div class="memberBlock">
+   <button id="memberSoon" type="button"><span>会员即将开通</span><small>无限铜钱 · 全部功能不限次</small></button>
   </div>
   <button id="memberClose" type="button" aria-label="关闭">×</button>
  </div>
@@ -7894,7 +7896,7 @@ for(let item of ['.zwLead','.zwModeTabs','.zwWrap>.funcNote'])box.append(documen
 (function(){
  'use strict';
  const el=id=>document.getElementById(id);
- const MEMBERSHIP_ENABLED=false;
+ const MEMBERSHIP_ENABLED=true;
  const active=new Set(),modal=el('memberModal'),nameField=el('mmName');
  const costTexts={
    gua:['铜钱用完了。分享得 1 枚（每天最多 3 枚），或会员即将开通','起卦'],
@@ -7928,8 +7930,20 @@ for(let item of ['.zwLead','.zwModeTabs','.zwWrap>.funcNote'])box.append(documen
  window.q11IsMember=member;
  window.q11Bonus=balance;
  function paint(){
-   el('coinNum').textContent=String(balance());
-   document.querySelectorAll('[data-coin-cost]').forEach(function(n){var en=document.documentElement.lang==='en';n.textContent=en?('Costs 1 coin · '+balance()+' left · no charge if it fails or you reopen the same result'):('扣 1 枚铜钱 · 还剩 '+balance()+' 枚 · 失败不扣 · 重看同一结果不扣');});
+   var en=document.documentElement.lang==='en',isM=member();
+   el('coinNum').textContent=isM?'∞':String(balance());
+   document.querySelectorAll('[data-coin-cost]').forEach(function(n){n.textContent=isM?(en?'Membership · Unlimited, no coins needed':'会员不限次 · 不扣铜钱'):(en?('Costs 1 coin · '+balance()+' left · no charge if it fails or you reopen the same result'):('扣 1 枚铜钱 · 还剩 '+balance()+' 枚 · 失败不扣 · 重看同一结果不扣'));});
+   var soon=el('memberSoon');
+   if(soon){
+     soon.classList.toggle('isMember',isM);
+     var until=Number(read('q11_member_until'))||0;
+     var d=until?new Date(until):null;
+     var ds=d?(d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()):'';
+     soon.innerHTML=isM
+       ?'<span>'+(en?'Membership active':'会员已开通')+'</span><small>'+(en?('Unlimited · Renews / ends '+ds):('无限铜钱 · 到期 '+ds))+'</small>'
+       :'<span>'+(en?'Membership · $4.99/mo':'开通会员 · ¥9.9/月')+'</span><small>'+(en?'Unlimited coins · All features unlimited':'无限铜钱 · 全部功能不限次')+'</small>';
+   }
+   var badge=el('memberBadge'); if(badge)badge.hidden=!isM;
    if(balance()>0&&modal.dataset.limited==='1'){
      el('memberNote').textContent='铜钱已到账，关闭后可以继续。';
      delete modal.dataset.limited;
@@ -8060,18 +8074,7 @@ for(let item of ['.zwLead','.zwModeTabs','.zwWrap>.funcNote'])box.append(documen
  }
  window.q11Coins={prepare,finish,use};
  const purchase=el('memberBuy');
- if(MEMBERSHIP_ENABLED){
-   purchase.hidden=false;purchase.disabled=false;
-   const badge=document.createElement('img');
-   badge.src='assets/member-badge.webp';badge.alt='开通会员';badge.width=110;badge.height=110;
-   purchase.appendChild(badge);
-   purchase.onclick=()=>{
-     if(!MEMBERSHIP_ENABLED)return;
-     const addr=['ruizg5411','gmail.com'].join('@');
-     location.href='mailto:'+addr+'?subject='+encodeURIComponent('玄灵问卦 · 开通会员')+
-       '&body='+encodeURIComponent('我想开通会员。名称：'+(read('q11_account')||''));
-   };
- }
+ purchase.hidden=true;purchase.disabled=true; /* 765 红色整行会员按钮替代旧徽章入口 */
  /* 已有首次访问标记或旧版资料的浏览器不能通过后来的链接改变归属。 */
  const savedUid=read('q11_uid');
  const prior=window.savedPrefs!=null||['q11_uid','q11_account','q11_birth','q11_ref_seen','q11_ref_done','q11_usage','q11_bonus','q11_member_until','q11_ref_pending','q11_visited']
@@ -8149,7 +8152,19 @@ for(let item of ['.zwLead','.zwModeTabs','.zwWrap>.funcNote'])box.append(documen
  report();refresh();
  const share=el('btnInviteShare'),copyLabel='分享得铜钱 · 二维码/链接',manual=el('manualInvite'),linkField=el('inviteLink');
  share.textContent=copyLabel;
- const soon=el('memberSoon'); if(soon)soon.onclick=()=>{el('memberNote').textContent='会员即将开通，先分享得铜钱吧。';};
+ const soon=el('memberSoon'); if(soon)soon.onclick=()=>{
+   if(member()){el('memberNote').textContent=document.documentElement.lang==='en'?'Membership is active. Enjoy unlimited readings.':'会员已开通，全部功能不限次。';return;}
+   var en=document.documentElement.lang==='en';
+   window.open(en?'https://ruizg.gumroad.com/l/yswuek':'https://ifdian.net/a/xuanlingwengua','_blank','noopener');
+   el('memberNote').textContent=en?'After payment, return here and reopen your profile to activate.':'付款后回来重新打开账号，会员自动开通。';
+ };
+ /* 付款后查服务端会员状态（Gumroad Ping / 爱发电 webhook 落账） */
+ (async()=>{try{
+   var email=read('q11_email')||''; if(!email)return;
+   var r=await fetch('/api/member/status?email='+encodeURIComponent(email),{cache:'no-store'});
+   if(!r.ok)return; var d=await r.json();
+   if(d&&d.member_until){localStorage.setItem('q11_member_until',String(d.member_until));paint();}
+ }catch(_){}})();
  function shareReward(){
    try{
      balance();
@@ -10523,6 +10538,7 @@ const choices={
  "分享一次送1枚，每天最多3枚，分享铜钱当天有效、次日清零只补满到3枚。铜钱用完可分享得铜钱，或等会员开通。": "Share once for 1 coin, up to 3 a day. Share coins are valid today only; tomorrow refills to 3. Out of coins? Share, or wait for membership.",
  "分享得铜钱·二维码/链接": "Share for coins · QR / link",
  "会员即将开通": "Membership coming soon",
+ "无限铜钱 · 全部功能不限次": "Unlimited coins · All features unlimited",
  "账号": "Profile",
  "铜钱": "Coins",
  "会员": "Membership",
@@ -11703,6 +11719,23 @@ img.title{filter:drop-shadow(0 2px 10px rgba(0,0,0,.35))}
 @media(max-width:899px){
  #memberModal .coinSheet{gap:12px}
  .cornerBtn{min-width:72px;text-align:center}
+}
+</style>
+<style id="ui765">
+/* 765 member separate red entry below */
+#memberModal .coinSheet{grid-template-areas:"title" "note" "profile" "actions" "member" "close"!important;grid-template-rows:auto auto auto auto auto auto!important}
+#memberModal .memberBlock{grid-area:member;width:100%;padding-inline:4px;box-sizing:border-box}
+#memberModal #memberSoon{width:100%;min-height:56px;padding:12px 20px;border:1px solid #ff9a7a;border-radius:16px;background:linear-gradient(180deg,#d92b2b,#a8121f);color:#fff8e8;font-family:inherit;box-shadow:0 6px 20px rgba(190,20,35,.45);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+#memberModal #memberSoon span{font-size:17px;font-weight:800;letter-spacing:.08em;line-height:1.25}
+#memberModal #memberSoon small{font-size:12.5px;font-weight:600;color:#ffe3c2;line-height:1.3}
+#memberModal #memberSoon:active{transform:scale(.99)}
+#memberModal #memberSoon.isMember{background:linear-gradient(180deg,#e8b84b,#b8860b);border-color:#ffe29a;color:#3a2405;box-shadow:0 6px 20px rgba(200,150,40,.45)}
+#memberModal #memberSoon.isMember small{color:#5a3c08}
+#memberBadge{flex:none;padding:3px 10px;border-radius:999px;background:linear-gradient(180deg,#e8b84b,#b8860b);color:#3a2405;font-size:12px;font-weight:800;letter-spacing:.12em}
+@media(min-width:900px){#memberModal .coinSheet{width:min(100%,640px)}}
+@media(max-height:560px) and (min-width:520px){
+ #memberModal .coinSheet{grid-template-areas:"title note close" "profile actions actions" "member member member"!important;grid-template-rows:auto auto auto!important}
+ #memberModal #memberSoon{min-height:48px;padding:8px 20px}
 }
 </style>
 </body>
