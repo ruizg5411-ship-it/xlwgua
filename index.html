@@ -7521,7 +7521,7 @@ $("btnMatchShare").addEventListener("click",function(){
 </script>
 <div id="acctModal" style="display:none;position:fixed;inset:0;z-index:1000;background:rgba(46,18,62,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);align-items:center;justify-content:center">
  <div style="width:min(84vw,320px);text-align:center">
-  <img src="assets/ganwen-gold.webp" alt="敢问道友姓名" style="width:104%;margin:0 -2% -18px">
+  <img src="assets/ganwen-gold.webp" alt="敢问道友姓名" style="width:104%;margin:0 -2% -18px"><p class="enSub">May I ask your name?</p>
   <div style="background:rgba(255,248,225,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:20px;padding:22px 20px 18px;box-shadow:0 18px 50px rgba(20,2,8,.45)">
    <p id="acctState" style="display:none"></p>
    <input id="acctPhone" type="text" maxlength="12" placeholder="输入姓名" style="width:100%;box-sizing:border-box;padding:13px;margin-bottom:14px;border:0;border-bottom:1px solid rgba(216,185,106,.55);border-radius:0;background:transparent;color:#7a4a20;text-align:center;font-size:16px;outline:none">
@@ -7535,7 +7535,7 @@ $("btnMatchShare").addEventListener("click",function(){
  var m=document.getElementById('acctModal'),st=document.getElementById('acctState');
  function refresh(){var u=localStorage.getItem('q11_account');
   st.textContent=u?u+'，欢迎回来':'可留空直接进入';}
-  window.q11RequireName=function(){if(localStorage.getItem('q11_account')||window.Q11_TEST)return true;refresh();m.style.display='flex';setTimeout(function(){var i=document.getElementById('acctPhone');i.focus();},80);return false;};
+  window.q11RequireName=function(){if(localStorage.getItem('q11_account')||window.Q11_TEST)return true;window.__pendingBtn=document.activeElement;refresh();m.style.display='flex';setTimeout(function(){var i=document.getElementById('acctPhone');i.focus();},80);return false;};
  
   var hot=document.createElement('button');hot.type='button';hot.setAttribute('aria-label','账号');
  hot.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:150px;height:190px;z-index:997;background:transparent;border:0';
@@ -7859,7 +7859,7 @@ for(let item of ['.zwLead','.zwModeTabs','.zwWrap>.funcNote'])box.append(documen
 <div id="memberModal" role="dialog" aria-label="我的" aria-modal="true">
  <div class="coinSheet">
   <button id="memberBuy" type="button" disabled hidden aria-label="会员"></button>
-  <img class="coinHeading" src="assets/ganwen-gold.webp" alt="敢问道友姓名">
+  <img class="coinHeading" src="assets/ganwen-gold.webp" alt="敢问道友姓名"><p class="enSub">May I ask your name?</p>
   <p id="memberMsg" hidden></p>
   <p id="memberNote" role="status" aria-live="polite"></p>
   <div class="coinProfile">
@@ -7883,10 +7883,10 @@ for(let item of ['.zwLead','.zwModeTabs','.zwWrap>.funcNote'])box.append(documen
    <label id="manualInvite" hidden>未能自动复制，请手动复制下方链接
     <input id="inviteLink" readonly aria-label="邀请链接">
    </label>
-   <p class="coinInfo">新账号送 3 枚铜钱，每天补满到 3 枚。问卦起卦、紫微、八字、合盘、许愿，一个完整功能扣 1 枚，老君详解含在问卦内不另扣。<b>分享一次送 1 枚，每天最多 3 枚，分享铜钱当天有效、次日清零只补满到 3 枚。铜钱用完可分享得铜钱，或等会员开通。</b></p>
+   <details class="coinRules"><summary>规则说明</summary><p class="coinInfo">新账号送 3 枚铜钱，每天补满到 3 枚。问卦起卦、紫微、八字、合盘、许愿，一个完整功能扣 1 枚，老君详解含在问卦内不另扣。<b>分享一次送 1 枚，每天最多 3 枚，分享铜钱当天有效、次日清零只补满到 3 枚。铜钱用完可分享得铜钱，或等会员开通。</b></p></details>
   </div>
   <div class="memberBlock">
-   <button id="memberSoon" type="button"><span>会员即将开通</span><small>无限铜钱 · 全部功能不限次</small></button>
+   <button id="memberSoon" type="button"><span>开通会员 · ¥29.9/月</span><small>无限铜钱 · 全部功能不限次</small></button><p id="memberPayTip">付款时请用登录邮箱，付款后自动开通。</p><div id="manualActivate"><input id="payEmail" type="email" placeholder="付款邮箱" aria-label="付款邮箱"><button id="btnManualActivate" type="button">手动激活</button></div>
   </div>
   <button id="memberClose" type="button" aria-label="关闭">×</button>
  </div>
@@ -8156,8 +8156,9 @@ for(let item of ['.zwLead','.zwModeTabs','.zwWrap>.funcNote'])box.append(documen
    if(member()){el('memberNote').textContent=document.documentElement.lang==='en'?'Membership is active. Enjoy unlimited readings.':'会员已开通，全部功能不限次。';return;}
    var en=document.documentElement.lang==='en';
    window.open(en?'https://ruizg.gumroad.com/l/yswuek':'https://ifdian.net/a/xuanlingwengua','_blank','noopener');
-   el('memberNote').textContent=en?'After payment, return here and reopen your profile to activate.':'付款后回来重新打开账号，会员自动开通。';
+   el('memberNote').textContent=en?'Pay with your login email. After payment, return here to activate automatically.':'请用登录邮箱付款，付款后回来自动开通。';
  };
+ var ma=el('btnManualActivate'); if(ma)ma.onclick=async()=>{var em=(el('payEmail').value||'').trim().toLowerCase();var en=document.documentElement.lang==='en';if(!em){el('memberNote').textContent=en?'Enter the email you paid with.':'请输入付款邮箱。';return;}try{var r=await fetch('/api/member/status?email='+encodeURIComponent(em),{cache:'no-store'});var d=await r.json();if(d&&d.member_until>Date.now()){localStorage.setItem('q11_email',em);localStorage.setItem('q11_member_until',String(d.member_until));paint();el('memberNote').textContent=en?'Membership activated.':'会员已激活。';}else el('memberNote').textContent=en?'No active membership for this email yet. Check the payment email or wait a minute.':'该邮箱暂无会员，请核对付款邮箱或稍等一分钟。';}catch(_){el('memberNote').textContent=en?'Network error, try again later.':'网络异常，稍后再试。';}};
  /* 付款后查服务端会员状态（Gumroad Ping / 爱发电 webhook 落账） */
  (async()=>{try{
    var email=read('q11_email')||''; if(!email)return;
@@ -8214,15 +8215,15 @@ for(let item of ['.zwLead','.zwModeTabs','.zwWrap>.funcNote'])box.append(documen
 
  /* 账号资料合入 */
  var mmY=document.getElementById('mmY'),mmM=document.getElementById('mmM'),mmD=document.getElementById('mmD'),mmName=document.getElementById('mmName');
- function mmFillDays(){var y=+mmY.value,m=+mmM.value,cur=+mmD.value||1,days=new Date(y,m,0).getDate();mmD.innerHTML='';for(var d=1;d<=days;d++)mmD.add(new Option(d+'日',d));mmD.value=Math.min(cur,days);}
- (function(){var now=new Date().getFullYear();for(var y=now;y>=1930;y--)mmY.add(new Option(y+'年',y));for(var m=1;m<=12;m++)mmM.add(new Option(m+'月',m));
+ function mmFillDays(){var y=+mmY.value,m=+mmM.value,cur=+mmD.value,days=(y&&m)?new Date(y,m,0).getDate():31;mmD.innerHTML='';mmD.add(new Option('日',''));for(var d=1;d<=days;d++)mmD.add(new Option(d+'日',d));mmD.value=(cur&&cur<=days)?cur:'';}
+ (function(){var now=new Date().getFullYear();mmY.add(new Option('年',''));for(var y=now;y>=1930;y--)mmY.add(new Option(y+'年',y));mmM.add(new Option('月',''));for(var m=1;m<=12;m++)mmM.add(new Option(m+'月',m));
   var birth='';try{birth=localStorage.getItem('q11_birth')||'';mmName.value=localStorage.getItem('q11_account')||'';}catch(e){}
   var p=birth.split('-').map(Number);
-  mmY.value=p[0]||1990;mmM.value=p[1]||1;mmFillDays();mmD.value=p[2]||1;
+  mmY.value=p[0]||'';mmM.value=p[1]||'';mmFillDays();mmD.value=p[2]||'';
   mmY.onchange=mmM.onchange=mmFillDays;
  })();
  document.getElementById('mmSave').onclick=function(){
-   var name=mmName.value.trim(),birth=mmY.value+'-'+String(mmM.value).padStart(2,'0')+'-'+String(mmD.value).padStart(2,'0');
+   var name=mmName.value.trim(),birth=(mmY.value&&mmM.value&&mmD.value)?mmY.value+'-'+String(mmM.value).padStart(2,'0')+'-'+String(mmD.value).padStart(2,'0'):'';
    try{
      apply(name?{q11_account:name,q11_birth:birth,q11_birth_cal:'solar'}:{q11_birth:birth,q11_birth_cal:'solar'});
      dirty=false;syncName();
@@ -10470,7 +10471,8 @@ canvas.addEventListener('webglcontextrestored',()=>{if(visible)grove?.setVisible
  if(go)go.onclick=function(){var ph=document.getElementById('acctPhone').value.trim()||'好运加载中';
   localStorage.setItem('q11_account',ph);if(window.q11NameChanged)q11NameChanged();
   document.getElementById('acctModal').style.display='none';
-  if(window.__acctGate)window.__acctGate.remove();};
+  if(window.__acctGate)window.__acctGate.remove();
+  var pb=window.__pendingBtn;window.__pendingBtn=null;if(pb&&pb.isConnected&&pb.click)setTimeout(function(){pb.click();},60);};
  var br=document.getElementById('acctBrowse');if(br)br.onclick=function(){document.getElementById('acctModal').style.display='none';};
  var cl=document.getElementById('acctClose');
  if(cl)cl.onclick=function(){document.getElementById('acctModal').style.display='none';};
@@ -10516,6 +10518,10 @@ const choices={
  "马上开启": "Enter",
  "敢问道友姓名": "Your name",
  "枚": "coins",
+ "规则说明": "Rules",
+ "付款时请用登录邮箱，付款后自动开通。": "Pay with your login email. Membership activates automatically after payment.",
+ "付款邮箱": "Payment email",
+ "手动激活": "Activate",
  "出生日期": "Birth date",
  "保存": "Save",
  "已保存": "Saved",
@@ -11737,6 +11743,21 @@ img.title{filter:drop-shadow(0 2px 10px rgba(0,0,0,.35))}
  #memberModal .coinSheet{grid-template-areas:"title note close" "profile actions actions" "member member member"!important;grid-template-rows:auto auto auto!important}
  #memberModal #memberSoon{min-height:48px;padding:8px 20px}
 }
+</style>
+<style id="ui768">
+/* 768 P0/P1: modal unified, en subtitle, guide skip, rules fold */
+#memberModal{background:rgba(16,2,16,.94)!important;backdrop-filter:blur(10px)}
+#memberModal .coinSheet{background:linear-gradient(180deg,#42163a,#2e123e);border:1px solid rgba(255,217,138,.55);border-radius:24px;padding:20px 18px;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+#memberModal .coinActions,#memberModal .memberBlock{width:100%}
+.enSub{display:none;text-align:center;color:#f3d48a;font-family:Georgia,serif;font-size:14px;letter-spacing:.08em;margin:2px 0 8px}
+html:lang(en) .enSub{display:block}
+#memberPayTip{color:#ffe9bd;font-size:13px;line-height:1.5;margin-top:8px}
+#manualActivate{display:flex;gap:8px;margin-top:8px}
+#manualActivate input{flex:1;min-width:0;padding:10px;border-radius:10px;border:1px solid rgba(255,217,138,.6);background:#fff8e4;color:#4a0c12;font-size:15px}
+#manualActivate button{padding:10px 14px;border-radius:10px;border:0;background:#f3d48a;color:#5a3410;font-size:15px;font-weight:700}
+.coinRules{width:100%;text-align:left}
+.coinRules summary{cursor:pointer;color:#ffdc8b;font-size:14px;padding:6px 4px}
+#tourSkip{opacity:1!important;border:1px solid rgba(255,223,158,.8)!important;border-radius:999px;padding:6px 14px!important;min-height:44px}
 </style>
 </body>
 

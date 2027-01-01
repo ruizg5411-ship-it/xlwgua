@@ -86,7 +86,9 @@ def handle_gumroad_ping(form):
     kind = form.get("resource_name") or ("sale" if form.get("sale_id") else "")
     if kind in ("sale", "subscription_restarted", ""):
         grant_member(email, 35, "gumroad")
-    elif kind in ("subscription_ended", "subscription_cancelled"):
+    elif kind == "subscription_cancelled":
+        pass  # 取消后用到期再停，不立即停
+    elif kind in ("subscription_ended", "refund", "dispute", "chargeback", "subscription_refunded"):
         members = load_members(); e = email.strip().lower()
         if e in members:
             members[e]["member_until"] = int(time.time()); save_members(members)
