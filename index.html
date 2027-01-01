@@ -7512,7 +7512,7 @@ $("btnMatchShare").addEventListener("click",function(){
   <img src="assets/ganwen-gold.webp" alt="敢问道友姓名" style="width:104%;margin:0 -2% -18px">
   <div style="background:rgba(255,248,225,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:20px;padding:22px 20px 18px;box-shadow:0 18px 50px rgba(20,2,8,.45)">
    <p id="acctState" style="display:none"></p>
-   <input id="acctPhone" type="text" maxlength="12" placeholder="好运加载中" style="width:100%;box-sizing:border-box;padding:13px;margin-bottom:14px;border:0;border-bottom:1px solid rgba(216,185,106,.55);border-radius:0;background:transparent;color:#7a4a20;text-align:center;font-size:16px;outline:none">
+   <input id="acctPhone" type="text" maxlength="12" placeholder="输入姓名" style="width:100%;box-sizing:border-box;padding:13px;margin-bottom:14px;border:0;border-bottom:1px solid rgba(216,185,106,.55);border-radius:0;background:transparent;color:#7a4a20;text-align:center;font-size:16px;outline:none">
    <button id="acctGo" type="button" style="width:100%;padding:14px;border:0;border-radius:999px;background:rgba(243,212,138,.55);color:#8a5a18;font-weight:500;font-size:16px;letter-spacing:.24em">马上开启</button>
   </div>
   <button id="acctClose" type="button" aria-label="关闭" style="margin-top:16px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,233,184,.7);background:rgba(40,4,8,.45);color:#ffe9b8;font-size:17px">✕</button>
@@ -7859,7 +7859,7 @@ for(let item of ['.zwLead','.zwModeTabs','.zwWrap>.funcNote'])box.append(documen
   <p id="memberNote" role="status" aria-live="polite"></p>
   <div class="coinProfile">
    <div class="coinRow">
-    <input id="mmName" type="text" maxlength="12" placeholder="好运加载中" aria-label="姓名">
+    <input id="mmName" type="text" maxlength="12" placeholder="输入姓名" aria-label="姓名">
     <div class="coinNow" aria-live="polite"><i aria-hidden="true"></i><b id="coinNum">0</b> 枚</div>
    </div>
    <div class="coinBirth" id="coinBirth">出生日期</div>
@@ -7875,7 +7875,8 @@ for(let item of ['.zwLead','.zwModeTabs','.zwWrap>.funcNote'])box.append(documen
    <label id="manualInvite" hidden>未能自动复制，请手动复制下方链接
     <input id="inviteLink" readonly aria-label="邀请链接">
    </label>
-   <p class="coinInfo">每天免费问 3 卦、看 2 人的盘，合盘首次免费。超出后，成功一次扣 1 枚。老君详解、许愿成功各扣 1 枚，同一卦重看免费。<b>新浏览器首次进站，首位邀请人得 1 枚。铜钱保存在当前设备浏览器，换设备不转移。</b></p>
+   <p class="coinInfo">新账号送 3 枚铜钱，每天补满到 3 枚。问卦起卦、紫微、八字、合盘、许愿，一个完整功能扣 1 枚，老君详解含在问卦内不另扣。<b>分享一次送 1 枚，每天最多 3 枚。铜钱用完可分享得铜钱，或等会员开通。</b></p>
+   <button id="memberSoon" type="button" style="padding:11px 24px;border:1px solid rgba(232,190,106,.55);border-radius:28px;background:transparent;color:#f3d48a;font-family:inherit;font-size:16px">会员即将开通</button>
   </div>
   <button id="memberClose" type="button" aria-label="关闭">×</button>
  </div>
@@ -7888,15 +7889,21 @@ for(let item of ['.zwLead','.zwModeTabs','.zwWrap>.funcNote'])box.append(documen
  const MEMBERSHIP_ENABLED=false;
  const active=new Set(),modal=el('memberModal'),nameField=el('mmName');
  const costTexts={
-   gua:['今天已免费问 3 卦','成功成卦'],
-   chart:['今天已免费为 2 人看盘','排出新命盘'],
-   match:['首次免费合盘已用完','成功合盘'],
+   gua:['铜钱用完了。分享得 1 枚（每天最多 3 枚），或会员即将开通','起卦'],
+   chart:['铜钱用完了。分享得 1 枚（每天最多 3 枚），或会员即将开通','排出命盘'],
+   match:['铜钱用完了。分享得 1 枚（每天最多 3 枚），或会员即将开通','成功合盘'],
    reading:['老君详细解说','解说成功'],
    wish:['挂上心愿','心愿挂上飘带']
  };
  function read(k){try{return localStorage.getItem(k)}catch(_){return null}}
  function count(v){const n=Number(v);return Number.isSafeInteger(n)&&n>=0?n:0}
- function balance(){return count(read('q11_bonus'))}
+ function balance(){
+   try{
+     const d=today();
+     if(read('q11_coin_date')!==d){localStorage.setItem('q11_coin_date',d);localStorage.setItem('q11_bonus','3');localStorage.setItem('q11_share_count','0');}
+   }catch(_){}
+   return count(read('q11_bonus'));
+ }
  function today(){
    const d=new Date();
    return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
@@ -7937,10 +7944,8 @@ for(let item of ['.zwLead','.zwModeTabs','.zwWrap>.funcNote'])box.append(documen
  }
  function priced(kind,key,u){
    if(member())return false;
-   if(kind==='gua')return u.gua>=3;
-   if(kind==='chart')return u.persons.indexOf(key)<0&&u.persons.length>=2;
-   if(kind==='match')return u.match>=1;
-   return true;
+   if(kind==='reading')return false; /* 老君详解含在问卦完整功能内，起卦已扣 */
+   return true; /* 统一铜钱：一个完整功能 1 枚 */
  }
  let returnFocus=null,dirty=false,poll=null;
  function syncName(){
@@ -8132,7 +8137,19 @@ for(let item of ['.zwLead','.zwModeTabs','.zwWrap>.funcNote'])box.append(documen
    if(e.key==='q11_account'||!e.key)syncName();
  });
  report();refresh();
- const share=el('btnInviteShare'),copyLabel=share.textContent,manual=el('manualInvite'),linkField=el('inviteLink');
+ const share=el('btnInviteShare'),copyLabel='分享得铜钱 · 二维码/链接',manual=el('manualInvite'),linkField=el('inviteLink');
+ share.textContent=copyLabel;
+ const soon=el('memberSoon'); if(soon)soon.onclick=()=>{el('memberNote').textContent='会员即将开通，先分享得铜钱吧。';};
+ function shareReward(){
+   try{
+     balance();
+     const n=count(read('q11_share_count'));
+     if(n>=3){share.textContent='今天分享奖励已满 3 枚';return;}
+     localStorage.setItem('q11_share_count',String(n+1));
+     apply({q11_bonus:String(balance()+1)});
+     share.textContent='分享成功，+1 枚铜钱';
+   }catch(_){}
+ }
  let copyTimer;
  share.onclick=async function(){
    if(share.disabled)return;
@@ -8144,7 +8161,7 @@ for(let item of ['.zwLead','.zwModeTabs','.zwWrap>.funcNote'])box.append(documen
    const msg=document.documentElement.lang==='en'?'Explore the I Ching and Zi Wei with Xuanling.':'玄灵问卦 · 紫微斗数，心有所问，卦有所答。';
    const text=msg+link;
    if(navigator.share){
-    try{await navigator.share({title:'玄灵问卦 · 紫微斗数',text:msg,url:link});share.disabled=false;return}
+    try{await navigator.share({title:'玄灵问卦 · 紫微斗数',text:msg,url:link});shareReward();share.disabled=false;return}
     catch(e){if(e&&e.name==='AbortError'){share.disabled=false;return}}
   }
    let ok=false;
@@ -8161,7 +8178,7 @@ for(let item of ['.zwLead','.zwModeTabs','.zwWrap>.funcNote'])box.append(documen
    }
    share.disabled=false;
    if(ok){
-     share.textContent='链接已复制，发给朋友吧';
+     shareReward(); if(!/\+1|已满/.test(share.textContent))share.textContent='链接已复制，发给朋友吧';
      copyTimer=setTimeout(()=>{share.textContent=copyLabel},2200);
    }else{
      share.textContent='再试一次复制';linkField.value=link;manual.hidden=false;
@@ -11594,6 +11611,7 @@ html:lang(en) #gate .screen744 .entry .hint::before{content:"Tap to enter";lette
   raf=requestAnimationFrame(frame);
 })();
 </script>
+<script src="/google-login.js" defer></script>
 </body>
 
 </html>
