@@ -1460,6 +1460,7 @@ html:lang(en) :is(.zwTabs,.zwModeTabs,.quickRow,.resultBtns,.choiceBtns) button{
 html:lang(en) #gate .hint{max-width:92vw;text-align:center}
 html:lang(en) input::placeholder{font-size:14px}
 @media(max-width:430px){html:lang(en) .zwTitle{font-size:19px!important}html:lang(en) button{font-size:14px}}
+.coinCost{margin:8px 0 0;text-align:center;font-size:13px;line-height:1.5;opacity:.92}.matchSteps{display:flex;gap:8px;justify-content:center;margin:0 0 12px;flex-wrap:wrap}.matchSteps span{padding:6px 12px;border:1px solid rgba(216,185,106,.65);border-radius:999px;font-size:13px}.matchSteps .on{background:#eac26a;color:#4a0c2e;font-weight:700}
 </style>
 </head>
 <body data-state="gate">
@@ -1585,13 +1586,13 @@ html:lang(en) input::placeholder{font-size:14px}
           <option value="11">亥时 · 21:00–23:00</option>
         </select>
       </div>
-      <div class="zwSeg" role="group" aria-label="性别">
-        <button type="button" id="zwMale" class="on" aria-pressed="true">男</button>
+      <p class="zwHint">性别必选，选错会排错盘</p><div class="zwSeg" role="group" aria-label="性别">
+        <button type="button" id="zwMale" aria-pressed="false">男</button>
         <button type="button" id="zwFemale" aria-pressed="false">女</button>
       </div>
       <p class="zwHint">时辰按出生钟点选：23 点后出生选「晚子时」，按换日排（紫微、八字都进次日）。紫微闰月：十五及以前按本月、十六起按次月。</p>
       <p class="zwErr" id="zwErr" role="alert"></p>
-      <button id="zwGo" type="button">排 命 盘</button>
+      <button id="zwGo" type="button">排 命 盘</button><p class="coinCost" data-coin-cost>排盘扣 1 枚铜钱 · 失败不扣 · 重看同一盘不扣</p>
     </div>
     <div id="zwResult">
       <div class="zwCard zwSummary">
@@ -1682,9 +1683,10 @@ html:lang(en) input::placeholder{font-size:14px}
       </div>
     </div>
     <div id="matchBox" style="display:none">
+      <div class="zwCard" id="matchStep1" style="display:none"><h3 class="zwReadTitle">双 人 合 盘</h3><div class="matchSteps"><span class="on">第一步 · 先排我的盘</span><span>第二步 · 再加对方</span></div><p class="zwHint">先在上方填你的出生资料排命盘，排好后这里会自动进入第二步填对方。</p><button class="zwMoreBtn" id="btnMatchStep1" type="button">去填我的出生资料</button></div>
       <div class="zwCard" id="matchFormCard">
         <h3 class="zwReadTitle">双 人 合 盘</h3>
-        <p class="zwHint">这是<b>紫微 + 八字</b>合盘：紫微看两人命宫主星的性格合不合，八字看日主五行的生克互补。填第二个人的出生资料，出生资料本地算、不上传；点「老君合盘讲解」只发合盘结论。第一个人就是你刚排的盘。</p>
+        <div class="matchSteps"><span>第一步 · 我的盘已排好</span><span class="on">第二步 · 填对方</span></div><p class="zwHint">这是<b>紫微 + 八字</b>合盘：紫微看两人命宫主星的性格合不合，八字看日主五行的生克互补。填第二个人的出生资料，出生资料本地算、不上传；点「老君合盘讲解」只发合盘结论。第一个人就是你刚排的盘。</p>
         <div class="zwSeg" role="group" aria-label="关系">
           <button type="button" id="matchRelLove" class="on" aria-pressed="true">姻缘</button>
           <button type="button" id="matchRelFriend" aria-pressed="false">兄弟朋友</button>
@@ -1714,12 +1716,12 @@ html:lang(en) input::placeholder{font-size:14px}
             <option value="9">酉时 · 17:00–19:00</option><option value="10">戌时 · 19:00–21:00</option>
             <option value="11">亥时 · 21:00–23:00</option>
           </select></div>
-        <div class="zwSeg" role="group" aria-label="对方性别">
-          <button type="button" id="matchMale" class="on" aria-pressed="true">男</button>
+        <p class="zwHint">对方性别必选</p><div class="zwSeg" role="group" aria-label="对方性别">
+          <button type="button" id="matchMale" aria-pressed="false">男</button>
           <button type="button" id="matchFemale" aria-pressed="false">女</button>
         </div>
         <p class="zwErr" id="matchErr" role="alert"></p>
-        <button id="matchGo" type="button" style="width:100%;min-height:52px;border-radius:999px;border:1px solid #b9822e;font-size:17px;font-weight:700;letter-spacing:.3em;text-indent:.3em;color:#4a0c2e;background:#eac26a">拼 一 拼</button>
+        <button id="matchGo" type="button" style="width:100%;min-height:52px;border-radius:999px;border:1px solid #b9822e;font-size:17px;font-weight:700;letter-spacing:.3em;text-indent:.3em;color:#4a0c2e;background:#eac26a">拼 一 拼</button><p class="coinCost" data-coin-cost>合盘扣 1 枚铜钱 · 失败不扣</p>
       </div>
       <div class="zwCard" id="matchResult">
         <h3 class="zwReadTitle" id="matchTitle">合 盘 结 果</h3>
@@ -1789,7 +1791,7 @@ html:lang(en) input::placeholder{font-size:14px}
       <button class="primaryBtn" id="btnAskNumber" type="button">数字起卦</button>
       <button class="ghostBtn" id="btnEditQ" type="button">改问题</button>
     </div>
-    <p class="funcNote ask">铜钱卦抛铜钱问一件事 · 数字卦报数字问一件事</p>
+    <p class="funcNote ask">铜钱卦抛铜钱问一件事 · 数字卦报数字问一件事</p><p class="coinCost" data-coin-cost>起卦扣 1 枚铜钱 · 失败不扣 · 重看同一卦不扣</p>
   </div>
 </section>
 
@@ -4934,7 +4936,7 @@ function computeZiwei(lunarYear,month,day,hour,gender){
     sihua:sihua,cells:cells,ziwei:ziwei
   };
 }
-var zwCal="solar", zwGender="男", zwChart=null, zwSelBranch=null;
+var zwCal="solar", zwGender="", zwChart=null, zwSelBranch=null;
 function zwError(msg){var e=$("zwErr");e.textContent=msg;e.classList.toggle("show",!!msg);}
 function zwSetCal(cal){
   if(zwChart&&zwCal!==cal)invalidateMatch(true);
@@ -6286,6 +6288,7 @@ function zwSetMode(mode){
   $("zwModeBazi").classList.toggle("on",mode==="bazi");
   $("zwModeZiwei").setAttribute("aria-pressed",mode==="ziwei"?"true":"false");
   $("zwModeBazi").setAttribute("aria-pressed",mode==="bazi"?"true":"false");
+  $("zwModeMatch").classList.remove("on");$("zwModeMatch").setAttribute("aria-pressed","false");
   $("zwResult").style.display=(mode==="ziwei"&&zwChart)?"block":"none";
   $("bzResult").classList.toggle("show",mode==="bazi"&&!!bzChart);
   if(mode==="bazi"&&!bzChart)zwError("先填出生资料点「排命盘」，八字会一起出来。");
@@ -7173,6 +7176,7 @@ function validSolarBirth(value){
 }
 zwGo=function(){
   zwError("");
+  if(!zwGender){zwError("先选性别，选错会排错盘。");$("zwMale").focus();return;}
   var hourVal=$("zwHour").value;
   if(hourVal===""){fail("先选出生时辰，命宫要靠它定。","zwHour");return;}
   var hour=parseInt(hourVal,10), lateZi=(hour===12), hourBranch=lateZi?0:hour;
@@ -7235,7 +7239,7 @@ zwGo=function(){
     bzRender(computeBazi(solar,hour,zwGender),birthText);
     zwRender(chart,birthText);
     matchNeedsChart=false;
-    zwSetMode(zwMode);
+    if($('matchBox').style.display==='block')matchOpen();else zwSetMode(zwMode);
     later(function(){
       var r=$(zwMode==="bazi"?"bzResult":"zwResult");
       if(r&&state==="ziwei"&&r.getClientRects().length)
@@ -7247,7 +7251,7 @@ zwGo=function(){
 };
 
 /* ================= 同机合盘（本地算，不上传） ================= */
-var matchRel="姻缘", matchGender="男", matchData=null, matchCal="solar";
+var matchRel="姻缘", matchGender="", matchData=null, matchCal="solar";
 function cnNum(n){var d="零一二三四五六七八九";n=Math.round(n);if(n>=100)return "一百";if(n<10)return d[n];var t=Math.floor(n/10),o=n%10;return (t>1?d[t]:"")+"十"+(o?d[o]:"");}
 function matchScoreText(n){return document.documentElement.lang==="en"?String(n):cnNum(n);}
 function matchSetCal(cal){if(matchCal!==cal)invalidateMatch(false);matchCal=cal;$("matchCalSolar").classList.toggle("on",cal==="solar");$("matchCalLunar").classList.toggle("on",cal==="lunar");$("matchCalSolar").setAttribute("aria-pressed",cal==="solar"?"true":"false");$("matchCalLunar").setAttribute("aria-pressed",cal==="lunar"?"true":"false");$("matchSolarField").style.display=cal==="solar"?"block":"none";$("matchLunarFields").style.display=cal==="lunar"?"flex":"none";matchError("");}
@@ -7283,17 +7287,20 @@ function matchSetGender(g){
   $("matchFemale").setAttribute("aria-pressed",g==="女"?"true":"false");}
 function matchError(msg){var e=$("matchErr");e.textContent=msg;e.classList.toggle("show",!!msg);}
 function matchOpen(){
-  if(matchNeedsChart){
-    zwError("请先用当前出生资料重新排命盘，再来合盘。");
-    $("zwFormCard").scrollIntoView({behavior:"auto",block:"start"});
-    return;
-  }
-  if(!zwChart||!bzChart){zwError("先填出生资料点「排命盘」，再来拼一拼。");return;}
-  $("matchBox").style.display="block"; matchError("");
+  document.querySelector('#ziwei .zwTitle').textContent='双人合盘';
+  $("zwModeMatch").classList.add("on");$("zwModeMatch").setAttribute("aria-pressed","true");
+  $("zwModeZiwei").classList.remove("on");$("zwModeBazi").classList.remove("on");
+  var ready=!matchNeedsChart&&zwChart&&bzChart;
+  $("matchBox").style.display="block";
+  $("matchStep1").style.display=ready?"none":"block";
+  $("matchFormCard").style.display=ready?"":"none";
+  if(!ready)$("matchResult").classList.remove("show");
+  matchError("");zwError("");
   $("matchBox").scrollIntoView({behavior:"auto",block:"start"});
 }
 function mingStarsOf(chart){var c=chart.cells[chart.ming];return zwStarsOf(chart,c).stars;}
 function matchCompute(){
+  if(!matchGender){matchError("先选对方性别。");$("matchMale").focus();return;}
   if(matchNeedsChart||!zwChart||!bzChart){matchError("先排你自己的盘，再拼对方。");return;}
   var hv=$("matchHour").value;
   if(hv===""){matchError("先选对方出生时辰。");$("matchHour").focus();return;}
@@ -7454,10 +7461,7 @@ function observeMatchInputs(ids,firstChanged){
 }
 observeMatchInputs(["zwY","zwM","zwD","zwDate","zwHour","zwLYear","zwLMonth","zwLDay","zwLLeap"],true);
 observeMatchInputs(["matchY","matchM","matchD","matchDate","matchHour","matchLYear","matchLMonth","matchLDay","matchLLeap"],false);
-function openMatchFromTop(){
-  if(!zwChart||!bzChart){zwError('先填出生资料点「排命盘」，排好就能合盘。');$('zwFormCard').scrollIntoView({behavior:'auto',block:'start'});return;}
-  matchOpen();
-}
+function openMatchFromTop(){matchOpen();}
 $('zwModeMatch').addEventListener('click',openMatchFromTop);
 $("matchRelLove").addEventListener("click",function(){matchSetRel("姻缘");});
 $("matchRelFriend").addEventListener("click",function(){matchSetRel("兄弟朋友");});
@@ -7489,6 +7493,7 @@ $("btnMatchAi").addEventListener("click",function(){
    .then(function(){btn.disabled=false;});
 });
 $("matchGo").addEventListener("click",matchCompute);
+$("btnMatchStep1").addEventListener("click",function(){$("zwFormCard").scrollIntoView({behavior:"auto",block:"start"});});
 $("btnMatchAgain").addEventListener("click",function(){
   invalidateMatch(false);
   $("matchFormCard").scrollIntoView({behavior:"auto",block:"start"});});
@@ -7513,7 +7518,7 @@ $("btnMatchShare").addEventListener("click",function(){
   <div style="background:rgba(255,248,225,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:20px;padding:22px 20px 18px;box-shadow:0 18px 50px rgba(20,2,8,.45)">
    <p id="acctState" style="display:none"></p>
    <input id="acctPhone" type="text" maxlength="12" placeholder="输入姓名" style="width:100%;box-sizing:border-box;padding:13px;margin-bottom:14px;border:0;border-bottom:1px solid rgba(216,185,106,.55);border-radius:0;background:transparent;color:#7a4a20;text-align:center;font-size:16px;outline:none">
-   <button id="acctGo" type="button" style="width:100%;padding:14px;border:0;border-radius:999px;background:rgba(243,212,138,.55);color:#8a5a18;font-weight:500;font-size:16px;letter-spacing:.24em">马上开启</button>
+   <p style="margin:0 0 12px;font-size:13px;color:#8a5a18">只是称呼，不用密码</p><button id="acctGo" type="button" style="width:100%;padding:14px;border:0;border-radius:999px;background:rgba(243,212,138,.55);color:#8a5a18;font-weight:500;font-size:16px;letter-spacing:.24em">马上开启</button><button id="acctBrowse" type="button" style="width:100%;margin-top:10px;padding:10px;border:0;background:transparent;color:#8a5a18;font-size:14px">先逛逛</button>
   </div>
   <button id="acctClose" type="button" aria-label="关闭" style="margin-top:16px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,233,184,.7);background:rgba(40,4,8,.45);color:#ffe9b8;font-size:17px">✕</button>
  </div>
@@ -7523,20 +7528,11 @@ $("btnMatchShare").addEventListener("click",function(){
  var m=document.getElementById('acctModal'),st=document.getElementById('acctState');
  function refresh(){var u=localStorage.getItem('q11_account');
   st.textContent=u?u+'，欢迎回来':'可留空直接进入';}
-  if(!localStorage.getItem('q11_account')&&!window.Q11_TEST){
-  var gate=document.createElement('div');
-  gate.style.cssText='position:fixed;inset:0;z-index:998;background:transparent';
-  gate.onclick=function(){refresh();m.style.display='flex';setTimeout(function(){var i=document.getElementById('acctPhone');i.focus();i.select();},80);};window.__acctGate=gate;
-  document.body.appendChild(gate);
- document.getElementById('gate').addEventListener('click',function(e){
- if(gate.isConnected){e.preventDefault();e.stopImmediatePropagation();gate.click();}
- },true);
- }
+  window.q11RequireName=function(){if(localStorage.getItem('q11_account')||window.Q11_TEST)return true;refresh();m.style.display='flex';setTimeout(function(){var i=document.getElementById('acctPhone');i.focus();},80);return false;};
  
   var hot=document.createElement('button');hot.type='button';hot.setAttribute('aria-label','账号');
  hot.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:150px;height:190px;z-index:997;background:transparent;border:0';
- hot.onclick=function(){var g=document.getElementById('gate');if(!g||g.offsetParent===null&&getComputedStyle(g).display==='none')return;if(g.getBoundingClientRect().height===0)return;if(!localStorage.getItem('q11_account')&&!window.Q11_TEST)return;
-  if(window.q11WishTree)window.q11WishTree();};
+ hot.onclick=function(){var g=document.getElementById('gate');if(!g||g.offsetParent===null&&getComputedStyle(g).display==='none')return;if(g.getBoundingClientRect().height===0)return;if(window.q11WishTree)window.q11WishTree();};
  document.body.appendChild(hot);
  if(!localStorage.getItem('q11_account')){
 
@@ -7877,7 +7873,7 @@ for(let item of ['.zwLead','.zwModeTabs','.zwWrap>.funcNote'])box.append(documen
    <label id="manualInvite" hidden>未能自动复制，请手动复制下方链接
     <input id="inviteLink" readonly aria-label="邀请链接">
    </label>
-   <p class="coinInfo">新账号送 3 枚铜钱，每天补满到 3 枚。问卦起卦、紫微、八字、合盘、许愿，一个完整功能扣 1 枚，老君详解含在问卦内不另扣。<b>分享一次送 1 枚，每天最多 3 枚。铜钱用完可分享得铜钱，或等会员开通。</b></p>
+   <p class="coinInfo">新账号送 3 枚铜钱，每天补满到 3 枚。问卦起卦、紫微、八字、合盘、许愿，一个完整功能扣 1 枚，老君详解含在问卦内不另扣。<b>分享一次送 1 枚，每天最多 3 枚，分享铜钱当天有效、次日清零只补满到 3 枚。铜钱用完可分享得铜钱，或等会员开通。</b></p>
    <button id="memberSoon" type="button" style="padding:11px 24px;border:1px solid rgba(232,190,106,.55);border-radius:28px;background:transparent;color:#f3d48a;font-family:inherit;font-size:16px">会员即将开通</button>
   </div>
   <button id="memberClose" type="button" aria-label="关闭">×</button>
@@ -7923,6 +7919,7 @@ for(let item of ['.zwLead','.zwModeTabs','.zwWrap>.funcNote'])box.append(documen
  window.q11Bonus=balance;
  function paint(){
    el('coinNum').textContent=String(balance());
+   document.querySelectorAll('[data-coin-cost]').forEach(function(n){var en=document.documentElement.lang==='en';n.textContent=en?('Costs 1 coin · '+balance()+' left · no charge if it fails or you reopen the same result'):('扣 1 枚铜钱 · 还剩 '+balance()+' 枚 · 失败不扣 · 重看同一结果不扣');});
    if(balance()>0&&modal.dataset.limited==='1'){
      el('memberNote').textContent='铜钱已到账，关闭后可以继续。';
      delete modal.dataset.limited;
@@ -7991,14 +7988,15 @@ for(let item of ['.zwLead','.zwModeTabs','.zwWrap>.funcNote'])box.append(documen
  }
  function consent(kind){
    const [label,action]=costTexts[kind];
-   if(document.documentElement.lang==='en')return confirm(({gua:'Extra cast',chart:'New chart',match:'Additional comparison',reading:'Detailed reading',wish:'Public wish'})[kind]+'. Balance: '+balance()+' coins. One coin on success.'+(kind==='reading'?' Reopening this reading is free.':'')+' Continue?');
-   return confirm(label+'。现有 '+balance()+' 枚铜钱，'+action+'后扣 1 枚'+(kind==='reading'?'，本卦重看不再扣':'')+'。继续吗？');
+   if(document.documentElement.lang==='en')return confirm(({gua:'Extra cast',chart:'New chart',match:'Additional comparison',reading:'Detailed reading',wish:'Public wish'})[kind]+'. Balance: '+balance()+' coins. One coin on success; no charge if it fails or you reopen the same result. Continue?');
+   return confirm(label+'。现有 '+balance()+' 枚铜钱，'+action+'后扣 1 枚，失败不扣，重看同一结果不扣。继续吗？');
  }
  async function prepare(kind,key,here){
    if(!here())return null;
    if(priced(kind,key,usage())&&balance()===0)await refresh(true);
    if(!here())return null;
    const required=priced(kind,key,usage());
+   if(required&&window.q11RequireName&&!window.q11RequireName())return null;
    if(required&&balance()===0){insufficient(kind);return null}
    if(required&&!consent(kind))return null;
    return {kind,key,approved:required,closed:false};
@@ -8149,7 +8147,7 @@ for(let item of ['.zwLead','.zwModeTabs','.zwWrap>.funcNote'])box.append(documen
      if(n>=3){share.textContent='今天分享奖励已满 3 枚';return;}
      localStorage.setItem('q11_share_count',String(n+1));
      apply({q11_bonus:String(balance()+1)});
-     share.textContent='分享成功，+1 枚铜钱';
+     share.textContent='分享成功，+1 枚铜钱（当天有效）';
    }catch(_){}
  }
  let copyTimer;
@@ -10448,6 +10446,7 @@ canvas.addEventListener('webglcontextrestored',()=>{if(visible)grove?.setVisible
   localStorage.setItem('q11_account',ph);if(window.q11NameChanged)q11NameChanged();
   document.getElementById('acctModal').style.display='none';
   if(window.__acctGate)window.__acctGate.remove();};
+ var br=document.getElementById('acctBrowse');if(br)br.onclick=function(){document.getElementById('acctModal').style.display='none';};
  var cl=document.getElementById('acctClose');
  if(cl)cl.onclick=function(){document.getElementById('acctModal').style.display='none';};
  document.querySelectorAll('#pfClose').forEach(function(b){b.onclick=function(){
@@ -10498,6 +10497,20 @@ const choices={
  "无法保存，请重试": "Could not save. Try again.",
  "会员": "Membership",
  "输入姓名": "Your name",
+ "只是称呼，不用密码": "Just a nickname. No password.",
+ "先逛逛": "Browse first",
+ "先选性别，选错会排错盘。": "Choose gender first — it changes the chart.",
+ "先选对方性别。": "Choose their gender first.",
+ "性别必选，选错会排错盘": "Gender is required — it changes the chart",
+ "对方性别必选": "Their gender is required",
+ "第一步·先排我的盘": "Step 1 · Your chart first",
+ "第二步·再加对方": "Step 2 · Add the other person",
+ "第一步·我的盘已排好": "Step 1 · Your chart is ready",
+ "第二步·填对方": "Step 2 · Their details",
+ "先在上方填你的出生资料排命盘，排好后这里会自动进入第二步填对方。": "Enter your birth details above first. Then this moves to step 2 for the other person.",
+ "去填我的出生资料": "Enter my birth details",
+ "分享成功，+1枚铜钱（当天有效）": "Shared. +1 coin (today only)",
+ "分享一次送1枚，每天最多3枚，分享铜钱当天有效、次日清零只补满到3枚。铜钱用完可分享得铜钱，或等会员开通。": "Share once for 1 coin, up to 3 a day. Share coins are valid today only; tomorrow refills to 3. Out of coins? Share, or wait for membership.",
  "分享得铜钱·二维码/链接": "Share for coins · QR / link",
  "会员即将开通": "Membership coming soon",
  "会员即将开通，先分享得铜钱吧。": "Membership is coming soon. Share to earn coins for now.",
