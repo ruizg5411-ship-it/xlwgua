@@ -7584,6 +7584,8 @@ background:radial-gradient(ellipse 63% 92% at 76% 53%,#65296388,transparent 74%)
 button{appearance:none;border:0;padding:0;background:none;font-family:"Songti SC",serif;color:var(--chalk);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative}
 .entry{border-radius:18px}
 .title{width:var(--logo);height:calc(var(--logo) * .272);object-fit:contain;filter:drop-shadow(0 3px 8px #30031b57)}
+.titleWrap{position:relative;display:block;line-height:0}
+.titleEn{position:absolute;left:50%;bottom:-13%;width:47%;text-align:left;font-family:Georgia,'Times New Roman',serif;font-size:calc(var(--logo) * .03);line-height:1;letter-spacing:.16em;color:#f3d48a;opacity:.95;text-shadow:0 1px 6px rgba(20,2,30,.6);pointer-events:none;white-space:nowrap}
 .hint{font-size:14px;line-height:22px;letter-spacing:.14em;padding-left:.14em;display:flex;align-items:center;gap:12px;font-weight:400;margin:16px 0 0}
 .hint i{width:3px;height:3px;background:var(--ink);transform:rotate(45deg)}
 .entry:is(:hover,:focus-visible) .title{filter:drop-shadow(0 0 15px #ffce664a) brightness(1.1)}
@@ -7719,7 +7721,7 @@ body[data-state=ask] #scene canvas{transform:translate(-22%,0) scale(.59)}
 <script>
 (function(){
 let gate=document.querySelector('#gate'),wrap=document.createElement('div');
-wrap.className='screen744';wrap.innerHTML="<svg class=\"grain\" aria-hidden=\"true\"><filter id=\"texture\"><feTurbulence type=\"fractalNoise\" baseFrequency=\".69\" numOctaves=\"3\" stitchTiles=\"stitch\"/></filter><rect width=\"100%\" height=\"100%\" filter=\"url(#texture)\"/></svg><canvas class=\"dust\"></canvas><div class=\"stage\"><div class=\"axis\"><span></span><span></span></div>\n<button class=\"entry left\"><img src=\"assets/xuanling-v2-gold.webp\" class=title alt=\"玄灵问卦\"><span class=hint>铜钱卦<i aria-hidden=\"true\"></i>数字卦</span></button>\n<button class=account><svg class=orbit viewBox=\"-190 -190 380 380\" fill=\"none\" stroke=\"#f3d48a\" aria-hidden=\"true\"></svg><img class=avatar src=\"assets/god-sharp.webp\" alt=\"老君\"><span class=little>许愿树</span></button>\n<button class=\"entry right\"><img src=\"assets/ziwei-v2-gold.webp\" class=title alt=\"紫微斗数\"><span class=hint>紫微命盘<i aria-hidden=\"true\"></i>八字排盘</span></button>\n</div>";
+wrap.className='screen744';wrap.innerHTML="<svg class=\"grain\" aria-hidden=\"true\"><filter id=\"texture\"><feTurbulence type=\"fractalNoise\" baseFrequency=\".69\" numOctaves=\"3\" stitchTiles=\"stitch\"/></filter><rect width=\"100%\" height=\"100%\" filter=\"url(#texture)\"/></svg><canvas class=\"dust\"></canvas><div class=\"stage\"><div class=\"axis\"><span></span><span></span></div>\n<button class=\"entry left\"><img src=\"assets/xuanling-v2-gold.webp\" class=title alt=\"玄灵问卦\"><span class=hint>铜钱卦<i aria-hidden=\"true\"></i>数字卦</span></button>\n<button class=account><svg class=orbit viewBox=\"-190 -190 380 380\" fill=\"none\" stroke=\"#f3d48a\" aria-hidden=\"true\"></svg><img class=avatar src=\"assets/god-sharp.webp\" alt=\"老君\"><span class=little>许愿树</span></button>\n<button class=\"entry right\"><span class=titleWrap><img src=\"assets/ziwei-v2-gold.webp\" class=title alt=\"紫微斗数\"><span class=titleEn aria-hidden=\"true\">ZI WEI DOU SHU</span></span><span class=hint>紫微命盘<i aria-hidden=\"true\"></i>八字排盘</span></button>\n</div>";
 gate.append(wrap);
 for(let [select,original] of [['.left','#gateGua'],['.right','#gateZiwei'],['.account','button[aria-label="账号"]']]){
 let child=wrap.querySelector(select),dest=document.querySelector(original);
@@ -10495,6 +10497,15 @@ const choices={
  "已保存": "Saved",
  "无法保存，请重试": "Could not save. Try again.",
  "会员": "Membership",
+ "输入姓名": "Your name",
+ "分享得铜钱·二维码/链接": "Share for coins · QR / link",
+ "会员即将开通": "Membership coming soon",
+ "会员即将开通，先分享得铜钱吧。": "Membership is coming soon. Share to earn coins for now.",
+ "分享成功，+1枚铜钱": "Shared. +1 coin",
+ "今天分享奖励已满3枚": "Today's 3 share coins are full",
+ "新账号送3枚铜钱，每天补满到3枚。问卦起卦、紫微、八字、合盘、许愿，一个完整功能扣1枚，老君详解含在问卦内不另扣。": "New accounts get 3 coins, refilled to 3 daily. Each full reading, chart, comparison or wish costs 1 coin; detailed reading is included.",
+ "分享一次送1枚，每天最多3枚。铜钱用完可分享得铜钱，或等会员开通。": "Share once for 1 coin, up to 3 a day. Out of coins? Share, or wait for membership.",
+ "铜钱用完了。分享得1枚（每天最多3枚），或会员即将开通": "Out of coins. Share for 1 coin (up to 3 a day), or wait for membership",
  "获取铜钱·邀请新朋友": "Invite a friend",
  "未能自动复制，请手动复制": "Copy your link manually",
  "浏览器无法保存邀请，请重新进入": "Storage unavailable. Please reopen this page.",

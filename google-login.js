@@ -10,7 +10,7 @@
     var modal = document.getElementById("acctModal");
     if (modal) { var inp = modal.querySelector("input"); if (inp) inp.placeholder = "输入姓名"; }
     var wrap = document.createElement("div");
-    wrap.style.cssText = "width:100%;box-sizing:border-box;padding:7px 14px;margin-top:14px;border:0;border-radius:999px;background:#fff;display:flex;justify-content:center;align-items:center";
+    wrap.style.cssText = "width:100%;box-sizing:border-box;padding:7px 14px;margin-top:14px;min-height:54px;border:0;border-radius:999px;background:#fff;display:flex;justify-content:center;align-items:center";
     wrap.innerHTML = '<div id="q11GoogleBtn" title="使用 Google 登录" aria-label="使用 Google 登录"></div>';
     go.parentNode.insertBefore(wrap, go.nextSibling);
     var s = document.createElement("script");
