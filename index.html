@@ -1745,7 +1745,7 @@ html:lang(en) input::placeholder{font-size:14px}
 </div>
 <div class="hud corner cornerTR">
   <button class="cornerBtn" id="btnTourGua" type="button">引导</button>
-  <button class="cornerBtn" id="btnAskFree" type="button">自由观盘</button>
+  <button class="cornerBtn" id="btnAskFree" type="button">随便玩玩</button>
   <button class="cornerBtn" id="btn-reset" type="button">复位视角</button>
   <button class="cornerBtn" id="btnFreeAsk" type="button">写所求之事</button>
 </div>
@@ -3221,7 +3221,7 @@ async function enterMode(mode){
   if(busy)return;
   if(locked){
     pendingMode=null;
-    enterFree("今日额度已用完（模拟）· 自由观盘不记卦");
+    enterFree("今日额度已用完（模拟）· 随便玩玩不记卦");
     return;
   }
   if(!ready){
@@ -3316,7 +3316,7 @@ function enterFree(msg){
   setState("free");
   restoreScene();
   if(!fallback&&ready){labelCoin.visible=false;labelDisc.visible=false;flyHome();}
-  say(msg||"自由观盘 · 点铜钱翻面、点盘加速（不记卦）");
+  say(msg||"随便玩玩 · 点铜钱翻面、点盘加速（不记卦）");
   if(msg)toast(msg);
 }
 function backToAsk(){
@@ -6558,7 +6558,7 @@ $("lockToggle").addEventListener("click",function(){
   this.classList.toggle("on",locked);
   this.setAttribute("aria-pressed",locked?"true":"false");
   this.textContent=locked?"额度已用完（模拟）":"试玩额度 · 充足";
-  if(locked)toast("已模拟无额度：现在点铜钱/八卦盘只进自由观盘。");
+  if(locked)toast("已模拟无额度：现在点铜钱/八卦盘只进随便玩玩。");
 });
 $("panelToggle").addEventListener("click",function(){
   var p=$("resultPanel"),sc=$("resultScroll");
@@ -7863,6 +7863,7 @@ for(let item of ['.zwLead','.zwModeTabs','.zwWrap>.funcNote'])box.append(documen
   <p id="memberMsg" hidden></p>
   <p id="memberNote" role="status" aria-live="polite"></p>
   <div class="coinProfile">
+   <div class="mmSec">账号</div>
    <div class="coinRow">
     <input id="mmName" type="text" maxlength="12" placeholder="输入姓名" aria-label="姓名">
     <div class="coinNow" aria-live="polite"><i aria-hidden="true"></i><b id="coinNum">0</b> 枚</div>
@@ -7876,11 +7877,13 @@ for(let item of ['.zwLead','.zwModeTabs','.zwWrap>.funcNote'])box.append(documen
    <button id="mmSave" type="button">保存</button>
   </div>
   <div class="coinActions">
+   <div class="mmSec light">铜钱</div>
    <button id="btnInviteShare" type="button">获取铜钱 · 邀请新朋友</button>
    <label id="manualInvite" hidden>未能自动复制，请手动复制下方链接
     <input id="inviteLink" readonly aria-label="邀请链接">
    </label>
    <p class="coinInfo">新账号送 3 枚铜钱，每天补满到 3 枚。问卦起卦、紫微、八字、合盘、许愿，一个完整功能扣 1 枚，老君详解含在问卦内不另扣。<b>分享一次送 1 枚，每天最多 3 枚，分享铜钱当天有效、次日清零只补满到 3 枚。铜钱用完可分享得铜钱，或等会员开通。</b></p>
+   <div class="mmSec light">会员</div>
    <button id="memberSoon" type="button" style="padding:11px 24px;border:1px solid rgba(232,190,106,.55);border-radius:28px;background:transparent;color:#f3d48a;font-family:inherit;font-size:16px">会员即将开通</button>
   </div>
   <button id="memberClose" type="button" aria-label="关闭">×</button>
@@ -10520,6 +10523,9 @@ const choices={
  "分享一次送1枚，每天最多3枚，分享铜钱当天有效、次日清零只补满到3枚。铜钱用完可分享得铜钱，或等会员开通。": "Share once for 1 coin, up to 3 a day. Share coins are valid today only; tomorrow refills to 3. Out of coins? Share, or wait for membership.",
  "分享得铜钱·二维码/链接": "Share for coins · QR / link",
  "会员即将开通": "Membership coming soon",
+ "账号": "Profile",
+ "铜钱": "Coins",
+ "会员": "Membership",
  "会员即将开通，先分享得铜钱吧。": "Membership is coming soon. Share to earn coins for now.",
  "分享成功，+1枚铜钱": "Shared. +1 coin",
  "今天分享奖励已满3枚": "Today's 3 share coins are full",
@@ -10548,7 +10554,7 @@ const choices={
  "开始问卦": "Start",
  "看懂了": "Got it",
  "跳过": "Skip",
- "自由观盘": "Explore",
+ "随便玩玩": "Just play",
  "复位视角": "Reset",
  "回选择页": "Home",
  "再问一卦": "Ask again",
@@ -11680,6 +11686,24 @@ button{font-size:15px}
 #ziwei .zwLead,#ziwei p{color:#f3e2c8}
 .tourCard p{color:#f7ead2!important;line-height:1.65}
 img.title{filter:drop-shadow(0 2px 10px rgba(0,0,0,.35))}
+</style>
+<style id="ui764">
+/* 764 batch3: member sections, desktop center, topbar symmetry */
+#memberModal .mmSec{width:100%;text-align:left;font-size:13px;font-weight:700;letter-spacing:.18em;color:#8a5a18;border-bottom:1px solid rgba(185,130,46,.35);padding-bottom:6px;margin-bottom:2px}
+#memberModal .mmSec.light{color:#ffdc8b;border-color:rgba(255,220,139,.35)}
+#memberModal .coinActions{align-items:stretch}
+#memberModal .coinInfo{color:#fff0c8!important;font-size:14px;line-height:1.65}
+#memberModal #btnInviteShare,#memberModal #memberSoon{justify-self:center}
+@media(min-width:900px){
+ body[data-state=ask] #askPanel{left:50%!important;right:auto!important;top:auto!important;bottom:32px!important;transform:translateX(-50%)!important;width:min(640px,calc(100vw - 64px))!important}
+ #ziwei .zwWrap{max-width:760px;margin-inline:auto!important;padding-inline:32px;box-sizing:border-box}
+ .cornerTL,.cornerTR{display:flex;gap:10px;align-items:center}
+ .cornerBtn{min-width:88px;text-align:center}
+}
+@media(max-width:899px){
+ #memberModal .coinSheet{gap:12px}
+ .cornerBtn{min-width:72px;text-align:center}
+}
 </style>
 </body>
 
