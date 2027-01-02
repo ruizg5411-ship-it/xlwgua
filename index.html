@@ -11805,6 +11805,33 @@ html:lang(en) #btnMember span,html:lang(en) #btnFeedback span{font-size:8.5px!im
  setInterval(inject,1200);
 })();
 </script>
+<style id="ui775">
+/* 775 Codex770修复: 八字浅卡深字, 手机面板居中不偏 */
+#ziwei .bzCard,#ziwei .bzCard p,#ziwei [class*=bz] p{color:#4a2410!important}
+@media(max-width:899px){
+ #askPanel{left:50%!important;transform:translateX(-50%)!important;width:calc(100vw - 32px)!important;margin-inline:0!important;box-sizing:border-box}
+ #ziwei .zwWrap{margin-inline:16px!important;width:auto!important;box-sizing:border-box}
+}
+</style>
+<script>
+/* 775 付款返回自动查会员状态 */
+(function(){
+ function check(){
+  var em='',nm='';try{em=localStorage.getItem('q11_email')||'';nm=localStorage.getItem('q11_account')||''}catch(e){}
+  var q=em?('email='+encodeURIComponent(em)):(nm?('code='+encodeURIComponent(nm)):'');
+  if(!q)return;
+  fetch('/api/member/status?'+q,{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+   if(d&&d.member_until&&d.member_until>Date.now()){
+    var old=0;try{old=+localStorage.getItem('q11_member_until')||0}catch(e){}
+    try{localStorage.setItem('q11_member_until',String(d.member_until))}catch(e){}
+    if(old<Date.now())location.reload();
+   }
+  }).catch(function(){});
+ }
+ addEventListener('focus',check);
+ document.addEventListener('visibilitychange',function(){if(!document.hidden)check()});
+})();
+</script>
 </body>
 
 </html>
