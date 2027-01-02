@@ -11,7 +11,7 @@
     if (modal) { var inp = modal.querySelector("input"); if (inp) inp.placeholder = "输入姓名"; }
     var wrap = document.createElement("div");
     wrap.style.cssText = "width:100%;box-sizing:border-box;padding:7px 14px;margin-top:14px;min-height:54px;border:0;border-radius:999px;background:#fff;display:flex;justify-content:center;align-items:center";
-    wrap.innerHTML = '<div id="q11GoogleBtn" title="使用 Google 登录" aria-label="使用 Google 登录"></div>';
+    wrap.innerHTML = '<span style="font-size:14px;color:#444;margin-right:8px">使用 Google 登录</span><div id="q11GoogleBtn" title="使用 Google 登录" aria-label="使用 Google 登录"></div>';
     go.parentNode.insertBefore(wrap, go.nextSibling);
     var s = document.createElement("script");
     s.src = "https://accounts.google.com/gsi/client"; s.async = true;
@@ -42,6 +42,17 @@
       location.reload();
     }).catch(function () { alert("网络不稳，请再试或用姓名进入"); });
   }
+  function injectMember(){
+    var sheet=document.querySelector('#memberModal .coinSheet');
+    if(!sheet||document.getElementById('q11GoogleBtn2'))return;
+    var w=document.createElement('div');
+    w.style.cssText='width:100%;box-sizing:border-box;padding:7px 14px;min-height:54px;border-radius:999px;background:#fff;display:flex;justify-content:center;align-items:center';
+    w.innerHTML='<span style="font-size:14px;color:#444;margin-right:8px">使用 Google 登录</span><div id="q11GoogleBtn2"></div>';
+    sheet.appendChild(w);
+    var render=function(){try{google.accounts.id.renderButton(document.getElementById('q11GoogleBtn2'),{type:'icon',theme:'outline',size:'large',shape:'circle'});}catch(e){}};
+    if(window.google&&google.accounts)render(); else setTimeout(render,1500);
+  }
+  setInterval(injectMember,1200);
   if (document.readyState !== "loading") inject();
   else document.addEventListener("DOMContentLoaded", inject);
 })();

@@ -104,7 +104,7 @@ class H(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path.startswith('/api/member/status'):
             q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
-            email = (q.get('email') or [''])[0].strip().lower()
+            email = ((q.get('email') or q.get('code') or [''])[0]).strip().lower()
             m = load_members().get(email, {})
             return self.sendj({'ok': True, 'member_until': int(m.get('member_until', 0)) * 1000})
         return self.sendj({'ok': False, 'error': 'not found'}, 404)
@@ -120,7 +120,10 @@ class H(BaseHTTPRequestHandler):
                 token = os.environ.get('AFDIAN_TOKEN', '')
                 if not token or d.get('token') != token:
                     return self.sendj({'ok': False, 'error': 'token'}, 401)
-                grant_member(d.get('email', ''), 35, 'afdian')
+                remark=str(d.get('remark') or d.get('message') or d.get('custom') or '')
+                import re as _re
+                m=_re.search(r'XL-[A-Z0-9]{6}',remark.upper())
+                grant_member(m.group(0).lower() if m else d.get('email',''),35,'afdian')
                 return self.sendj({'ok': True})
             if not self.path.startswith('/api/auth/google'):
                 return self.sendj({'ok': False, 'error': 'not found'}, 404)

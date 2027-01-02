@@ -7519,7 +7519,7 @@ $("btnMatchShare").addEventListener("click",function(){
   });
 });
 </script>
-<div id="acctModal" style="display:none;position:fixed;inset:0;z-index:1000;background:rgba(46,18,62,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);align-items:center;justify-content:center">
+<div id="acctModal" style="display:none;position:fixed;inset:0;z-index:1030;background:rgba(46,18,62,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);align-items:center;justify-content:center">
  <div style="width:min(84vw,320px);text-align:center">
   <img src="assets/ganwen-gold.webp" alt="敢问道友姓名" style="width:104%;margin:0 -2% -18px"><p class="enSub">May I ask your name?</p>
   <div style="background:rgba(255,248,225,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:20px;padding:22px 20px 18px;box-shadow:0 18px 50px rgba(20,2,8,.45)">
@@ -11772,6 +11772,37 @@ html:lang(en) #btnMember span,html:lang(en) #btnFeedback span{font-size:8.5px!im
  #btnFeedback{right:calc(50% - 128px)!important}
 }
 </style>
+<script>
+/* 772 中文道友码: 无谷歌账号也能对应付款。码存本机, 爱发电付款备注填码自动开通, 换手机输码恢复 */
+(function(){
+ function code(){var c='';try{c=localStorage.getItem('q11_code')||''}catch(e){}
+  if(!/^XL-[A-Z0-9]{6}$/.test(c)){var ch='ABCDEFGHJKMNPQRSTUVWXYZ23456789';c='XL-';for(var i=0;i<6;i++)c+=ch[Math.floor(Math.random()*ch.length)];
+  try{localStorage.setItem('q11_code',c)}catch(e){}}return c;}
+ function inject(){
+  var sheet=document.querySelector('#memberModal .coinSheet');
+  if(!sheet||document.getElementById('q11CodeBox'))return;
+  var d=document.createElement('div');d.id='q11CodeBox';
+  d.style.cssText='width:100%;box-sizing:border-box;background:#fff5dc;border-radius:16px;padding:12px 14px;color:#754211;text-align:center';
+  d.innerHTML='<div style="font-size:13px">你的道友码（中文付款备注填这个码，自动开通）</div>'+
+   '<div style="font-size:22px;font-weight:800;letter-spacing:.12em;margin:4px 0">'+code()+'</div>'+
+   '<button type="button" id="q11CodeCopy" style="padding:8px 18px;border:0;border-radius:999px;background:#bb3428;color:#fff5d7;font-size:14px">复制道友码</button>'+
+   '<div style="margin-top:10px;display:flex;gap:6px"><input id="q11CodeIn" placeholder="换手机？输入道友码恢复" style="flex:1;min-width:0;padding:9px;border-radius:10px;border:1px solid #dbbe87;font-size:14px">'+
+   '<button type="button" id="q11CodeGo" style="padding:9px 14px;border:0;border-radius:10px;background:#f6dfaa;color:#774312;font-size:14px">恢复</button></div>';
+  sheet.appendChild(d);
+  document.getElementById('q11CodeCopy').onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(code());this.textContent='已复制';};
+  document.getElementById('q11CodeGo').onclick=function(){
+   var v=document.getElementById('q11CodeIn').value.trim().toUpperCase();
+   if(!/^XL-[A-Z0-9]{6}$/.test(v)){alert('道友码格式不对，应是 XL-XXXXXX');return;}
+   try{localStorage.setItem('q11_code',v)}catch(e){}
+   fetch('/api/member/status?code='+encodeURIComponent(v)).then(function(r){return r.json()}).then(function(x){
+    if(x.member_until>Date.now()){try{localStorage.setItem('q11_member_until',String(x.member_until))}catch(e){}alert('会员已恢复');location.reload();}
+    else alert('这个码还没开通会员，付款备注填这个码后自动开通');
+   }).catch(function(){alert('网络不稳，再试一次')});
+  };
+ }
+ setInterval(inject,1200);
+})();
+</script>
 </body>
 
 </html>
