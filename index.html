@@ -8155,7 +8155,8 @@ for(let item of ['.zwLead','.zwModeTabs','.zwWrap>.funcNote'])box.append(documen
  const soon=el('memberSoon'); if(soon)soon.onclick=()=>{
    if(member()){el('memberNote').textContent=document.documentElement.lang==='en'?'Membership is active. Enjoy unlimited readings.':'会员已开通，全部功能不限次。';return;}
    var en=document.documentElement.lang==='en';
-   if(!read('q11_google_sub')){el('memberNote').textContent=en?'Please sign in with Google first, then pay to activate automatically.':'请先登录谷歌账号，再付款自动开通。';var am=el('acctModal');if(am){am.style.display='flex';}return;}
+   if(en&&!read('q11_google_sub')){el('memberNote').textContent='Please sign in with Google first, then pay to activate automatically.';var am=el('acctModal');if(am){am.style.display='flex';}return;}
+   if(!en&&!read('q11_account')){el('memberNote').textContent='先填姓名，再点开通直接付款自动对应账号。';var am2=el('acctModal');if(am2){am2.style.display='flex';}return;}
    var nm='';try{nm=localStorage.getItem('q11_account')||''}catch(e){}
    var em='';try{em=localStorage.getItem('q11_email')||''}catch(e){}
    window.open(en?('https://ruizg.gumroad.com/l/yswuek'+(em?'?email='+encodeURIComponent(em):'')):('https://ifdian.net/a/xuanlingwengua'+(nm?'?custom_order_id='+encodeURIComponent(nm):'')),'_blank','noopener');
