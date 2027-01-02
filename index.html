@@ -11243,7 +11243,7 @@ start().catch(()=>{root.lang='zh-CN';root.dataset.localeSource='fallback'});
     if(ctx)return true;
     var AC=window.AudioContext||window.webkitAudioContext; if(!AC)return false;
     ctx=new AC();
-    master=ctx.createGain(); master.gain.value=0.45; /* 音效音量：听得清但不盖解卦 */
+    master=ctx.createGain(); master.gain.value=0.20; /* 音效音量：听得清但不盖解卦 */
     var comp=ctx.createDynamicsCompressor();
     comp.threshold.value=-24; comp.ratio.value=4;
     master.connect(comp); comp.connect(ctx.destination);
@@ -11424,13 +11424,13 @@ start().catch(()=>{root.lang='zh-CN';root.dataset.localeSource='fallback'});
     if(!b||b.disabled)return;
     start(); if(!ctx)return;
     if(['zwGo','matchGo','btnStart','btnThrow','btnSpinDisc'].includes(b.id)){
-      [587.33,739.99,880].forEach(function(fr,i){setTimeout(function(){pipa(fr,0.16,1.5,master,3);},i*150);});
+      [523.25,659.25].forEach(function(fr,i){setTimeout(function(){guqin(fr,0.10,1.8,master);},i*180);});
     }else if(['btnMatchAi','detailToggle','btnSitGo'].includes(b.id)){
       duck(); guqin(659.25,0.14,2.2,master);
     }else if(['gateGua','gateZiwei','zwModeZiwei','zwModeBazi','zwModeMatch','zwBack','btnGate','btnBack','btnHome'].includes(b.id)){
-      xiao(880,0.06,0.9,master,true); woodfish(0.10,master);
+      xiao(659.25,0.035,0.9,master,false); woodfish(0.04,master);
     }else{
-      woodfish(0.12,master); /* 所有普通按键：木鱼轻敲 */
+      woodfish(0.05,master); /* 所有普通按键：木鱼轻敲 */
     }
   }
   var SEL='button,a,[role=button],input[type=checkbox],input[type=radio],#wishHint,.account,.avatar,.little';
@@ -11758,6 +11758,19 @@ html:lang(en) .enSub{display:block}
 .coinRules{width:100%;text-align:left}
 .coinRules summary{cursor:pointer;color:#ffdc8b;font-size:14px;padding:6px 4px}
 #tourSkip{opacity:1!important;border:1px solid rgba(255,223,158,.8)!important;border-radius:999px;padding:6px 14px!important;min-height:44px}
+</style>
+<style id="ui771">
+/* 771 iPhone自适应: 防横向溢出偏右/可拖动, 小神仙两边图标缩小, 英文长词不撑大 */
+html,body{overflow-x:hidden!important;max-width:100vw;position:relative;overscroll-behavior-x:none}
+#gate,#gate .screen744{overflow:hidden!important;max-width:100vw}
+#btnMember,#btnFeedback{width:42px!important;height:48px!important;border-radius:14px!important}
+#btnMember svg,#btnFeedback svg{width:17px!important;height:17px!important}
+#btnMember span,#btnFeedback span{font-size:10px!important;padding:0 2px!important;white-space:nowrap;max-width:40px;overflow:hidden;text-overflow:ellipsis}
+html:lang(en) #btnMember span,html:lang(en) #btnFeedback span{font-size:8.5px!important;letter-spacing:-.02em}
+@media(max-width:899px){
+ #btnMember{left:calc(50% - 128px)!important}
+ #btnFeedback{right:calc(50% - 128px)!important}
+}
 </style>
 </body>
 
