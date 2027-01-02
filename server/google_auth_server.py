@@ -120,8 +120,9 @@ class H(BaseHTTPRequestHandler):
                 token = os.environ.get('AFDIAN_TOKEN', '')
                 if not token or d.get('token') != token:
                     return self.sendj({'ok': False, 'error': 'token'}, 401)
-                remark=str(d.get('remark') or d.get('message') or d.get('custom') or '').strip()
-                grant_member(remark or d.get('email',''),35,'afdian')
+                order=(d.get('data') or {}).get('order') or d
+                remark=str(order.get('custom_order_id') or order.get('remark') or order.get('message') or '').strip()
+                grant_member(remark or order.get('email',''),35,'afdian')
                 return self.sendj({'ok': True})
             if not self.path.startswith('/api/auth/google'):
                 return self.sendj({'ok': False, 'error': 'not found'}, 404)
